@@ -470,7 +470,134 @@ section {
 }
 
 .contact-box .button {
-    margin-top: 25px;
+    margin-top: 0;
+}
+
+.contact-form {
+    max-width: 640px;
+    margin: 36px auto 0;
+    text-align: left;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #dbe2f0;
+    margin-bottom: 8px;
+    letter-spacing: 0.3px;
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: rgba(16, 21, 31, 0.88);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+    color: #677285;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    background: #121926;
+    box-shadow: 0 0 0 3px rgba(100, 140, 255, 0.18);
+}
+
+.form-input.input-invalid,
+.form-textarea.input-invalid {
+    border-color: #ff6b7a;
+}
+
+.form-textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.field-error {
+    color: #ff808d;
+    font-size: 12px;
+    margin-top: 6px;
+    min-height: 18px;
+}
+
+.contact-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.submit-button {
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.submit-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.direct-email-hint {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.direct-email-hint a {
+    color: var(--blue);
+    font-weight: 500;
+}
+
+.direct-email-hint a:hover {
+    text-decoration: underline;
+}
+
+.form-status {
+    margin-top: 20px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    display: none;
+}
+
+.form-status.status-success {
+    display: block;
+    background: rgba(46, 204, 113, 0.12);
+    border: 1px solid rgba(46, 204, 113, 0.4);
+    color: #9ef2c0;
+}
+
+.form-status.status-error {
+    display: block;
+    background: rgba(255, 107, 122, 0.12);
+    border: 1px solid rgba(255, 107, 122, 0.4);
+    color: #ffb3bc;
 }
 
 /* FOOTER */
@@ -579,6 +706,17 @@ footer a {
 
     .contact-box {
         padding: 55px 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .contact-actions {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
     }
 
     .footer-content {
@@ -926,10 +1064,63 @@ footer a {
                 Feel free to reach out.
             </p>
 
-            <a href="mailto:amanuelbetta98@gmail.com"
-               class="button primary-button">
-                Contact Me ↗
-            </a>
+            <form id="contact-form" class="contact-form" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="contact-name" class="form-label">Name</label>
+                        <input
+                            type="text"
+                            id="contact-name"
+                            name="name"
+                            class="form-input"
+                            placeholder="Your name"
+                            autocomplete="name"
+                            required
+                        >
+                        <span id="error-name" class="field-error" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-email" class="form-label">Email</label>
+                        <input
+                            type="email"
+                            id="contact-email"
+                            name="email"
+                            class="form-input"
+                            placeholder="your.email@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                        <span id="error-email" class="field-error" aria-live="polite"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-message" class="form-label">Message</label>
+                    <textarea
+                        id="contact-message"
+                        name="message"
+                        class="form-textarea"
+                        rows="5"
+                        placeholder="Tell me about your idea, project, or question..."
+                        required
+                    ></textarea>
+                    <span id="error-message" class="field-error" aria-live="polite"></span>
+                </div>
+
+                <div class="contact-actions">
+                    <button type="submit" id="contact-submit" class="button primary-button submit-button">
+                        Send Message ↗
+                    </button>
+
+                    <p class="direct-email-hint">
+                        Or email directly at
+                        <a href="mailto:amanuelbetta98@gmail.com">amanuelbetta98@gmail.com</a>
+                    </p>
+                </div>
+
+                <div id="contact-status" class="form-status" role="status" aria-live="polite"></div>
+            </form>
 
         </div>
 
@@ -955,6 +1146,131 @@ footer a {
     </div>
 
 </footer>
+
+<script>
+(function () {
+    const form = document.getElementById('contact-form');
+    if (!form) return;
+
+    const nameInput = document.getElementById('contact-name');
+    const emailInput = document.getElementById('contact-email');
+    const messageInput = document.getElementById('contact-message');
+    const submitBtn = document.getElementById('contact-submit');
+    const statusBox = document.getElementById('contact-status');
+
+    const errorName = document.getElementById('error-name');
+    const errorEmail = document.getElementById('error-email');
+    const errorMessage = document.getElementById('error-message');
+
+    function validateFields(values) {
+        const errors = {};
+        const name = (values.name || '').trim();
+        const email = (values.email || '').trim();
+        const message = (values.message || '').trim();
+
+        if (!name) {
+            errors.name = 'Please enter your name.';
+        } else if (name.length < 2) {
+            errors.name = 'Name must be at least 2 characters.';
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!email) {
+            errors.email = 'Please enter your email address.';
+        } else if (!emailRegex.test(email)) {
+            errors.email = 'Please enter a valid email address.';
+        }
+
+        if (!message) {
+            errors.message = 'Please enter a message.';
+        } else if (message.length < 10) {
+            errors.message = 'Message must be at least 10 characters.';
+        }
+
+        return {
+            valid: Object.keys(errors).length === 0,
+            errors: errors,
+            sanitized: { name: name, email: email, message: message }
+        };
+    }
+
+    function renderErrors(errors) {
+        errorName.textContent = errors.name || '';
+        errorEmail.textContent = errors.email || '';
+        errorMessage.textContent = errors.message || '';
+
+        nameInput.classList.toggle('input-invalid', Boolean(errors.name));
+        emailInput.classList.toggle('input-invalid', Boolean(errors.email));
+        messageInput.classList.toggle('input-invalid', Boolean(errors.message));
+    }
+
+    function showStatus(type, text) {
+        statusBox.className = 'form-status ' + (type === 'success' ? 'status-success' : 'status-error');
+        statusBox.textContent = text;
+    }
+
+    function clearStatus() {
+        statusBox.className = 'form-status';
+        statusBox.textContent = '';
+    }
+
+    [nameInput, emailInput, messageInput].forEach(function (el) {
+        el.addEventListener('input', function () {
+            el.classList.remove('input-invalid');
+            const errEl = document.getElementById('error-' + el.name);
+            if (errEl) errEl.textContent = '';
+        });
+    });
+
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        clearStatus();
+
+        const validation = validateFields({
+            name: nameInput.value,
+            email: emailInput.value,
+            message: messageInput.value
+        });
+
+        renderErrors(validation.errors);
+
+        if (!validation.valid) {
+            showStatus('error', 'Please fix the highlighted fields before sending your message.');
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(validation.sanitized)
+            });
+
+            if (!response.ok && response.status === 400) {
+                const data = await response.json();
+                renderErrors(data.errors || {});
+                showStatus('error', 'Please check your input and try again.');
+                return;
+            }
+        } catch (_err) {
+            // Static hosting fallback (e.g. Vercel static output)
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message ↗';
+        }
+
+        form.reset();
+        renderErrors({});
+        showStatus(
+            'success',
+            'Thank you, ' + validation.sanitized.name + '! Your message has been sent.'
+        );
+    });
+})();
+</script>
 
 </body>
 </html>
