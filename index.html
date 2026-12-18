@@ -325,98 +325,152 @@ textarea:focus-visible {
 /* HERO */
 
 .hero {
-    min-height: 680px;
+    min-height: calc(100vh - 76px);
+    max-height: 820px;
+    padding: 0;
     display: flex;
     align-items: center;
     position: relative;
     overflow: hidden;
+    isolation: isolate;
 }
 
 .hero::before {
     content: "";
     position: absolute;
-    width: 640px;
-    height: 640px;
-    background: radial-gradient(circle, var(--blue-glow) 0%, transparent 68%);
+    width: 720px;
+    height: 720px;
+    background: radial-gradient(circle, rgba(100, 140, 255, 0.16) 0%, rgba(100, 140, 255, 0.04) 42%, transparent 70%);
     border-radius: 50%;
-    right: -120px;
-    top: -40px;
+    right: -140px;
+    top: -120px;
     pointer-events: none;
+    z-index: 0;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(244, 246, 250, 0.055) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse 75% 75% at 72% 45%, #000 0%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 75% at 72% 45%, #000 0%, transparent 78%);
+    pointer-events: none;
+    z-index: 0;
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
     align-items: center;
     gap: 64px;
-    padding: 84px 0;
+    padding: 64px 0 72px;
+    width: 88%;
 }
 
-.eyebrow {
+.hero-copy {
+    max-width: 640px;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
     color: var(--blue);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    margin-bottom: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 22px;
+}
+
+.hero-eyebrow-sep {
+    color: var(--muted);
+    font-weight: 500;
+}
+
+.hero-eyebrow-sub {
+    color: var(--text-secondary);
+    font-weight: 500;
 }
 
 .hero h1 {
     font-family: var(--font-display);
-    font-size: clamp(42px, 5.4vw, 68px);
+    font-size: clamp(2.65rem, 5.2vw, 4.45rem);
     font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.035em;
-    margin-bottom: 20px;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: var(--text);
+    margin-bottom: 22px;
+    text-wrap: balance;
 }
 
 .hero h1 span {
     color: var(--blue);
 }
 
-.hero h2 {
+.hero-lead {
     font-family: var(--font-body);
-    font-size: 19px;
+    font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
     color: var(--text-secondary);
     font-weight: 500;
+    line-height: 1.5;
     letter-spacing: -0.01em;
-    margin-bottom: 18px;
+    max-width: 48ch;
+    margin-bottom: 14px;
 }
 
 .hero-description {
     color: var(--muted);
-    max-width: 54ch;
-    font-size: 16px;
+    max-width: 52ch;
+    font-size: 15.5px;
     line-height: 1.75;
 }
 
 .hero-buttons {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 14px;
     margin-top: 32px;
 }
 
 .button {
-    display: inline-block;
-    padding: 13px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 24px;
     border-radius: var(--radius-sm);
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.01em;
-    transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.button svg {
+    transition: transform var(--transition-fast);
 }
 
 .primary-button {
     background: var(--blue);
     color: #ffffff;
+    box-shadow: 0 8px 24px rgba(100, 140, 255, 0.22);
 }
 
 .primary-button:hover {
     background: var(--blue-hover);
     transform: translateY(-2px);
+}
+
+.primary-button:hover svg {
+    transform: translate(2px, -2px);
 }
 
 .secondary-button {
@@ -431,28 +485,138 @@ textarea:focus-visible {
     transform: translateY(-2px);
 }
 
-.hero-image {
+.hero-copy-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 46px;
+    padding: 8px 6px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color var(--transition-fast);
+}
+
+.hero-copy-email:hover {
+    color: var(--text);
+}
+
+.hero-copy-email.is-copied {
+    color: #9ef2c0;
+}
+
+.hero-copy-email .icon-check {
+    display: none;
+}
+
+.hero-copy-email.is-copied .icon-copy {
+    display: none;
+}
+
+.hero-copy-email.is-copied .icon-check {
+    display: block;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.hero-meta-item {
+    color: var(--text-secondary);
+}
+
+.hero-meta-sep {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.hero-media {
     position: relative;
-    height: 430px;
-    max-width: 350px;
     width: 100%;
+    max-width: 380px;
     margin-left: auto;
 }
 
-.photo-placeholder {
+.hero-media::before {
+    content: "";
+    position: absolute;
+    inset: 14px -14px -14px 14px;
+    border: 1px solid rgba(100, 140, 255, 0.22);
+    border-radius: var(--radius-lg);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.portrait-frame {
+    position: relative;
+    z-index: 1;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-strong);
+    overflow: hidden;
+    background: radial-gradient(circle at top right, rgba(100, 140, 255, 0.16), transparent 62%), linear-gradient(155deg, var(--surface-elevated), var(--surface));
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+}
+
+.portrait-fallback {
     display: flex;
+    position: absolute;
+    inset: 0;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--border-accent);
-    border-radius: var(--radius-lg);
-    background: radial-gradient(circle at top right, rgba(100, 140, 255, 0.14), transparent 60%), linear-gradient(155deg, var(--surface-elevated), var(--surface));
-    color: var(--blue);
+    padding: 28px 28px 64px;
+    text-align: center;
+}
+
+.portrait-fallback-monogram {
     font-family: var(--font-display);
-    font-size: 13px;
+    font-size: 76px;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    letter-spacing: -0.05em;
+    color: var(--blue);
+    line-height: 1;
+}
+
+.portrait-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 48px 22px 20px;
+    background: linear-gradient(to top, rgba(8, 11, 18, 0.92) 0%, rgba(8, 11, 18, 0.45) 48%, transparent 100%);
+    pointer-events: none;
+}
+
+.portrait-caption-name {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+}
+
+.portrait-caption-role {
+    display: block;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 2px;
 }
 
 /* INTRO STRIP */
@@ -865,11 +1029,21 @@ footer a:hover {
 
 /* RESPONSIVE */
 
-@media(max-width:850px) {
+@media(max-width:960px) {
+
+    .hero {
+        min-height: auto;
+        max-height: none;
+    }
 
     .hero-content {
-        grid-template-columns: 1fr 0.7fr;
-        gap: 32px;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 40px;
+        padding: 56px 0 64px;
+    }
+
+    .hero-media {
+        max-width: 320px;
     }
 
     .about-grid {
@@ -899,36 +1073,56 @@ footer a:hover {
     .mobile-nav.is-open {
         display: block;
     }
-}
-
-@media(max-width:650px) {
-
-    .container {
-        width: 90%;
-    }
-
-    .hero {
-        min-height: auto;
-    }
 
     .hero-content {
         grid-template-columns: 1fr;
         text-align: center;
-        padding: 64px 0;
+        padding: 48px 0 56px;
+        gap: 40px;
     }
 
+    .hero-copy {
+        margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+        justify-content: center;
+    }
+
+    .hero-lead,
     .hero-description {
-        margin: auto;
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .hero-buttons {
         justify-content: center;
     }
 
-    .hero-image {
-        height: 320px;
-        width: 250px;
-        margin: 20px auto 0;
+    .hero-meta {
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    .hero-meta-sep {
+        display: none;
+    }
+
+    .hero-media {
+        max-width: 280px;
+        margin: 0 auto;
+    }
+
+    .hero-media::before {
+        inset: 10px -10px -10px 10px;
+    }
+}
+
+@media(max-width:650px) {
+
+    .container {
+        width: 90%;
     }
 
     .strip-content {
@@ -1053,52 +1247,86 @@ footer a:hover {
 
 <main>
 
-<div class="hero" id="home">
+<section class="hero" id="home" aria-labelledby="hero-title">
 
     <div class="container hero-content">
 
-        <div>
+        <div class="hero-copy">
 
-            <p class="eyebrow">WELCOME TO MY DIGITAL SPACE</p>
+            <p class="hero-eyebrow">
+                <span>Amanuel Betta</span>
+                <span class="hero-eyebrow-sep" aria-hidden="true">·</span>
+                <span class="hero-eyebrow-sub">Student &amp; Aspiring Developer</span>
+            </p>
 
-            <h1>
-                Building Ideas.<br>
-                Creating <span>Solutions.</span>
+            <h1 id="hero-title">
+                Building ideas into reliable <span>software.</span>
             </h1>
 
-            <h2>I'm Amanuel Betta — Student & Aspiring Developer.</h2>
+            <p class="hero-lead">
+                Turning curiosity in HTML, CSS, and C++ into clean, practical web and software projects.
+            </p>
 
             <p class="hero-description">
-                Passionate about technology, programming, and building
-                meaningful digital experiences. I turn ideas into
-                projects while continuously learning and growing.
+                I'm a software development student focused on mastering core engineering fundamentals, solving everyday problems with code, and building projects that show steady growth.
             </p>
 
             <div class="hero-buttons">
                 <a href="#projects" class="button primary-button">
-                    Explore My Work ↗
+                    <span>Explore Projects</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
                 </a>
 
                 <a href="#contact" class="button secondary-button">
-                    Get In Touch
+                    Get in Touch
                 </a>
+
+                <button
+                    type="button"
+                    id="hero-copy-email"
+                    class="hero-copy-email"
+                    data-email="amanuelbetta98@gmail.com"
+                    aria-label="Copy email address amanuelbetta98@gmail.com"
+                >
+                    <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span id="hero-copy-label">Copy email</span>
+                </button>
+            </div>
+
+            <div class="hero-meta" aria-label="Core focus">
+                <span class="hero-meta-item">HTML · CSS · C++</span>
+                <span class="hero-meta-sep" aria-hidden="true">·</span>
+                <span>Open to internships &amp; project collaborations</span>
             </div>
 
         </div>
 
-        <div class="hero-image">
+        <figure class="hero-media">
 
-            <!-- Replace this placeholder with your personal photo -->
-
-            <div class="photo-placeholder">
-                YOUR PHOTO
+            <div class="portrait-frame" id="portrait-frame" aria-label="Profile area for Amanuel Betta">
+                <div class="portrait-fallback" aria-hidden="true">
+                    <span class="portrait-fallback-monogram">AB</span>
+                </div>
+                <figcaption class="portrait-caption">
+                    <span class="portrait-caption-name">Amanuel Betta</span>
+                    <span class="portrait-caption-role">Web Development &amp; C++</span>
+                </figcaption>
             </div>
 
-        </div>
+        </figure>
 
     </div>
 
-</div>
+</section>
 
 <!-- INTRO STRIP -->
 
@@ -1743,6 +1971,53 @@ footer a:hover {
 
     updateHeaderOffset();
     updateScrollUI();
+})();
+
+(function () {
+    const copyBtn = document.getElementById('hero-copy-email');
+    const copyLabel = document.getElementById('hero-copy-label');
+    if (!copyBtn || !copyLabel) return;
+
+    let resetTimer = null;
+
+    copyBtn.addEventListener('click', async function () {
+        const email = copyBtn.getAttribute('data-email') || '';
+        if (!email) return;
+
+        let copied = false;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            try {
+                await navigator.clipboard.writeText(email);
+                copied = true;
+            } catch (_err) {
+                copied = false;
+            }
+        }
+
+        if (!copied) {
+            const temp = document.createElement('textarea');
+            temp.value = email;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                copied = document.execCommand('copy');
+            } catch (_err) {
+                copied = false;
+            }
+            document.body.removeChild(temp);
+        }
+
+        if (resetTimer) clearTimeout(resetTimer);
+        copyBtn.classList.toggle('is-copied', copied);
+        copyLabel.textContent = copied ? 'Email copied' : email;
+        resetTimer = window.setTimeout(function () {
+            copyBtn.classList.remove('is-copied');
+            copyLabel.textContent = 'Copy email';
+        }, 2500);
+    });
 })();
 </script>
 
