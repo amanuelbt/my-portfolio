@@ -549,6 +549,7 @@ textarea:focus-visible {
     width: 100%;
     max-width: 380px;
     margin-left: auto;
+    --portrait-position: center 20%;
 }
 
 .hero-media::before {
@@ -569,18 +570,65 @@ textarea:focus-visible {
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-strong);
     overflow: hidden;
-    background: radial-gradient(circle at top right, rgba(100, 140, 255, 0.16), transparent 62%), linear-gradient(155deg, var(--surface-elevated), var(--surface));
+    background:
+        radial-gradient(circle at 50% 40%, rgba(100, 140, 255, 0.14), transparent 58%),
+        radial-gradient(circle at top right, rgba(100, 140, 255, 0.12), transparent 62%),
+        linear-gradient(155deg, var(--surface-elevated), var(--surface));
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+}
+
+.portrait-frame::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: calc(var(--radius-lg) - 6px);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.portrait-img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: var(--portrait-position);
+    transition: transform 360ms var(--ease-out);
+}
+
+@media (hover: hover) {
+    .portrait-frame:hover .portrait-img {
+        transform: scale(1.02);
+    }
+}
+
+.portrait-frame.has-portrait::after {
+    display: none;
+}
+
+.portrait-frame.has-portrait .portrait-fallback {
+    display: none;
+}
+
+.portrait-frame.has-fallback .portrait-img {
+    display: none;
+}
+
+.portrait-frame.has-fallback .portrait-fallback {
+    display: flex;
 }
 
 .portrait-fallback {
     display: flex;
     position: absolute;
     inset: 0;
+    z-index: 0;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 28px 28px 64px;
+    padding: 28px 28px 72px;
     text-align: center;
 }
 
@@ -595,11 +643,13 @@ textarea:focus-visible {
 
 .portrait-caption {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 48px 22px 20px;
-    background: linear-gradient(to top, rgba(8, 11, 18, 0.92) 0%, rgba(8, 11, 18, 0.45) 48%, transparent 100%);
+    z-index: 2;
+    left: 1px;
+    right: 1px;
+    bottom: 1px;
+    padding: 52px 22px 20px;
+    border-radius: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px);
+    background: linear-gradient(to top, rgba(8, 11, 18, 0.92) 0%, rgba(8, 11, 18, 0.48) 48%, transparent 100%);
     pointer-events: none;
 }
 
@@ -1114,6 +1164,10 @@ footer a:hover {
         margin: 0 auto;
     }
 
+    .portrait-frame {
+        aspect-ratio: 4 / 5;
+    }
+
     .hero-media::before {
         inset: 10px -10px -10px 10px;
     }
@@ -1169,6 +1223,14 @@ footer a:hover {
 
     .hero h1 {
         font-size: 40px;
+    }
+
+    .hero-media {
+        max-width: 240px;
+    }
+
+    .portrait-fallback-monogram {
+        font-size: 62px;
     }
 }
 
@@ -1312,15 +1374,32 @@ footer a:hover {
 
         <figure class="hero-media">
 
-            <div class="portrait-frame" id="portrait-frame" aria-label="Profile area for Amanuel Betta">
+            <div class="portrait-frame" id="portrait-frame" aria-label="Portrait frame for Amanuel Betta">
+                <!--
+                  To add your real professional portrait:
+                  1. Save your photo at /assets/images/profile.jpg (recommended 3:4 ratio, e.g. 900x1200).
+                  2. Uncomment the <img> below. Adjust --portrait-position (default: center 20%) if needed.
+                  <img
+                      src="/assets/images/profile.jpg"
+                      alt="Portrait of Amanuel Betta, student and aspiring software developer"
+                      class="portrait-img"
+                      width="900"
+                      height="1200"
+                      decoding="async"
+                      fetchpriority="high"
+                      onload="this.parentElement.classList.add('has-portrait')"
+                      onerror="this.parentElement.classList.add('has-fallback')"
+                  >
+                -->
                 <div class="portrait-fallback" aria-hidden="true">
                     <span class="portrait-fallback-monogram">AB</span>
                 </div>
-                <figcaption class="portrait-caption">
-                    <span class="portrait-caption-name">Amanuel Betta</span>
-                    <span class="portrait-caption-role">Web Development &amp; C++</span>
-                </figcaption>
             </div>
+
+            <figcaption class="portrait-caption">
+                <span class="portrait-caption-name">Amanuel Betta</span>
+                <span class="portrait-caption-role">Web Development &amp; C++</span>
+            </figcaption>
 
         </figure>
 
