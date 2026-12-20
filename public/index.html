@@ -1056,19 +1056,34 @@ section {
 .projects-heading {
     display: flex;
     justify-content: space-between;
-    align-items: end;
-    flex-wrap: wrap;
-    gap: 20px;
-    margin-bottom: 40px;
+    align-items: flex-end;
+    gap: 32px;
+    margin-bottom: 44px;
+}
+
+.projects-heading-copy {
+    max-width: 560px;
+}
+
+.projects-heading .section-title {
+    margin-bottom: 0;
+}
+
+.projects-heading .section-description {
+    max-width: 44ch;
+    font-size: 15px;
+    line-height: 1.7;
 }
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
 }
 
 .project-card {
+    display: flex;
+    flex-direction: column;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
@@ -1082,33 +1097,370 @@ section {
 }
 
 .project-visual {
-    min-height: 204px;
-    background: radial-gradient(circle at top, rgba(100, 140, 255, 0.14), transparent 65%), linear-gradient(155deg, #16233c, var(--surface));
+    height: 236px;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(100, 140, 255, 0.14), transparent 68%),
+        linear-gradient(180deg, #0e1524 0%, #0b101b 100%);
     border-bottom: 1px solid var(--border);
+    padding: 24px 28px 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.preview-window {
+    width: 100%;
+    height: 100%;
+    background: #080b12;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 260ms var(--ease-out);
+}
+
+@media (hover: hover) {
+    .project-card:hover .preview-window {
+        transform: translateY(-4px);
+    }
+}
+
+.preview-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 14px;
+    background: rgba(255, 255, 255, 0.025);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+}
+
+.preview-bar-label {
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+}
+
+.preview-bar-meta {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10.5px;
+    color: var(--placeholder);
+}
+
+.preview-body {
+    flex: 1;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Preview 01: Semantic HTML wireframe */
+.preview-html-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.preview-html-brand {
+    width: 64px;
+    height: 8px;
+    border-radius: 3px;
+    background: var(--text-secondary);
+    opacity: 0.85;
+}
+
+.preview-html-nav {
+    display: flex;
+    gap: 8px;
+}
+
+.preview-html-nav span {
+    width: 24px;
+    height: 5px;
+    border-radius: 2px;
+    background: rgba(157, 168, 189, 0.45);
+}
+
+.preview-html-cols {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 12px;
+}
+
+.preview-html-main,
+.preview-html-aside {
+    padding: 12px;
+    border-radius: 6px;
+    background: rgba(16, 22, 34, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.preview-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 9.5px;
+    color: var(--blue);
+    margin-bottom: 2px;
+}
+
+.preview-line {
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(207, 215, 230, 0.24);
+}
+
+.preview-line.is-title {
+    width: 72%;
+    height: 9px;
+    background: rgba(244, 246, 250, 0.72);
+}
+
+.preview-line.is-short {
+    width: 56%;
+}
+
+.preview-line.is-med {
+    width: 84%;
+}
+
+.preview-line.is-muted {
+    background: rgba(157, 168, 189, 0.22);
+}
+
+/* Preview 02: Personal Portfolio mini hero */
+.preview-portfolio-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.preview-portfolio-logo {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+}
+
+.preview-portfolio-logo span {
+    color: var(--blue);
+}
+
+.preview-portfolio-links {
+    display: flex;
+    gap: 10px;
+}
+
+.preview-portfolio-links span {
+    width: 22px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(157, 168, 189, 0.45);
+}
+
+.preview-portfolio-links span.is-on {
+    background: var(--blue);
+}
+
+.preview-portfolio-hero {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 16px;
+    align-items: center;
+}
+
+.preview-portfolio-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.preview-portfolio-headline {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    color: var(--text);
+}
+
+.preview-portfolio-headline span {
+    color: var(--blue);
+}
+
+.preview-portfolio-actions {
+    display: flex;
+    gap: 7px;
+    margin-top: 6px;
+}
+
+.preview-btn-primary {
+    width: 58px;
+    height: 18px;
+    border-radius: 4px;
+    background: var(--blue);
+}
+
+.preview-btn-secondary {
+    width: 46px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.preview-portfolio-card {
+    height: 106px;
+    border-radius: 8px;
+    background:
+        radial-gradient(circle at 50% 42%, rgba(100, 140, 255, 0.18), transparent 62%),
+        linear-gradient(155deg, #161e2e, #101622);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 28px;
-}
-
-.project-visual span {
     font-family: var(--font-display);
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #93b0ff;
-    text-align: center;
+    letter-spacing: -0.04em;
+    color: var(--blue);
 }
 
+/* Preview 03: C++ Console Payroll output */
+.preview-console-body {
+    flex: 1;
+    padding: 15px 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.preview-code-line {
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.preview-code-line strong {
+    color: var(--blue);
+    font-weight: 600;
+}
+
+.preview-table {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 8px;
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+}
+
+.preview-table-row {
+    display: grid;
+    grid-template-columns: 1.3fr 0.65fr 0.75fr;
+    gap: 8px;
+    font-size: 10.5px;
+    align-items: center;
+}
+
+.preview-table-row span:not(:first-child) {
+    text-align: right;
+}
+
+.preview-table-row.is-head {
+    color: var(--placeholder);
+    font-size: 9.5px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.preview-table-row .val-accent {
+    color: #93b0ff;
+    font-weight: 600;
+}
+
+/* Preview 04: Next builds stack blueprint */
+.preview-roadmap-body {
+    flex: 1;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+}
+
+.preview-roadmap-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: rgba(16, 22, 34, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.preview-roadmap-name {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.preview-roadmap-role {
+    font-size: 11px;
+    color: var(--blue);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* Card content */
 .project-info {
-    padding: 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 28px 28px;
+}
+
+.project-meta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
 }
 
 .project-category {
     color: var(--blue);
-    font-size: 11px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.project-index {
+    font-family: var(--font-display);
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 0.16em;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
 }
 
 .project-info h3 {
@@ -1116,29 +1468,65 @@ section {
     font-size: 22px;
     font-weight: 700;
     letter-spacing: -0.02em;
-    margin: 10px 0;
+    color: var(--text);
+    margin-bottom: 10px;
 }
 
 .project-info p {
     color: var(--muted);
     font-size: 14px;
-    line-height: 1.75;
+    line-height: 1.72;
+    margin-bottom: 22px;
 }
 
-.project-tech {
-    display: inline-block;
-    margin-top: 18px;
+.project-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+}
+
+.project-tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     color: var(--text-secondary);
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 500;
-    letter-spacing: 0.02em;
 }
 
 .project-tech + .project-tech::before {
     content: "·";
     color: var(--blue);
-    margin: 0 8px;
+    margin: 0 7px;
     font-weight: 700;
+}
+
+.project-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    white-space: nowrap;
+    transition: color var(--transition-fast);
+}
+
+.project-link:hover {
+    color: #93b0ff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.project-link-note {
+    font-size: 12.5px;
+    color: var(--placeholder);
+    white-space: nowrap;
 }
 
 /* CONTACT */
@@ -1364,6 +1752,22 @@ footer a:hover {
     .skills-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .projects-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 36px;
+    }
+
+    .projects-heading .section-description {
+        max-width: 60ch;
+    }
+
+    .project-visual {
+        padding: 20px 20px 0;
+        height: 218px;
+    }
 }
 
 @media(max-width:768px) {
@@ -1491,6 +1895,16 @@ footer a:hover {
 
     .projects-grid {
         grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .project-info {
+        padding: 24px;
+    }
+
+    .project-visual {
+        height: 224px;
+        padding: 20px 20px 0;
     }
 
     section {
@@ -1993,22 +2407,20 @@ footer a:hover {
 
 <!-- PROJECTS -->
 
-<section id="projects">
+<section id="projects" aria-labelledby="projects-title">
 
     <div class="container">
 
         <div class="projects-heading">
 
-            <div>
+            <div class="projects-heading-copy">
                 <p class="section-label">03 / SELECTED WORK</p>
-
-                <h2 class="section-title">Projects I've built.</h2>
-
-                <p class="section-description">
-                    A collection of projects that represent my
-                    learning journey and practical experience.
-                </p>
+                <h2 id="projects-title" class="section-title">Projects I've built.</h2>
             </div>
+
+            <p class="section-description">
+                A growing collection of web and programming projects reflecting hands-on practice with structure, styling, and problem solving.
+            </p>
 
         </div>
 
@@ -2016,22 +2428,60 @@ footer a:hover {
 
             <article class="project-card">
 
-                <div class="project-visual">
-                    <span>WEB / 01</span>
+                <div class="project-visual" aria-hidden="true">
+                    <div class="preview-window">
+                        <div class="preview-bar">
+                            <span class="preview-bar-label">First Website</span>
+                            <span class="preview-bar-meta">index.html</span>
+                        </div>
+                        <div class="preview-body">
+                            <div class="preview-html-header">
+                                <span class="preview-html-brand"></span>
+                                <div class="preview-html-nav">
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                            <div class="preview-html-cols">
+                                <div class="preview-html-main">
+                                    <span class="preview-tag">&lt;main&gt;</span>
+                                    <span class="preview-line is-title"></span>
+                                    <span class="preview-line is-med"></span>
+                                    <span class="preview-line is-muted"></span>
+                                    <span class="preview-line is-short is-muted"></span>
+                                </div>
+                                <div class="preview-html-aside">
+                                    <span class="preview-tag">&lt;aside&gt;</span>
+                                    <span class="preview-line is-med"></span>
+                                    <span class="preview-line is-short is-muted"></span>
+                                    <span class="preview-line is-muted"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="project-info">
 
-                    <span class="project-category">WEB DEVELOPMENT</span>
+                    <div class="project-meta-row">
+                        <span class="project-category">Web Development</span>
+                        <span class="project-index" aria-hidden="true">01</span>
+                    </div>
 
                     <h3>My First Website</h3>
 
                     <p>
-                        A website created to practice HTML and
-                        understand the foundations of web development.
+                        An early multi-section web page built to practice semantic HTML structure, headings, links, and organizing readable content directly in the browser.
                     </p>
 
-                    <span class="project-tech">HTML</span>
+                    <div class="project-footer">
+                        <div class="project-tech-list">
+                            <span class="project-tech">HTML</span>
+                            <span class="project-tech">Semantic Markup</span>
+                        </div>
+                        <span class="project-link-note">No public link yet</span>
+                    </div>
 
                 </div>
 
@@ -2039,23 +2489,58 @@ footer a:hover {
 
             <article class="project-card">
 
-                <div class="project-visual">
-                    <span>PORTFOLIO / 02</span>
+                <div class="project-visual" aria-hidden="true">
+                    <div class="preview-window">
+                        <div class="preview-bar">
+                            <span class="preview-bar-label">Developer Portfolio</span>
+                            <span class="preview-bar-meta">live preview</span>
+                        </div>
+                        <div class="preview-body">
+                            <div class="preview-portfolio-nav">
+                                <span class="preview-portfolio-logo">AMANUEL<span>.</span></span>
+                                <div class="preview-portfolio-links">
+                                    <span class="is-on"></span>
+                                    <span></span>
+                                    <span></span>
+                                    <span></span>
+                                </div>
+                            </div>
+                            <div class="preview-portfolio-hero">
+                                <div class="preview-portfolio-copy">
+                                    <span class="preview-portfolio-headline">Building ideas into reliable <span>software.</span></span>
+                                    <span class="preview-line is-med is-muted"></span>
+                                    <div class="preview-portfolio-actions">
+                                        <span class="preview-btn-primary"></span>
+                                        <span class="preview-btn-secondary"></span>
+                                    </div>
+                                </div>
+                                <div class="preview-portfolio-card">AB</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="project-info">
 
-                    <span class="project-category">PERSONAL PROJECT</span>
+                    <div class="project-meta-row">
+                        <span class="project-category">Personal Project</span>
+                        <span class="project-index" aria-hidden="true">02</span>
+                    </div>
 
                     <h3>Personal Portfolio</h3>
 
                     <p>
-                        A personal website designed to showcase
-                        my background, technical skills, and projects.
+                        This responsive portfolio website showcasing my background, technical skills, and projects, complete with smooth section navigation, mobile drawer menu, and contact form validation.
                     </p>
 
-                    <span class="project-tech">HTML</span>
-                    <span class="project-tech">CSS</span>
+                    <div class="project-footer">
+                        <div class="project-tech-list">
+                            <span class="project-tech">HTML</span>
+                            <span class="project-tech">CSS</span>
+                            <span class="project-tech">JavaScript</span>
+                        </div>
+                        <a href="#home" class="project-link">View Live Site <span aria-hidden="true">↑</span></a>
+                    </div>
 
                 </div>
 
@@ -2063,24 +2548,61 @@ footer a:hover {
 
             <article class="project-card">
 
-                <div class="project-visual">
-                    <span>C++ / 03</span>
+                <div class="project-visual" aria-hidden="true">
+                    <div class="preview-window">
+                        <div class="preview-bar">
+                            <span class="preview-bar-label">Employee Payroll</span>
+                            <span class="preview-bar-meta">payroll.cpp</span>
+                        </div>
+                        <div class="preview-console-body">
+                            <div class="preview-code-line"><strong>struct</strong> Employee { name, hours, rate };</div>
+                            <div class="preview-table">
+                                <div class="preview-table-row is-head">
+                                    <span>Record</span>
+                                    <span>Hours</span>
+                                    <span>Weekly Pay</span>
+                                </div>
+                                <div class="preview-table-row">
+                                    <span>Employee 01</span>
+                                    <span>40</span>
+                                    <span class="val-accent">Calculated</span>
+                                </div>
+                                <div class="preview-table-row">
+                                    <span>Employee 02</span>
+                                    <span>35</span>
+                                    <span class="val-accent">Calculated</span>
+                                </div>
+                                <div class="preview-table-row">
+                                    <span>Employee 03</span>
+                                    <span>42</span>
+                                    <span class="val-accent">Calculated</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="project-info">
 
-                    <span class="project-category">C++ PROGRAMMING</span>
+                    <div class="project-meta-row">
+                        <span class="project-category">C++ Programming</span>
+                        <span class="project-index" aria-hidden="true">03</span>
+                    </div>
 
                     <h3>Employee Payroll System</h3>
 
                     <p>
-                        A program for recording employee working
-                        hours and calculating weekly salaries.
+                        A structured C++ console program that stores employee records, tracks working hours, and computes weekly salaries using arrays and custom data structures.
                     </p>
 
-                    <span class="project-tech">C++</span>
-                    <span class="project-tech">Arrays</span>
-                    <span class="project-tech">Structures</span>
+                    <div class="project-footer">
+                        <div class="project-tech-list">
+                            <span class="project-tech">C++</span>
+                            <span class="project-tech">Arrays</span>
+                            <span class="project-tech">Structures</span>
+                        </div>
+                        <span class="project-link-note">Source on request</span>
+                    </div>
 
                 </div>
 
@@ -2088,23 +2610,50 @@ footer a:hover {
 
             <article class="project-card">
 
-                <div class="project-visual">
-                    <span>MORE / 04</span>
+                <div class="project-visual" aria-hidden="true">
+                    <div class="preview-window">
+                        <div class="preview-bar">
+                            <span class="preview-bar-label">Upcoming Builds</span>
+                            <span class="preview-bar-meta">in planning</span>
+                        </div>
+                        <div class="preview-roadmap-body">
+                            <div class="preview-roadmap-row">
+                                <span class="preview-roadmap-name">Component Interfaces</span>
+                                <span class="preview-roadmap-role">React</span>
+                            </div>
+                            <div class="preview-roadmap-row">
+                                <span class="preview-roadmap-name">Interactive State &amp; Logic</span>
+                                <span class="preview-roadmap-role">JavaScript</span>
+                            </div>
+                            <div class="preview-roadmap-row">
+                                <span class="preview-roadmap-name">Auth &amp; Database Layer</span>
+                                <span class="preview-roadmap-role">Supabase</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="project-info">
 
-                    <span class="project-category">CONTINUOUS LEARNING</span>
+                    <div class="project-meta-row">
+                        <span class="project-category">In Progress</span>
+                        <span class="project-index" aria-hidden="true">04</span>
+                    </div>
 
                     <h3>What's Next?</h3>
 
                     <p>
-                        Exploring new technologies and developing
-                        more practical projects as I grow as a developer.
+                        Currently planning full-stack practice projects combining reusable React interfaces, client-side JavaScript logic, and Supabase data persistence as I expand my engineering toolkit.
                     </p>
 
-                    <span class="project-tech">Learning</span>
-                    <span class="project-tech">Development</span>
+                    <div class="project-footer">
+                        <div class="project-tech-list">
+                            <span class="project-tech">JavaScript</span>
+                            <span class="project-tech">React</span>
+                            <span class="project-tech">Supabase</span>
+                        </div>
+                        <a href="#contact" class="project-link">Discuss an Idea <span aria-hidden="true">↗</span></a>
+                    </div>
 
                 </div>
 
