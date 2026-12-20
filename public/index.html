@@ -544,6 +544,8 @@ textarea:focus-visible {
     font-weight: 700;
 }
 
+/* HERO PORTRAIT */
+
 .hero-media {
     position: relative;
     width: 100%;
@@ -565,16 +567,15 @@ textarea:focus-visible {
 .portrait-frame {
     position: relative;
     z-index: 1;
-    width: 100%;
     aspect-ratio: 3 / 4;
     border-radius: var(--radius-lg);
-    border: 1px solid var(--border-strong);
     overflow: hidden;
+    border: 1px solid var(--border-strong);
     background:
-        radial-gradient(circle at 50% 40%, rgba(100, 140, 255, 0.14), transparent 58%),
-        radial-gradient(circle at top right, rgba(100, 140, 255, 0.12), transparent 62%),
-        linear-gradient(155deg, var(--surface-elevated), var(--surface));
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+        radial-gradient(circle at 28% 22%, rgba(100, 140, 255, 0.22), transparent 58%),
+        radial-gradient(circle at 78% 82%, rgba(100, 140, 255, 0.1), transparent 52%),
+        linear-gradient(160deg, var(--surface-elevated), #090e1c);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42);
 }
 
 .portrait-frame::after {
@@ -582,9 +583,9 @@ textarea:focus-visible {
     position: absolute;
     inset: 12px;
     border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: calc(var(--radius-lg) - 6px);
+    border-radius: calc(var(--radius-lg) - 8px);
     pointer-events: none;
-    z-index: 1;
+    z-index: 3;
 }
 
 .portrait-img {
@@ -595,41 +596,28 @@ textarea:focus-visible {
     display: block;
     object-fit: cover;
     object-position: var(--portrait-position);
-    transition: transform 360ms var(--ease-out);
+    transition: transform 0.6s var(--ease-out);
 }
 
-@media (hover: hover) {
-    .portrait-frame:hover .portrait-img {
-        transform: scale(1.02);
-    }
-}
-
-.portrait-frame.has-portrait::after {
-    display: none;
+.portrait-frame.has-portrait:hover .portrait-img {
+    transform: scale(1.025);
 }
 
 .portrait-frame.has-portrait .portrait-fallback {
     display: none;
 }
 
-.portrait-frame.has-fallback .portrait-img {
-    display: none;
-}
-
-.portrait-frame.has-fallback .portrait-fallback {
-    display: flex;
-}
-
 .portrait-fallback {
-    display: flex;
     position: absolute;
     inset: 0;
-    z-index: 0;
+    display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 28px 28px 72px;
+    gap: 12px;
+    padding: 32px;
     text-align: center;
+    z-index: 1;
 }
 
 .portrait-fallback-monogram {
@@ -637,36 +625,39 @@ textarea:focus-visible {
     font-size: 76px;
     font-weight: 700;
     letter-spacing: -0.05em;
-    color: var(--blue);
     line-height: 1;
+    color: var(--blue);
+    opacity: 0.92;
+}
+
+.portrait-fallback-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
 }
 
 .portrait-caption {
-    position: absolute;
-    z-index: 2;
-    left: 1px;
-    right: 1px;
-    bottom: 1px;
-    padding: 52px 22px 20px;
-    border-radius: 0 0 calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px);
-    background: linear-gradient(to top, rgba(8, 11, 18, 0.92) 0%, rgba(8, 11, 18, 0.48) 48%, transparent 100%);
-    pointer-events: none;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 0 2px;
+    font-size: 13px;
+    color: var(--muted);
 }
 
 .portrait-caption-name {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
     color: var(--text);
+    font-weight: 600;
 }
 
 .portrait-caption-role {
-    display: block;
-    font-size: 13px;
     color: var(--text-secondary);
-    margin-top: 2px;
 }
 
 /* INTRO STRIP */
@@ -724,6 +715,10 @@ section {
 
 /* ABOUT */
 
+#about {
+    overflow-x: clip;
+}
+
 .about-grid {
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -734,47 +729,734 @@ section {
 .about-aside {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    align-items: center;
+    gap: 24px;
 }
 
-.about-box {
-    min-height: 280px;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-lg);
-    background:
-        radial-gradient(circle at top left, rgba(100, 140, 255, 0.14), transparent 60%),
-        linear-gradient(155deg, var(--surface-elevated), var(--surface));
+.about-aside .about-facts {
+    width: 100%;
+    max-width: 360px;
+}
+
+/* 3D HANGING DEVELOPER ID BADGE (ABOUT ME) */
+
+.about-badge-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 336px;
+    margin: 0 auto;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 36px 32px 28px;
+    align-items: center;
+    --portrait-position: center 20%;
+    --glare-x: 28%;
+    --glare-y: 22%;
+    --glare-opacity: 0.24;
+    --shadow-x: 0px;
+    --shadow-scale: 1;
 }
 
-.about-motto {
+.badge-stage {
+    position: relative;
+    width: 100%;
+    max-width: 326px;
+    padding-top: 86px;
+    padding-bottom: 18px;
+    perspective: 1300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    touch-action: pan-y;
+}
+
+/* Brushed metallic wall mount anchor inside About Me */
+.lanyard-anchor {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 11px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #525d70 0%, #242b38 55%, #11151d 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    z-index: 4;
+}
+
+/* Soft depth shadow beneath hanging badge */
+.badge-ambient-shadow {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    width: 78%;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(120, 10, 26, 0.24) 45%, transparent 74%);
+    filter: blur(8px);
+    transform: translate3d(calc(-50% + var(--shadow-x)), 0, 0) scaleX(var(--shadow-scale));
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Single hanging assembly — lanyard + metal hardware + badge move together */
+.lanyard-pivot {
+    position: relative;
+    width: 100%;
+    transform-origin: 50% -86px;
+    transform-style: preserve-3d;
+    will-change: transform;
+    z-index: 2;
+}
+
+/* Woven red fabric lanyard strap */
+.lanyard-strap {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 2px);
+    width: 28px;
+    height: 88px;
+    transform: translateX(-50%);
+    border-radius: 0 0 3px 3px;
+    background-color: #a61424;
+    background-image:
+        linear-gradient(90deg,
+            rgba(0, 0, 0, 0.36) 0%,
+            rgba(255, 110, 125, 0.16) 14%,
+            rgba(182, 24, 42, 0.08) 28%,
+            rgba(255, 255, 255, 0.08) 50%,
+            rgba(0, 0, 0, 0.14) 76%,
+            rgba(0, 0, 0, 0.42) 100%),
+        repeating-linear-gradient(45deg,
+            rgba(255, 255, 255, 0.05) 0px,
+            rgba(255, 255, 255, 0.05) 1px,
+            transparent 1px,
+            transparent 4px),
+        repeating-linear-gradient(-45deg,
+            rgba(0, 0, 0, 0.16) 0px,
+            rgba(0, 0, 0, 0.16) 1px,
+            transparent 1px,
+            transparent 4px),
+        linear-gradient(180deg, #5d0812 0%, #9b1222 45%, #c41d31 85%, #8a0f1c 100%);
+    box-shadow:
+        inset 3px 0 0 rgba(255, 255, 255, 0.08),
+        inset -3px 0 0 rgba(0, 0, 0, 0.28),
+        6px 0 18px rgba(0, 0, 0, 0.42);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.lanyard-strap::before,
+.lanyard-strap::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 8px;
+    width: 1px;
+    border-left: 1px dashed rgba(255, 210, 215, 0.26);
+}
+
+.lanyard-strap::before {
+    left: 4px;
+}
+
+.lanyard-strap::after {
+    right: 4px;
+}
+
+/* Metallic crimp clamp, swivel ring & lobster hook */
+.lanyard-hardware {
+    position: absolute;
+    left: 50%;
+    top: -40px;
+    transform: translateX(-50%) translateZ(6px);
+    width: 44px;
+    height: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    z-index: 8;
+}
+
+.hw-clamp {
+    width: 34px;
+    height: 18px;
+    border-radius: 3px 3px 6px 6px;
+    background: linear-gradient(180deg, #edf1f7 0%, #9ba4b2 28%, #47505e 68%, #cfd6e2 100%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    position: relative;
+}
+
+.hw-clamp::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle at 35% 35%, #f5f7fa, #677180 65%, #2b323d 100%);
+}
+
+.hw-hook-svg {
+    width: 30px;
+    height: 52px;
+    margin-top: -3px;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.62));
+}
+
+/* 3D card tilt + flip wrapper */
+.badge-tilt {
+    position: relative;
+    width: 100%;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.badge-flipper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 326 / 516;
+    transform-style: preserve-3d;
+    transition: transform 740ms cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+    border-radius: 22px;
+    outline-offset: 6px;
+}
+
+.badge-flipper.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.badge-flipper:focus-visible {
+    outline: 2px solid #ff6b7c;
+    outline-offset: 6px;
+}
+
+/* Front & Back shared face styles */
+.badge-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border: 1px solid rgba(255, 118, 132, 0.28);
+    background:
+        radial-gradient(ellipse 85% 58% at 86% 12%, rgba(214, 28, 52, 0.44) 0%, transparent 56%),
+        radial-gradient(ellipse 75% 60% at 14% 88%, rgba(140, 14, 30, 0.4) 0%, transparent 60%),
+        linear-gradient(156deg, #2b070e 0%, #140508 38%, #09080c 72%, #24050c 100%);
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.66),
+        0 10px 26px rgba(130, 12, 28, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    color: #f8f4f5;
+    text-align: left;
+}
+
+.badge-face--front {
+    transform: translateZ(1px);
+    padding: 36px 24px 22px;
+}
+
+.badge-face--back {
+    transform: rotateY(180deg) translateZ(1px);
+    padding: 32px 20px 16px;
+    cursor: default;
+}
+
+/* Decorative curved guilloché / pass artwork lines */
+.badge-art-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.44;
+}
+
+/* Subtle moving glossy sheen responding to cursor tilt */
+.badge-gloss {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+    background: radial-gradient(
+        circle 240px at var(--glare-x) var(--glare-y),
+        rgba(255, 232, 235, 0.24) 0%,
+        rgba(255, 110, 130, 0.08) 38%,
+        transparent 72%
+    );
+    mix-blend-mode: screen;
+    opacity: var(--glare-opacity);
+    transition: opacity 260ms var(--ease-out);
+}
+
+/* Top punched oval lanyard slot */
+.badge-slot {
+    position: absolute;
+    top: 13px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 54px;
+    height: 12px;
+    border-radius: 999px;
+    background: #06070b;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, 0.9),
+        0 1px 0 rgba(255, 255, 255, 0.12);
+    z-index: 4;
+}
+
+.badge-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Front layout: bold membership pass (name, title, location) */
+.badge-front-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.badge-pass-brand {
     font-family: var(--font-display);
-    font-size: clamp(26px, 2.8vw, 32px);
+    font-size: 11px;
     font-weight: 700;
-    line-height: 1.22;
-    letter-spacing: -0.025em;
+    letter-spacing: 0.14em;
+    color: #f4d6da;
+    text-transform: uppercase;
+}
+
+.badge-pass-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10.5px;
+    color: rgba(255, 172, 182, 0.82);
+    letter-spacing: 0.08em;
+}
+
+.badge-front-hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 0 18px;
+}
+
+.badge-front-emblem {
+    width: 68px;
+    height: 68px;
+    margin-bottom: 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 120, 136, 0.34);
+    background:
+        radial-gradient(circle at 30% 25%, rgba(214, 28, 52, 0.36), transparent 68%),
+        rgba(20, 6, 10, 0.72);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 12px 26px rgba(0, 0, 0, 0.38);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.badge-front-monogram {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    color: #ff6b7c;
+    line-height: 1;
+}
+
+.badge-identity-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #ff6b7c;
+    margin-bottom: 10px;
+}
+
+.badge-name {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.badge-role {
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    color: #e6d5da;
+    text-transform: uppercase;
+}
+
+.badge-front-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: rgba(244, 214, 218, 0.68);
+    text-transform: uppercase;
+}
+
+.badge-front-meta-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #ff6b7c;
+    flex-shrink: 0;
+}
+
+.badge-front-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.badge-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #f0dfe3;
+}
+
+.badge-location svg {
+    color: #ff6b7c;
+    flex-shrink: 0;
+}
+
+.badge-barcode {
+    width: 48px;
+    height: 18px;
+    color: rgba(255, 232, 235, 0.56);
+    flex-shrink: 0;
+}
+
+/* Back layout: portrait, bio, skills, projects, email & GitHub */
+.badge-back-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.badge-back-heading {
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #ff6b7c;
+}
+
+.badge-back-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 10px;
+    color: rgba(244, 214, 218, 0.72);
+}
+
+.badge-back-profile {
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.badge-photo-frame {
+    position: relative;
+    width: 62px;
+    height: 76px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 130, 145, 0.28);
+    background:
+        radial-gradient(circle at 50% 34%, rgba(214, 34, 58, 0.3), transparent 64%),
+        linear-gradient(160deg, #1d090f 0%, #0d070b 100%);
+    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.52);
+    flex-shrink: 0;
+}
+
+.badge-photo-img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: var(--portrait-position);
+}
+
+.badge-photo-frame.has-portrait .badge-photo-fallback {
+    display: none;
+}
+
+.badge-photo-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    text-align: center;
+}
+
+.badge-photo-monogram {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: #ff6b7c;
+}
+
+.badge-photo-caption {
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(244, 214, 218, 0.65);
+}
+
+.badge-back-identity {
+    min-width: 0;
+}
+
+.badge-back-name {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin-bottom: 3px;
+}
+
+.badge-back-role {
+    font-size: 10.5px;
+    line-height: 1.32;
+    color: #e4d4d8;
+    margin-bottom: 4px;
+}
+
+.badge-back-loc {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(255, 168, 178, 0.85);
+}
+
+.badge-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 8px;
+    margin-bottom: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.badge-info-row {
+    display: grid;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 8px;
+    align-items: baseline;
+    font-size: 10.5px;
+    line-height: 1.38;
+}
+
+.badge-info-key {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: rgba(255, 168, 178, 0.8);
+}
+
+.badge-info-link {
+    color: #ffd3d8;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 107, 124, 0.45);
+    text-underline-offset: 2px;
+    transition: color var(--transition-fast);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: bottom;
+}
+
+.badge-info-link:hover {
+    color: #ffffff;
+    text-decoration-color: #ff6b7c;
+}
+
+.badge-back-section {
+    padding-top: 7px;
+    margin-top: 5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.badge-back-label {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #ff6b7c;
+    margin-bottom: 3px;
+}
+
+.badge-back-about {
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: #dfd0d4;
+}
+
+.badge-back-skills {
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: #f2e4e7;
+    font-weight: 500;
+}
+
+.badge-back-projects {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.badge-back-projects li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    line-height: 1.32;
+    color: #f2e4e7;
+}
+
+.badge-back-projects svg {
+    color: #ff6b7c;
+    flex-shrink: 0;
+}
+
+.badge-back-actions {
+    margin-top: auto;
+    padding-top: 9px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.badge-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 30px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 130, 145, 0.28);
+    background: rgba(255, 255, 255, 0.05);
+    color: #f8ecef;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.badge-action-btn:hover {
+    background: rgba(214, 28, 52, 0.26);
+    border-color: rgba(255, 130, 145, 0.56);
+}
+
+.badge-action-btn.is-done {
+    border-color: rgba(158, 242, 192, 0.5);
+    background: rgba(46, 204, 113, 0.14);
+    color: #b7f6cf;
+}
+
+/* Subtle interaction hint under badge */
+.badge-hint-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.badge-flip-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast);
+}
+
+.badge-flip-hint:hover {
     color: var(--text);
 }
 
-.about-motto-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-top: 28px;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-secondary);
+.badge-flip-hint svg {
+    color: #ff6b7c;
 }
 
-.about-motto-sep {
-    color: var(--blue);
-    font-weight: 700;
+.badge-status-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .about-facts {
@@ -1730,6 +2412,27 @@ footer a:hover {
         max-width: 320px;
     }
 
+    .about-badge-wrap {
+        max-width: 312px;
+    }
+
+    .badge-stage {
+        max-width: 304px;
+        padding-top: 78px;
+    }
+
+    .lanyard-strap {
+        height: 80px;
+    }
+
+    .lanyard-pivot {
+        transform-origin: 50% -78px;
+    }
+
+    .badge-name {
+        font-size: 27px;
+    }
+
     .about-grid {
         gap: 44px;
     }
@@ -1829,12 +2532,12 @@ footer a:hover {
         margin: 0 auto;
     }
 
-    .portrait-frame {
-        aspect-ratio: 4 / 5;
-    }
-
     .hero-media::before {
         inset: 10px -10px -10px 10px;
+    }
+
+    .portrait-frame {
+        aspect-ratio: 4 / 5;
     }
 }
 
@@ -1853,19 +2556,21 @@ footer a:hover {
         gap: 40px;
     }
 
-    .about-box {
-        min-height: 220px;
-        padding: 30px 26px 24px;
+    .about-badge-wrap {
+        max-width: 310px;
     }
 
-    .about-motto-meta {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 2px;
+    .badge-stage {
+        max-width: 300px;
+        padding-top: 76px;
     }
 
-    .about-motto-sep {
-        display: none;
+    .lanyard-strap {
+        height: 78px;
+    }
+
+    .lanyard-pivot {
+        transform-origin: 50% -76px;
     }
 
     .about-details {
@@ -1943,6 +2648,44 @@ footer a:hover {
 
     .portrait-fallback-monogram {
         font-size: 62px;
+    }
+
+    .about-badge-wrap {
+        max-width: 292px;
+    }
+
+    .badge-stage {
+        max-width: 286px;
+    }
+
+    .badge-flipper {
+        aspect-ratio: 286 / 478;
+    }
+
+    .badge-face--front {
+        padding: 34px 18px 18px;
+    }
+
+    .badge-face--back {
+        padding: 30px 15px 14px;
+    }
+
+    .badge-name {
+        font-size: 25px;
+    }
+
+    .badge-back-profile {
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .badge-photo-frame {
+        width: 56px;
+        height: 68px;
+    }
+
+    .badge-back-name {
+        font-size: 15px;
     }
 }
 
@@ -2085,34 +2828,31 @@ footer a:hover {
         </div>
 
         <figure class="hero-media">
-
-            <div class="portrait-frame" id="portrait-frame" aria-label="Portrait frame for Amanuel Betta">
+            <div class="portrait-frame" id="portrait-frame">
                 <!--
                   To add your real professional portrait:
                   1. Save your photo at /assets/images/profile.jpg (recommended 3:4 ratio, e.g. 900x1200).
-                  2. Uncomment the <img> below. Adjust --portrait-position (default: center 20%) if needed.
+                  2. Uncomment the <img> element below. Adjust --portrait-position (default: center 20%) if needed.
                   <img
                       src="/assets/images/profile.jpg"
-                      alt="Portrait of Amanuel Betta, student and aspiring software developer"
+                      alt="Portrait of Amanuel Betta"
                       class="portrait-img"
                       width="900"
                       height="1200"
                       decoding="async"
                       fetchpriority="high"
                       onload="this.parentElement.classList.add('has-portrait')"
-                      onerror="this.parentElement.classList.add('has-fallback')"
                   >
                 -->
                 <div class="portrait-fallback" aria-hidden="true">
                     <span class="portrait-fallback-monogram">AB</span>
+                    <span class="portrait-fallback-label">Portrait Coming Soon</span>
                 </div>
             </div>
-
             <figcaption class="portrait-caption">
                 <span class="portrait-caption-name">Amanuel Betta</span>
                 <span class="portrait-caption-role">Web Development &amp; C++</span>
             </figcaption>
-
         </figure>
 
     </div>
@@ -2142,13 +2882,255 @@ footer a:hover {
 
             <div class="about-aside">
 
-                <div class="about-box">
-                    <p class="about-motto">Curiosity.<br>Creativity.<br>Technology.</p>
-                    <p class="about-motto-meta">
-                        <span>Amanuel Betta</span>
-                        <span class="about-motto-sep" aria-hidden="true">·</span>
-                        <span>Student &amp; Aspiring Developer</span>
-                    </p>
+                <div class="about-badge-wrap" id="about-badge-wrap">
+
+                    <div class="badge-stage" id="badge-stage">
+
+                        <div class="lanyard-anchor" aria-hidden="true"></div>
+                        <div class="badge-ambient-shadow" id="badge-ambient-shadow" aria-hidden="true"></div>
+
+                        <div class="lanyard-pivot" id="lanyard-pivot">
+
+                            <div class="lanyard-strap" aria-hidden="true"></div>
+
+                            <div class="lanyard-hardware" aria-hidden="true">
+                                <div class="hw-clamp"></div>
+                                <svg class="hw-hook-svg" viewBox="0 0 36 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <defs>
+                                        <linearGradient id="metalGrad" x1="0" y1="0" x2="36" y2="60" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#f1f5f9" />
+                                            <stop offset="32%" stop-color="#94a3b8" />
+                                            <stop offset="65%" stop-color="#475569" />
+                                            <stop offset="100%" stop-color="#e2e8f0" />
+                                        </linearGradient>
+                                    </defs>
+                                    <rect x="11" y="2" width="14" height="10" rx="5" stroke="url(#metalGrad)" stroke-width="3.2" />
+                                    <rect x="15" y="10" width="6" height="10" rx="2" fill="url(#metalGrad)" />
+                                    <path d="M18 19C12 19 8.5 23.5 8.5 29.5C8.5 34 11 37.5 14 40L15 51.5C15 54 16.5 55.5 18 55.5C19.5 55.5 21 54 21 51.5L22 40C25 37.5 27.5 34 27.5 29.5C27.5 23.5 24 19 18 19Z" stroke="url(#metalGrad)" stroke-width="3.2" stroke-linejoin="round" fill="none" />
+                                    <path d="M12.5 39L20.5 35.5" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round" />
+                                </svg>
+                            </div>
+
+                            <div class="badge-tilt" id="badge-tilt">
+
+                                <div
+                                    class="badge-flipper"
+                                    id="id-badge-flipper"
+                                    role="button"
+                                    tabindex="0"
+                                    aria-pressed="false"
+                                    aria-label="Interactive developer ID badge for Amanuel Betta. Click or press Enter to flip and view portrait, biography, skills, projects, and contact details."
+                                >
+
+                                    <!-- FRONT OF BADGE: Name, Title & Location -->
+                                    <div class="badge-face badge-face--front" id="badge-front">
+
+                                        <svg class="badge-art-svg" viewBox="0 0 326 516" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                                            <path d="M-40 120C60 40 210 65 370 -10" stroke="rgba(255,107,124,0.34)" stroke-width="1.1" />
+                                            <path d="M-40 144C75 64 225 90 370 16" stroke="rgba(255,107,124,0.22)" stroke-width="0.9" />
+                                            <path d="M-30 168C88 88 238 115 375 44" stroke="rgba(255,196,204,0.16)" stroke-width="0.8" />
+                                            <path d="M-50 405C75 335 215 375 370 300" stroke="rgba(255,107,124,0.28)" stroke-width="1" />
+                                            <path d="M-50 428C80 362 220 400 370 328" stroke="rgba(255,196,204,0.16)" stroke-width="0.8" />
+                                            <circle cx="290" cy="76" r="88" stroke="rgba(255,107,124,0.16)" stroke-width="0.9" />
+                                            <circle cx="290" cy="76" r="118" stroke="rgba(255,107,124,0.1)" stroke-width="0.8" />
+                                        </svg>
+                                        <div class="badge-gloss" aria-hidden="true"></div>
+                                        <div class="badge-slot" aria-hidden="true"></div>
+
+                                        <div class="badge-content">
+
+                                            <div class="badge-front-top">
+                                                <span class="badge-pass-brand">Developer Pass</span>
+                                                <span class="badge-pass-code">ID · AB-01</span>
+                                            </div>
+
+                                            <div class="badge-front-hero">
+                                                <div class="badge-front-emblem" aria-hidden="true">
+                                                    <span class="badge-front-monogram">AB</span>
+                                                </div>
+
+                                                <p class="badge-identity-label">DEVELOPER PROFILE</p>
+                                                <p class="badge-name">AMANUEL<br>BETTA</p>
+                                                <p class="badge-role">Student &amp; Aspiring<br>Full-Stack Developer</p>
+
+                                                <div class="badge-front-meta" aria-hidden="true">
+                                                    <span>Web Dev</span>
+                                                    <span class="badge-front-meta-dot"></span>
+                                                    <span>C++</span>
+                                                    <span class="badge-front-meta-dot"></span>
+                                                    <span>Portfolio</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="badge-front-footer">
+                                                <span class="badge-location">
+                                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                                        <circle cx="12" cy="10" r="3"></circle>
+                                                    </svg>
+                                                    <span>ARBA MINCH, ETHIOPIA</span>
+                                                </span>
+
+                                                <svg class="badge-barcode" viewBox="0 0 64 20" fill="currentColor" aria-hidden="true">
+                                                    <rect x="0" y="0" width="2" height="20" />
+                                                    <rect x="4" y="0" width="1" height="20" />
+                                                    <rect x="7" y="0" width="3" height="20" />
+                                                    <rect x="12" y="0" width="1.5" height="20" />
+                                                    <rect x="16" y="0" width="2" height="20" />
+                                                    <rect x="21" y="0" width="1" height="20" />
+                                                    <rect x="24" y="0" width="3" height="20" />
+                                                    <rect x="29" y="0" width="1.5" height="20" />
+                                                    <rect x="33" y="0" width="2.5" height="20" />
+                                                    <rect x="38" y="0" width="1" height="20" />
+                                                    <rect x="42" y="0" width="2" height="20" />
+                                                    <rect x="46" y="0" width="3" height="20" />
+                                                    <rect x="52" y="0" width="1.5" height="20" />
+                                                    <rect x="56" y="0" width="2" height="20" />
+                                                    <rect x="61" y="0" width="3" height="20" />
+                                                </svg>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <!-- BACK OF BADGE: Portrait, Bio, Skills, Projects, Email & GitHub -->
+                                    <div class="badge-face badge-face--back" id="badge-back" aria-hidden="true">
+
+                                        <svg class="badge-art-svg" viewBox="0 0 326 516" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                                            <path d="M-30 90C90 30 220 120 360 40" stroke="rgba(255,107,124,0.28)" stroke-width="1" />
+                                            <path d="M-40 440C80 370 220 425 370 350" stroke="rgba(255,107,124,0.24)" stroke-width="1" />
+                                            <path d="M-40 462C90 395 230 445 370 374" stroke="rgba(255,196,204,0.14)" stroke-width="0.8" />
+                                        </svg>
+                                        <div class="badge-gloss" aria-hidden="true"></div>
+                                        <div class="badge-slot" aria-hidden="true"></div>
+
+                                        <div class="badge-content">
+
+                                            <div class="badge-back-top">
+                                                <span class="badge-back-heading">IDENTITY DETAILS</span>
+                                                <span class="badge-back-id">AB · ETH</span>
+                                            </div>
+
+                                            <div class="badge-back-profile">
+                                                <div class="badge-photo-frame" id="badge-photo-frame">
+                                                    <!--
+                                                      To add your real professional portrait:
+                                                      1. Save your photo at /assets/images/profile.jpg (recommended 3:4 ratio, e.g. 900x1200).
+                                                      2. Uncomment the <img> below. Adjust --portrait-position (default: center 20%) if needed.
+                                                      <img
+                                                          src="/assets/images/profile.jpg"
+                                                          alt="Portrait of Amanuel Betta"
+                                                          class="badge-photo-img"
+                                                          width="900"
+                                                          height="1200"
+                                                          decoding="async"
+                                                          onload="this.parentElement.classList.add('has-portrait')"
+                                                      >
+                                                    -->
+                                                    <div class="badge-photo-fallback" aria-hidden="true">
+                                                        <span class="badge-photo-monogram">AB</span>
+                                                        <span class="badge-photo-caption">Photo</span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="badge-back-identity">
+                                                    <p class="badge-back-name">Amanuel Betta</p>
+                                                    <p class="badge-back-role">Student &amp; Aspiring Full-Stack Developer</p>
+                                                    <p class="badge-back-loc">Arba Minch, Ethiopia</p>
+                                                </div>
+                                            </div>
+
+                                            <div class="badge-info-list">
+                                                <div class="badge-info-row">
+                                                    <span class="badge-info-key">EMAIL</span>
+                                                    <a href="mailto:amanuelbetta98@gmail.com" class="badge-info-link" data-badge-stop>amanuelbetta98@gmail.com</a>
+                                                </div>
+                                                <div class="badge-info-row">
+                                                    <span class="badge-info-key">GITHUB</span>
+                                                    <a href="https://github.com/amanuelbt" target="_blank" rel="noopener noreferrer" class="badge-info-link" data-badge-stop>github.com/amanuelbt</a>
+                                                </div>
+                                            </div>
+
+                                            <div class="badge-back-section">
+                                                <span class="badge-back-label">BIOGRAPHY</span>
+                                                <p class="badge-back-about">
+                                                    Student developer building practical software and web applications while strengthening core full-stack fundamentals.
+                                                </p>
+                                            </div>
+
+                                            <div class="badge-back-section">
+                                                <span class="badge-back-label">SKILLS</span>
+                                                <p class="badge-back-skills">
+                                                    HTML · CSS · JavaScript · C++ · Web Development
+                                                </p>
+                                            </div>
+
+                                            <div class="badge-back-section">
+                                                <span class="badge-back-label">PROJECTS</span>
+                                                <ul class="badge-back-projects">
+                                                    <li>
+                                                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                                        <span>FITGYM Management System</span>
+                                                    </li>
+                                                    <li>
+                                                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                                        <span>Employee Payroll Management System</span>
+                                                    </li>
+                                                    <li>
+                                                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                                        <span>Personal Portfolio</span>
+                                                    </li>
+                                                </ul>
+                                            </div>
+
+                                            <div class="badge-back-actions">
+                                                <button type="button" class="badge-action-btn" id="badge-copy-info" data-badge-stop>
+                                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                                    </svg>
+                                                    <span id="badge-copy-label">Copy Info</span>
+                                                </button>
+
+                                                <button type="button" class="badge-action-btn" id="badge-share-profile" data-badge-stop>
+                                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                        <circle cx="18" cy="5" r="3"></circle>
+                                                        <circle cx="6" cy="12" r="3"></circle>
+                                                        <circle cx="18" cy="19" r="3"></circle>
+                                                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                                                    </svg>
+                                                    <span id="badge-share-label">Share</span>
+                                                </button>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="badge-hint-row">
+                        <button type="button" class="badge-flip-hint" id="badge-flip-hint" aria-controls="id-badge-flipper">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 2v6h-6"></path>
+                                <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
+                                <path d="M3 22v-6h6"></path>
+                                <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
+                            </svg>
+                            <span id="badge-flip-hint-label">Click to flip</span>
+                        </button>
+                    </div>
+
+                    <span class="badge-status-sr" id="badge-live-status" aria-live="polite"></span>
+
                 </div>
 
                 <dl class="about-facts" aria-label="Quick profile details">
@@ -3132,6 +4114,385 @@ footer a:hover {
             copyBtn.classList.remove('is-copied');
             copyLabel.textContent = 'Copy email';
         }, 2500);
+    });
+})();
+
+(function () {
+    const stage = document.getElementById('badge-stage');
+    const pivot = document.getElementById('lanyard-pivot');
+    const tiltEl = document.getElementById('badge-tilt');
+    const flipper = document.getElementById('id-badge-flipper');
+    const frontFace = document.getElementById('badge-front');
+    const backFace = document.getElementById('badge-back');
+    const flipHint = document.getElementById('badge-flip-hint');
+    const flipHintLabel = document.getElementById('badge-flip-hint-label');
+    const copyInfoBtn = document.getElementById('badge-copy-info');
+    const copyInfoLabel = document.getElementById('badge-copy-label');
+    const shareBtn = document.getElementById('badge-share-profile');
+    const shareLabel = document.getElementById('badge-share-label');
+    const liveStatus = document.getElementById('badge-live-status');
+    const badgeWrap = stage ? stage.closest('.about-badge-wrap') : null;
+    const aboutSection = document.getElementById('about');
+
+    if (!stage || !pivot || !tiltEl || !flipper || !badgeWrap) return;
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let isFlipped = false;
+
+    // Toggle front/back flip with accessible state sync
+    function setFlipped(next) {
+        isFlipped = Boolean(next);
+        flipper.classList.toggle('is-flipped', isFlipped);
+        flipper.setAttribute('aria-pressed', String(isFlipped));
+        if (frontFace) frontFace.setAttribute('aria-hidden', String(isFlipped));
+        if (backFace) backFace.setAttribute('aria-hidden', String(!isFlipped));
+        if (flipHintLabel) {
+            flipHintLabel.textContent = isFlipped ? 'Click to show front' : 'Click to flip';
+        }
+        if (liveStatus) {
+            liveStatus.textContent = isFlipped
+                ? 'Showing back of developer ID badge'
+                : 'Showing front of developer ID badge';
+        }
+        // Subtle angular kick on flip when motion is enabled
+        if (!motionQuery.matches) {
+            swingVel += isFlipped ? 0.55 : -0.55;
+            startLoop();
+        }
+    }
+
+    flipper.addEventListener('click', function (e) {
+        if (e.target.closest('[data-badge-stop]')) return;
+        setFlipped(!isFlipped);
+    });
+
+    flipper.addEventListener('keydown', function (e) {
+        if (e.target !== flipper) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            setFlipped(!isFlipped);
+        }
+    });
+
+    if (flipHint) {
+        flipHint.addEventListener('click', function () {
+            setFlipped(!isFlipped);
+        });
+    }
+
+    // Stop clicks on back links/buttons from flipping the badge
+    stage.querySelectorAll('[data-badge-stop]').forEach(function (el) {
+        el.addEventListener('click', function (e) {
+            e.stopPropagation();
+        });
+    });
+
+    // Helper: clipboard copy with textarea fallback
+    async function copyText(text) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            try {
+                await navigator.clipboard.writeText(text);
+                return true;
+            } catch (_err) {
+                // fall through
+            }
+        }
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        let ok = false;
+        try {
+            ok = document.execCommand('copy');
+        } catch (_err) {
+            ok = false;
+        }
+        document.body.removeChild(temp);
+        return ok;
+    }
+
+    // Copy contact information
+    if (copyInfoBtn && copyInfoLabel) {
+        let copyTimer = null;
+        copyInfoBtn.addEventListener('click', async function (e) {
+            e.stopPropagation();
+            const info = [
+                'Amanuel Betta',
+                'Student & Aspiring Full-Stack Developer',
+                'Location: Arba Minch, Ethiopia',
+                'Email: amanuelbetta98@gmail.com',
+                'GitHub: https://github.com/amanuelbt'
+            ].join('\n');
+            const ok = await copyText(info);
+            if (copyTimer) clearTimeout(copyTimer);
+            copyInfoBtn.classList.toggle('is-done', ok);
+            copyInfoLabel.textContent = ok ? 'Copied' : 'Error';
+            if (liveStatus) {
+                liveStatus.textContent = ok ? 'Contact information copied to clipboard' : 'Unable to copy contact information';
+            }
+            copyTimer = window.setTimeout(function () {
+                copyInfoBtn.classList.remove('is-done');
+                copyInfoLabel.textContent = 'Copy Info';
+            }, 2400);
+        });
+    }
+
+    // Share profile using actual portfolio URL when available
+    if (shareBtn && shareLabel) {
+        let shareTimer = null;
+        shareBtn.addEventListener('click', async function (e) {
+            e.stopPropagation();
+            const shareUrl = window.location.origin + window.location.pathname;
+            let label = 'Link copied';
+            let done = false;
+
+            if (navigator.share && typeof navigator.share === 'function') {
+                try {
+                    await navigator.share({
+                        title: 'Amanuel Betta | Developer Portfolio',
+                        text: 'Amanuel Betta — Student & Aspiring Full-Stack Developer',
+                        url: shareUrl
+                    });
+                    label = 'Shared';
+                    done = true;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                    done = await copyText(shareUrl);
+                }
+            } else {
+                done = await copyText(shareUrl);
+            }
+
+            if (shareTimer) clearTimeout(shareTimer);
+            shareBtn.classList.toggle('is-done', done);
+            shareLabel.textContent = done ? label : 'Copy failed';
+            if (liveStatus) {
+                liveStatus.textContent = done ? 'Profile link ready to share' : 'Unable to share profile link';
+            }
+            shareTimer = window.setTimeout(function () {
+                shareBtn.classList.remove('is-done');
+                shareLabel.textContent = 'Share';
+            }, 2400);
+        });
+    }
+
+    // Spring-damper pendulum physics (rotates lanyard + hardware + badge together)
+    let targetSwing = 0;
+    let targetTiltX = 0;
+    let targetTiltY = 0;
+    let targetGlareX = 28;
+    let targetGlareY = 22;
+    let targetGlareOp = 0.24;
+
+    let swing = 0;
+    let swingVel = 0;
+    let tiltX = 0;
+    let tiltXVel = 0;
+    let tiltY = 0;
+    let tiltYVel = 0;
+    let glareX = 28;
+    let glareY = 22;
+    let glareOp = 0.24;
+    let rafId = null;
+
+    const STIFFNESS = 0.055;
+    const DAMPING = 0.86;
+    const TILT_STIFFNESS = 0.08;
+    const TILT_DAMPING = 0.8;
+
+    function renderFrame() {
+        pivot.style.transform = 'rotateZ(' + swing.toFixed(3) + 'deg)';
+        tiltEl.style.transform =
+            'rotateX(' + tiltX.toFixed(3) + 'deg) rotateY(' + tiltY.toFixed(3) + 'deg)';
+        badgeWrap.style.setProperty('--glare-x', glareX.toFixed(1) + '%');
+        badgeWrap.style.setProperty('--glare-y', glareY.toFixed(1) + '%');
+        badgeWrap.style.setProperty('--glare-opacity', glareOp.toFixed(3));
+        badgeWrap.style.setProperty('--shadow-x', (-swing * 2.8).toFixed(1) + 'px');
+        badgeWrap.style.setProperty('--shadow-scale', (1 - Math.abs(swing) * 0.015).toFixed(3));
+    }
+
+    function stepPhysics() {
+        if (motionQuery.matches) {
+            swing = tiltX = tiltY = swingVel = tiltXVel = tiltYVel = 0;
+            glareX = 28;
+            glareY = 22;
+            glareOp = 0.22;
+            renderFrame();
+            rafId = null;
+            return;
+        }
+
+        // Pendulum spring-damper integration
+        swingVel += (targetSwing - swing) * STIFFNESS;
+        swingVel *= DAMPING;
+        swing += swingVel;
+
+        tiltXVel += (targetTiltX - tiltX) * TILT_STIFFNESS;
+        tiltXVel *= TILT_DAMPING;
+        tiltX += tiltXVel;
+
+        tiltYVel += (targetTiltY - tiltY) * TILT_STIFFNESS;
+        tiltYVel *= TILT_DAMPING;
+        tiltY += tiltYVel;
+
+        glareX += (targetGlareX - glareX) * 0.12;
+        glareY += (targetGlareY - glareY) * 0.12;
+        glareOp += (targetGlareOp - glareOp) * 0.1;
+
+        renderFrame();
+
+        const moving =
+            Math.abs(targetSwing - swing) > 0.02 ||
+            Math.abs(swingVel) > 0.02 ||
+            Math.abs(targetTiltX - tiltX) > 0.02 ||
+            Math.abs(tiltXVel) > 0.02 ||
+            Math.abs(targetTiltY - tiltY) > 0.02 ||
+            Math.abs(tiltYVel) > 0.02 ||
+            Math.abs(targetGlareOp - glareOp) > 0.005;
+
+        if (moving) {
+            rafId = window.requestAnimationFrame(stepPhysics);
+        } else {
+            rafId = null;
+        }
+    }
+
+    function startLoop() {
+        if (rafId !== null || motionQuery.matches) return;
+        rafId = window.requestAnimationFrame(stepPhysics);
+    }
+
+    function applyPointer(clientX, clientY, isProximity) {
+        if (motionQuery.matches) return;
+        const rect = flipper.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const nx = Math.max(-1, Math.min(1, (clientX - cx) / (rect.width * (isProximity ? 1.45 : 0.65))));
+        const ny = Math.max(-1, Math.min(1, (clientY - cy) / (rect.height * (isProximity ? 1.3 : 0.65))));
+
+        const strength = isProximity ? 0.45 : 1;
+        // Swinging opposite cursor drag creates natural pendulum inertia feel
+        targetSwing = -nx * 7.2 * strength;
+        targetTiltY = nx * 13 * strength;
+        targetTiltX = -ny * 7.5 * strength;
+
+        targetGlareX = ((clientX - rect.left) / rect.width) * 100;
+        targetGlareY = ((clientY - rect.top) / rect.height) * 100;
+        targetGlareOp = isProximity ? 0.28 : 0.56;
+        startLoop();
+    }
+
+    function resetPointer() {
+        targetSwing = 0;
+        targetTiltX = 0;
+        targetTiltY = 0;
+        targetGlareX = 28;
+        targetGlareY = 22;
+        targetGlareOp = 0.24;
+        startLoop();
+    }
+
+    // Direct hover/move across badge stage
+    stage.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        applyPointer(e.clientX, e.clientY, false);
+    });
+
+    stage.addEventListener('pointerleave', function (e) {
+        if (e.pointerType === 'touch') return;
+        resetPointer();
+    });
+
+    // Gentle proximity swing as cursor approaches within the About Me section
+    if (aboutSection) {
+        aboutSection.addEventListener('pointermove', function (e) {
+            if (e.pointerType === 'touch' || stage.contains(e.target)) return;
+            const rect = flipper.getBoundingClientRect();
+            const dx = Math.max(0, Math.abs(e.clientX - (rect.left + rect.width / 2)) - rect.width / 2);
+            const dy = Math.max(0, Math.abs(e.clientY - (rect.top + rect.height / 2)) - rect.height / 2);
+            const dist = Math.hypot(dx, dy);
+            if (dist < 240) {
+                applyPointer(e.clientX, e.clientY, true);
+            } else if (targetSwing !== 0 || targetTiltY !== 0) {
+                resetPointer();
+            }
+        });
+
+        aboutSection.addEventListener('pointerleave', function () {
+            resetPointer();
+        });
+    }
+
+    // Mobile touch drag tilt & swing (passive so page scroll stays smooth)
+    stage.addEventListener('touchmove', function (e) {
+        if (!e.touches || !e.touches[0]) return;
+        applyPointer(e.touches[0].clientX, e.touches[0].clientY, false);
+    }, { passive: true });
+
+    stage.addEventListener('touchend', resetPointer, { passive: true });
+    stage.addEventListener('touchcancel', resetPointer, { passive: true });
+
+    // Subtle directional swing triggered when scrolling into About Me
+    let lastScrollY = window.scrollY;
+    let scrollDirection = 1;
+    let aboutVisible = false;
+    let scrollTicking = false;
+
+    if (aboutSection && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                const entering = entry.isIntersecting && !aboutVisible;
+                aboutVisible = entry.isIntersecting;
+                if (entering && !motionQuery.matches) {
+                    swingVel += scrollDirection * 0.58;
+                    tiltXVel += -scrollDirection * 0.2;
+                    startLoop();
+                }
+            });
+        }, { threshold: 0.2 });
+        observer.observe(aboutSection);
+    }
+
+    window.addEventListener('scroll', function () {
+        if (scrollTicking) return;
+        scrollTicking = true;
+        window.requestAnimationFrame(function () {
+            const currentY = window.scrollY;
+            const deltaY = currentY - lastScrollY;
+            lastScrollY = currentY;
+            if (Math.abs(deltaY) > 1.5) {
+                scrollDirection = deltaY > 0 ? 1 : -1;
+                if (aboutVisible && !motionQuery.matches) {
+                    const impulse = Math.max(-0.28, Math.min(0.28, deltaY * 0.006));
+                    swingVel += impulse;
+                    startLoop();
+                }
+            }
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+    // Subtle settle sway if About Me starts visible
+    if (!motionQuery.matches && aboutSection) {
+        const r = aboutSection.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) {
+            swing = -2.2;
+            swingVel = 0.22;
+            startLoop();
+        }
+    }
+
+    motionQuery.addEventListener('change', function () {
+        if (motionQuery.matches && rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+        stepPhysics();
     });
 })();
 </script>
