@@ -9,9 +9,9 @@
 <meta property="og:title" content="Amanuel Betta | Developer Portfolio">
 <meta property="og:description" content="Personal developer portfolio of Amanuel Betta showcasing web development and C++ projects, technical skills, and contact information.">
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&family=Noto+Serif+Ethiopic:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
 
@@ -35,24 +35,10 @@
     --radius-sm: 8px;
     --radius-md: 12px;
     --radius-lg: 16px;
-    --font-display: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
-    --font-body: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-amharic: 'Noto Serif Ethiopic', 'Noto Sans Ethiopic', serif;
-    --font-mono-code: 'JetBrains Mono', monospace;
+    --font-display: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --transition-fast: 180ms var(--ease-out);
-}
-
-.font-display {
-    font-family: var(--font-display);
-}
-
-.font-amharic {
-    font-family: var(--font-amharic);
-}
-
-.font-mono-code {
-    font-family: var(--font-mono-code);
 }
 
 * {
@@ -67,13 +53,12 @@ html {
 }
 
 body {
-    font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: var(--background);
+    font-family: var(--font-body);
+    background-color: var(--background) !important;
     color: var(--text);
     line-height: 1.7;
     letter-spacing: 0.01em;
     min-height: 100vh;
-    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -104,235 +89,93 @@ a {
     margin: auto;
 }
 
-/* INTRO OVERLAY (WIPE & ZOOM-THROUGH) */
+/* NAVIGATION */
 
-.intro-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 200;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #ffffff;
-    cursor: pointer;
-    user-select: none;
-    overflow: hidden;
-    opacity: 1;
-    transition: opacity 300ms ease;
-}
-
-.intro-overlay.is-zoom {
-    opacity: 0;
-    pointer-events: none;
-    transition-duration: 650ms;
-    transition-delay: 650ms;
-}
-
-.intro-overlay.is-done {
-    display: none;
-}
-
-.intro-mark-wrap {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transform: scale(1);
-    transition: transform 0ms cubic-bezier(0.7, 0, 0.2, 1);
-    will-change: transform;
-}
-
-.intro-overlay.is-zoom .intro-mark-wrap {
-    transform: scale(36);
-    transition-duration: 1200ms;
-}
-
-.intro-mark-svg {
-    width: 112px;
-    height: 112px;
-    overflow: visible;
-}
-
-@media (min-width: 768px) {
-    .intro-mark-svg {
-        width: 144px;
-        height: 144px;
-    }
-}
-
-.intro-wipe-rect {
-    transform-box: fill-box;
-    transform-origin: center bottom;
-    animation: introWipe 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.intro-mark-path {
-    fill: #0a0a0c;
-    transition: fill 500ms ease;
-}
-
-.intro-overlay.is-zoom .intro-mark-path {
-    fill: #e5e5e5;
-}
-
-@keyframes introWipe {
-    0% {
-        transform: scaleY(0);
-    }
-    100% {
-        transform: scaleY(1);
-    }
-}
-
-/* FLOATING PILL NAVBAR */
-
-header#site-header {
-    position: fixed;
+header {
+    position: sticky;
     top: 0;
-    left: 0;
-    right: 0;
     z-index: 100;
-    padding: 18px 20px 10px;
-    pointer-events: none;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    opacity: 0;
-    transform: translateY(-24px);
-    transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+    background: rgba(8, 11, 18, 0.82);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-header#site-header.is-visible {
-    opacity: 1;
-    transform: translateY(0);
+header.is-scrolled {
+    background: rgba(8, 11, 18, 0.95);
+    border-bottom-color: var(--border-strong);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36);
 }
 
 .navbar {
-    max-width: 1440px;
-    margin: 0 auto;
-    min-height: 48px;
+    min-height: 76px;
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 14px;
-}
-
-.brand-circle {
-    pointer-events: auto;
-    width: 44px;
-    height: 44px;
-    border-radius: 999px;
-    background: #111111;
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
-    display: inline-flex;
     align-items: center;
-    justify-content: center;
+    gap: 24px;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
     flex-shrink: 0;
-    transition: transform var(--transition-fast), background-color var(--transition-fast);
 }
 
-.brand-circle:hover {
-    transform: scale(1.05);
-    background: #1c1c20;
-}
-
-.brand-circle svg {
-    width: 20px;
-    height: 20px;
+.logo span {
+    color: var(--blue);
 }
 
 .desktop-nav {
-    pointer-events: auto;
-    background: rgba(20, 20, 20, 0.94);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-radius: 999px;
-    padding: 5px;
     display: flex;
     align-items: center;
-    gap: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.24);
+    gap: 28px;
 }
 
 .nav-link {
-    padding: 8px 15px;
-    border-radius: 999px;
-    color: #d4d4d8;
-    font-size: 13px;
+    position: relative;
+    padding: 8px 2px;
+    color: var(--muted);
+    font-size: 14px;
     font-weight: 500;
     white-space: nowrap;
     flex-shrink: 0;
-    transition: color 250ms ease, background-color 250ms ease, box-shadow 250ms ease;
+    transition: color var(--transition-fast);
 }
 
-.nav-link:hover {
-    color: #ffffff;
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left center;
+    opacity: 0;
+    transition: transform var(--transition-fast), opacity var(--transition-fast);
 }
 
+.nav-link:hover,
 .nav-link.is-active {
-    background: #ffffff;
-    color: #0a0a0c;
-    font-weight: 600;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    color: var(--text);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+    transform: scaleX(1);
+    opacity: 1;
 }
 
 .nav-actions {
-    pointer-events: auto;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     flex-shrink: 0;
-}
-
-.lang-switcher {
-    background: rgba(20, 20, 20, 0.94);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-radius: 999px;
-    padding: 4px;
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
-}
-
-.lang-btn {
-    border: none;
-    background: transparent;
-    color: #a1a1aa;
-    padding: 6px 11px;
-    border-radius: 999px;
-    font-family: var(--font-body);
-    font-size: 11px;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    cursor: pointer;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: color var(--transition-fast), background-color var(--transition-fast);
-}
-
-.lang-btn:hover {
-    color: #ffffff;
-}
-
-.lang-btn.is-active {
-    background: #ffffff;
-    color: #0a0a0c;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
-}
-
-.lang-code {
-    font-family: var(--font-mono-code);
-    font-size: 9px;
-    text-transform: uppercase;
-    opacity: 0.72;
 }
 
 .nav-contact {
@@ -341,44 +184,40 @@ header#site-header.is-visible {
     gap: 6px;
     white-space: nowrap;
     flex-shrink: 0;
-    background: rgba(20, 20, 20, 0.94);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
-    transition: background-color var(--transition-fast), transform var(--transition-fast);
+    border: 1px solid var(--border-strong);
+    padding: 9px 18px;
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.02);
+    transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .nav-contact:hover,
 .nav-contact.is-active {
-    background: #27272a;
-    transform: translateY(-1px);
+    border-color: var(--border-accent);
+    background: rgba(100, 140, 255, 0.12);
+    color: var(--text);
 }
 
 .nav-toggle {
     display: none;
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 999px;
-    background: rgba(20, 20, 20, 0.94);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: #ffffff;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text);
     cursor: pointer;
-    transition: background-color var(--transition-fast);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .nav-toggle:hover {
-    background: #27272a;
+    border-color: var(--border-accent);
+    background: rgba(100, 140, 255, 0.1);
 }
 
 .nav-toggle .icon-close {
@@ -395,15 +234,8 @@ header#site-header.is-visible {
 
 .mobile-nav {
     display: none;
-    pointer-events: auto;
-    margin: 10px auto 0;
-    max-width: 420px;
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(18, 18, 22, 0.97);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    border-top: 1px solid var(--border);
+    background: rgba(8, 11, 18, 0.98);
     animation: mobileDrawerReveal 180ms var(--ease-out);
 }
 
@@ -421,28 +253,29 @@ header#site-header.is-visible {
 .mobile-nav-links {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 12px;
+    gap: 6px;
+    padding: 14px 0 20px;
 }
 
 .mobile-nav-link {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    min-height: 44px;
-    padding: 10px 16px;
-    border-radius: 999px;
-    color: #d4d4d8;
-    font-size: 14px;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    color: var(--muted);
+    font-size: 15px;
     font-weight: 500;
-    transition: color var(--transition-fast), background-color var(--transition-fast);
+    transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .mobile-nav-link:hover,
 .mobile-nav-link.is-active {
-    color: #0a0a0c;
-    background: #ffffff;
-    font-weight: 600;
+    color: var(--text);
+    background: rgba(100, 140, 255, 0.1);
+    border-color: rgba(100, 140, 255, 0.28);
 }
 
 .mobile-nav-cta {
@@ -458,412 +291,153 @@ header#site-header.is-visible {
 .mobile-nav-cta.is-active {
     background: var(--blue-hover);
     color: #ffffff;
+    border-color: transparent;
+}
+
+.scroll-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.scroll-progress-bar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), #93b0ff);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
 }
 
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-textarea:focus-visible,
-[role="button"]:focus-visible {
+textarea:focus-visible {
     outline: 2px solid var(--blue);
     outline-offset: 3px;
 }
 
-/* HERO SECTION (WHITE-TO-DARK SCROLL TRANSITION) */
+/* HERO */
 
 .hero {
-    position: relative;
-    width: 100%;
-    min-height: 100vh;
-    padding: 96px 0 0;
+    min-height: calc(100vh - 76px);
+    max-height: 820px;
+    padding: 0;
     display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    align-items: center;
+    position: relative;
     overflow: hidden;
-    user-select: none;
-    background-color: #ffffff;
+    isolation: isolate;
 }
 
-.hero-stage {
-    position: relative;
-    flex: 1;
-    width: 100%;
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 0 28px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-}
-
-@media (min-width: 640px) {
-    .hero-stage {
-        padding: 0 48px;
-    }
-}
-
-.hero-intro-copy {
-    position: relative;
-    z-index: 20;
-    max-width: 345px;
-    margin-top: 12px;
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
-}
-
-@media (min-width: 1024px) {
-    .hero-intro-copy {
-        max-width: 315px;
-    }
-}
-
-@media (min-width: 1280px) {
-    .hero-intro-copy {
-        max-width: 340px;
-    }
-}
-
-.hero-intro-copy.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.hero-intro-rule {
-    width: 32px;
-    height: 2px;
-    background: #171717;
-    margin-bottom: 20px;
-}
-
-.hero-intro-lead {
-    font-family: var(--font-display);
-    font-size: clamp(23px, 2.2vw, 27px);
-    line-height: 1.34;
-    letter-spacing: -0.02em;
-    color: #0a0a0c;
-}
-
-.hero-lead-bold {
-    font-weight: 700;
-    color: #0a0a0c;
-}
-
-.hero-lead-muted {
-    font-weight: 500;
-    color: #737373;
-}
-
-.hero-intro-links {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    margin-top: 22px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.hero-inline-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    color: #0a0a0c;
-    border-bottom: 1px solid rgba(10, 10, 12, 0.28);
-    padding-bottom: 2px;
-    transition: color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.hero-inline-link:hover {
-    color: #2563eb;
-    border-color: #2563eb;
-}
-
-.hero-inline-link--muted {
-    color: #52525b;
-    border-color: transparent;
-}
-
-.hero-inline-link--muted:hover {
-    color: #0a0a0c;
-    border-color: rgba(10, 10, 12, 0.28);
-}
-
-/* Right vertical EN / AM label */
-.hero-vertical {
-    display: none;
+.hero::before {
+    content: "";
     position: absolute;
-    right: 48px;
-    top: 24px;
-    z-index: 20;
-    flex-direction: column;
-    align-items: flex-end;
-    opacity: 0;
-    transform: translateX(24px);
-    transition: opacity 700ms var(--ease-out) 150ms, transform 700ms var(--ease-out) 150ms;
-}
-
-.hero-vertical.is-visible {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-@media (min-width: 768px) {
-    .hero-vertical {
-        display: flex;
-    }
-}
-
-.hero-vertical-top {
-    font-size: 10px;
-    font-family: var(--font-mono-code);
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    color: #262626;
-    margin-bottom: 16px;
-    padding-right: 4px;
-}
-
-.hero-vertical-top.is-am {
-    font-family: var(--font-amharic);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-}
-
-.hero-vertical-body {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-}
-
-.hero-vertical-chars {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-family: var(--font-display);
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1.28;
-    letter-spacing: 0.06em;
-    color: #171717;
-}
-
-.hero-vertical-chars.is-am {
-    font-family: var(--font-amharic);
-    font-size: 21px;
-    font-weight: 600;
-    line-height: 1.18;
-    letter-spacing: 0;
-}
-
-.hero-vertical-gap {
-    height: 14px;
-}
-
-.hero-vertical-line {
-    width: 1px;
-    height: 320px;
-    background: rgba(115, 115, 115, 0.55);
-}
-
-.hero-portrait-spacer {
-    height: 380px;
-}
-
-@media (min-width: 768px) {
-    .hero-portrait-spacer {
-        height: 0;
-    }
-}
-
-/* Bottom-anchored interactive spotlight portrait stage */
-.hero-portrait-anchor {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    z-index: 10;
+    width: 720px;
+    height: 720px;
+    background: radial-gradient(circle, rgba(100, 140, 255, 0.16) 0%, rgba(100, 140, 255, 0.04) 42%, transparent 70%);
+    border-radius: 50%;
+    right: -140px;
+    top: -120px;
     pointer-events: none;
+    z-index: 0;
 }
 
-.hero-portrait-box {
-    position: relative;
-    width: 340px;
-    aspect-ratio: 440 / 491;
-    pointer-events: auto;
-    cursor: pointer;
-    outline: none;
-    --lens-x: 220px;
-    --lens-y: 185px;
-}
-
-@media (min-width: 640px) {
-    .hero-portrait-box {
-        width: 460px;
-    }
-}
-
-@media (min-width: 768px) {
-    .hero-portrait-box {
-        width: 560px;
-    }
-}
-
-@media (min-width: 1024px) {
-    .hero-portrait-box {
-        width: 630px;
-    }
-}
-
-.hero-portrait-layer {
-    position: absolute;
-    inset: 0;
-    border-radius: 280px 280px 0 0;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-}
-
-.hero-portrait-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: bottom center;
-    display: block;
-    user-select: none;
-    pointer-events: none;
-}
-
-/* Architectural editorial studio fallback (zero broken images, ready for real portraits) */
-.hero-portrait-base {
-    z-index: 1;
-    background:
-        radial-gradient(circle at 50% 34%, rgba(255, 255, 255, 0.92) 0%, rgba(235, 238, 245, 0.96) 52%, rgba(212, 218, 230, 0.98) 100%);
-    border: 1px solid rgba(15, 23, 42, 0.08);
-    border-bottom: none;
-}
-
-.hero-portrait-base::before {
+.hero::after {
     content: "";
     position: absolute;
     inset: 0;
-    background-image:
-        linear-gradient(rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
-    background-size: 36px 36px;
-    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 75%, transparent 100%);
-    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 75%, transparent 100%);
+    background-image: radial-gradient(rgba(244, 246, 250, 0.055) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse 75% 75% at 72% 45%, #000 0%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 75% at 72% 45%, #000 0%, transparent 78%);
     pointer-events: none;
+    z-index: 0;
 }
 
-.hero-portrait-silhouette {
+.hero-content {
     position: relative;
-    width: 72%;
-    height: 72%;
-    margin-bottom: 18%;
-    display: block;
-    opacity: 0.94;
-}
-
-.hero-portrait-reveal {
     z-index: 2;
-    pointer-events: none;
-    opacity: 0;
-    clip-path: circle(0px at 50% 45%);
-    background:
-        radial-gradient(circle at 50% 32%, #3b6aff 0%, #1d4ed8 42%, #0c1836 92%);
-    transition: clip-path 550ms cubic-bezier(0.16, 1, 0.3, 1), opacity 250ms ease;
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    align-items: center;
+    gap: 64px;
+    padding: 64px 0 72px;
+    width: 88%;
 }
 
-.hero-portrait-halftone {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(circle, rgba(15, 23, 42, 0.65) 1.5px, transparent 1.5px);
-    background-size: 7px 7px;
-    mix-blend-mode: overlay;
-    opacity: 0.45;
-    pointer-events: none;
+.hero-copy {
+    max-width: 640px;
 }
 
-.hero-portrait-dark {
-    z-index: 3;
-    pointer-events: none;
-    opacity: 0;
-    background:
-        radial-gradient(circle at 50% 32%, rgba(100, 140, 255, 0.28) 0%, rgba(16, 22, 34, 0.96) 56%, #080b12 100%);
-    border: 1px solid rgba(100, 140, 255, 0.14);
-    border-bottom: none;
-}
-
-.hero-portrait-hint {
-    position: absolute;
-    top: 22px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-family: var(--font-mono-code);
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: rgba(15, 23, 42, 0.56);
-    white-space: nowrap;
-    pointer-events: none;
-    z-index: 4;
-}
-
-.hero-portrait-hint--dark {
-    color: rgba(255, 255, 255, 0.92);
-}
-
-/* Bottom giant difference-blended wordmark */
-.hero-wordmark-wrap {
-    position: relative;
-    z-index: 20;
-    width: 100%;
-    max-width: 1380px;
-    margin: 0 auto;
-    padding: 0 12px 6px;
-    pointer-events: none;
-    mix-blend-mode: difference;
-    opacity: 0;
-    transform: translateY(36px);
-    transition: opacity 700ms var(--ease-out) 100ms, transform 700ms var(--ease-out) 100ms;
-}
-
-.hero-wordmark-wrap.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.hero-wordmark {
-    width: 100%;
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 0.014em;
-    font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 0.86;
-    color: #ebe9dc;
-    font-size: clamp(3rem, 14.2vw, 184px);
-    white-space: nowrap;
-}
-
-.hero-wordmark-a {
+.hero-eyebrow {
     display: inline-flex;
-    align-items: baseline;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    margin-bottom: 22px;
 }
 
-.hero-wordmark-a svg {
-    height: 0.73em;
-    width: auto;
-    fill: currentColor;
+.hero-eyebrow-sep {
+    color: var(--muted);
+    font-weight: 500;
 }
 
-/* General button classes preserved for Contact section */
+.hero-eyebrow-sub {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.65rem, 5.2vw, 4.45rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: var(--text);
+    margin-bottom: 22px;
+    text-wrap: balance;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero-lead {
+    font-family: var(--font-body);
+    font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
+    color: var(--text-secondary);
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    max-width: 48ch;
+    margin-bottom: 14px;
+}
+
+.hero-description {
+    color: var(--muted);
+    max-width: 52ch;
+    font-size: 15.5px;
+    line-height: 1.75;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 32px;
+}
+
 .button {
     display: inline-flex;
     align-items: center;
@@ -880,6 +454,10 @@ textarea:focus-visible,
     transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
+.button svg {
+    transition: transform var(--transition-fast);
+}
+
 .primary-button {
     background: var(--blue);
     color: #ffffff;
@@ -889,6 +467,197 @@ textarea:focus-visible,
 .primary-button:hover {
     background: var(--blue-hover);
     transform: translateY(-2px);
+}
+
+.primary-button:hover svg {
+    transform: translate(2px, -2px);
+}
+
+.secondary-button {
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text);
+}
+
+.secondary-button:hover {
+    background: var(--surface-light);
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+}
+
+.hero-copy-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 46px;
+    padding: 8px 6px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color var(--transition-fast);
+}
+
+.hero-copy-email:hover {
+    color: var(--text);
+}
+
+.hero-copy-email.is-copied {
+    color: #9ef2c0;
+}
+
+.hero-copy-email .icon-check {
+    display: none;
+}
+
+.hero-copy-email.is-copied .icon-copy {
+    display: none;
+}
+
+.hero-copy-email.is-copied .icon-check {
+    display: block;
+}
+
+.hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 32px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.hero-meta-item {
+    color: var(--text-secondary);
+}
+
+.hero-meta-sep {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+/* HERO PORTRAIT */
+
+.hero-media {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    margin-left: auto;
+    --portrait-position: center 20%;
+}
+
+.hero-media::before {
+    content: "";
+    position: absolute;
+    inset: 14px -14px -14px 14px;
+    border: 1px solid rgba(100, 140, 255, 0.22);
+    border-radius: var(--radius-lg);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.portrait-frame {
+    position: relative;
+    z-index: 1;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background:
+        radial-gradient(circle at 28% 22%, rgba(100, 140, 255, 0.22), transparent 58%),
+        radial-gradient(circle at 78% 82%, rgba(100, 140, 255, 0.1), transparent 52%),
+        linear-gradient(160deg, var(--surface-elevated), #090e1c);
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42);
+}
+
+.portrait-frame::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: calc(var(--radius-lg) - 8px);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.portrait-img {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: var(--portrait-position);
+    transition: transform 0.6s var(--ease-out);
+}
+
+.portrait-frame.has-portrait:hover .portrait-img {
+    transform: scale(1.025);
+}
+
+.portrait-frame.has-portrait .portrait-fallback {
+    display: none;
+}
+
+.portrait-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 32px;
+    text-align: center;
+    z-index: 1;
+}
+
+.portrait-fallback-monogram {
+    font-family: var(--font-display);
+    font-size: 76px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: var(--blue);
+    opacity: 0.92;
+}
+
+.portrait-fallback-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.portrait-caption {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 0 2px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.portrait-caption-name {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.portrait-caption-role {
+    color: var(--text-secondary);
 }
 
 /* INTRO STRIP */
@@ -2450,6 +2219,31 @@ section {
     padding: 96px 0;
 }
 
+.gallery-header,
+.experience-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    margin-bottom: 48px;
+}
+
+.gallery-header-copy,
+.experience-header-copy {
+    max-width: 560px;
+}
+
+.gallery-header .section-title,
+.experience-header .section-title {
+    margin-bottom: 0;
+}
+
+.gallery-header .section-description,
+.experience-header .section-description {
+    max-width: 42ch;
+    margin: 0;
+}
+
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2495,11 +2289,11 @@ section {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-family: var(--font-mono-code);
-    font-size: 10.5px;
+    font-size: 11px;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--text-muted);
+    color: var(--muted);
 }
 
 .gallery-frame-wire {
@@ -2512,35 +2306,34 @@ section {
 
 .gallery-wire-block {
     border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
     background: rgba(255, 255, 255, 0.035);
     padding: 10px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    font-family: var(--font-mono-code);
-    font-size: 10px;
-    color: rgba(244, 246, 250, 0.72);
+    font-size: 11px;
+    color: var(--text-secondary);
 }
 
 .gallery-wire-code {
     margin-top: 12px;
     flex: 1;
     border-radius: 6px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--border);
     background: rgba(8, 11, 18, 0.72);
     padding: 12px 14px;
-    font-family: var(--font-mono-code);
-    font-size: 11px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
     line-height: 1.65;
-    color: #93c5fd;
+    color: #93b0ff;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 
 .gallery-wire-code span {
-    color: var(--text-muted);
+    color: var(--muted);
 }
 
 .gallery-wire-badge {
@@ -2556,40 +2349,41 @@ section {
 }
 
 .gallery-wire-badge strong {
+    font-family: var(--font-display);
     font-size: 13px;
     letter-spacing: 0.06em;
-    color: #f8fafc;
+    color: var(--text);
 }
 
 .gallery-wire-badge span {
-    font-family: var(--font-mono-code);
-    font-size: 10px;
-    color: rgba(254, 202, 202, 0.82);
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(254, 202, 202, 0.86);
 }
 
 .gallery-meta {
-    padding: 18px 20px 20px;
+    padding: 20px 22px 22px;
 }
 
 .gallery-title {
-    font-size: 16px;
+    font-family: var(--font-display);
+    font-size: 17px;
     font-weight: 600;
     color: var(--text);
     margin-bottom: 6px;
 }
 
 .gallery-desc {
-    font-size: 13.5px;
+    font-size: 14px;
     line-height: 1.6;
     color: var(--text-secondary);
     margin-bottom: 12px;
 }
 
 .gallery-tag {
-    font-family: var(--font-mono-code);
-    font-size: 11px;
-    letter-spacing: 0.04em;
-    color: var(--accent-soft);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--blue);
 }
 
 /* EXPERIENCE */
@@ -2608,27 +2402,28 @@ section {
 
 .experience-item {
     display: grid;
-    grid-template-columns: 220px 1fr;
+    grid-template-columns: 230px 1fr;
     gap: 28px;
     padding: 28px 0;
     border-bottom: 1px solid var(--border);
 }
 
 .experience-period {
-    font-family: var(--font-mono-code);
     font-size: 12px;
-    letter-spacing: 0.06em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent-soft);
+    color: var(--blue);
     margin-bottom: 6px;
 }
 
 .experience-place {
-    font-size: 13px;
-    color: var(--text-muted);
+    font-size: 13.5px;
+    color: var(--muted);
 }
 
 .experience-role {
+    font-family: var(--font-display);
     font-size: 19px;
     font-weight: 600;
     color: var(--text);
@@ -2637,7 +2432,7 @@ section {
 }
 
 .experience-summary {
-    font-size: 14.5px;
+    font-size: 15px;
     line-height: 1.7;
     color: var(--text-secondary);
     max-width: 68ch;
@@ -2645,20 +2440,8 @@ section {
 }
 
 .experience-tags {
-    font-family: var(--font-mono-code);
-    font-size: 11.5px;
-    color: var(--text-muted);
-}
-
-@media(max-width: 960px) {
-    .gallery-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .experience-item {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
+    font-size: 12.5px;
+    color: var(--muted);
 }
 
 /* CONTACT */
@@ -2895,6 +2678,21 @@ footer a:hover {
 
 @media(max-width:960px) {
 
+    .hero {
+        min-height: auto;
+        max-height: none;
+    }
+
+    .hero-content {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 40px;
+        padding: 56px 0 64px;
+    }
+
+    .hero-media {
+        max-width: 320px;
+    }
+
     .about-badge-wrap {
         max-width: 312px;
     }
@@ -2954,9 +2752,37 @@ footer a:hover {
         padding: 20px 20px 0;
         height: 218px;
     }
+
+    .gallery-header,
+    .experience-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 36px;
+    }
+
+    .gallery-header .section-description,
+    .experience-header .section-description {
+        max-width: 60ch;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experience-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
 }
 
-@media(max-width:960px) {
+@media(max-width:1024px) {
+    .desktop-nav {
+        gap: 20px;
+    }
+}
+
+@media(max-width:860px) {
 
     .desktop-nav,
     .nav-actions .nav-contact {
@@ -2974,24 +2800,56 @@ footer a:hover {
 
 @media(max-width:768px) {
 
-    header#site-header {
-        padding: 14px 16px 8px;
+    .navbar {
+        min-height: 64px;
     }
 
-    .hero {
-        padding-top: 84px;
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 48px 0 56px;
+        gap: 40px;
     }
 
-    .hero-intro-copy {
-        max-width: 340px;
+    .hero-copy {
+        margin: 0 auto;
     }
 
-    .hero-portrait-box {
-        width: 320px;
+    .hero-eyebrow {
+        justify-content: center;
     }
 
-    .hero-portrait-spacer {
-        height: 360px;
+    .hero-lead,
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-meta {
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+    }
+
+    .hero-meta-sep {
+        display: none;
+    }
+
+    .hero-media {
+        max-width: 280px;
+        margin: 0 auto;
+    }
+
+    .hero-media::before {
+        inset: 10px -10px -10px 10px;
+    }
+
+    .portrait-frame {
+        aspect-ratio: 4 / 5;
     }
 }
 
@@ -3161,68 +3019,24 @@ footer a:hover {
 
 <body>
 
-<!-- INTRO OVERLAY -->
-
-<div id="intro-overlay" class="intro-overlay" role="status" aria-label="Loading Amanuel Betta Portfolio">
-    <div class="intro-mark-wrap">
-        <svg viewBox="0 0 100 100" class="intro-mark-svg" aria-hidden="true">
-            <defs>
-                <clipPath id="intro-a-wipe">
-                    <rect x="0" y="0" width="100" height="100" class="intro-wipe-rect"></rect>
-                </clipPath>
-            </defs>
-            <path
-                clip-path="url(#intro-a-wipe)"
-                class="intro-mark-path"
-                d="M12 92L40 8H60L88 92H69.5L62.5 70H37.5L43 53.5H57L49.5 28.5L29.5 92H12Z"
-            ></path>
-        </svg>
-    </div>
-</div>
-
-<!-- FLOATING PILL NAVIGATION -->
+<!-- NAVIGATION -->
 
 <header id="site-header">
-    <div class="navbar">
+    <div class="container navbar">
 
-        <a href="#home" class="brand-circle" aria-label="Home">
-            <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
-                <path
-                    d="M12 92L40 8H60L88 92H69.5L62.5 70H37.5L43 53.5H57L49.5 28.5L29.5 92H12Z"
-                    fill="currentColor"
-                ></path>
-            </svg>
-        </a>
+        <a href="#home" class="logo">AMANUEL<span>.</span></a>
 
-        <nav class="desktop-nav" aria-label="Primary Navigation">
-            <a href="#home" class="nav-link is-active" data-nav-section="home" data-i18n="navHome" aria-current="location">Home</a>
-            <a href="#about" class="nav-link" data-nav-section="about" data-i18n="navAbout">About</a>
-            <a href="#skills" class="nav-link" data-nav-section="skills" data-i18n="navSkills">Skills</a>
-            <a href="#projects" class="nav-link" data-nav-section="projects" data-i18n="navProjects">Projects</a>
-            <a href="#gallery" class="nav-link" data-nav-section="gallery" data-i18n="navGallery">Gallery</a>
-            <a href="#experience" class="nav-link" data-nav-section="experience" data-i18n="navExperience">Experience</a>
+        <nav class="desktop-nav" aria-label="Primary">
+            <a href="#home" class="nav-link is-active" data-nav-section="home" aria-current="location">Home</a>
+            <a href="#about" class="nav-link" data-nav-section="about">About</a>
+            <a href="#skills" class="nav-link" data-nav-section="skills">Skills</a>
+            <a href="#projects" class="nav-link" data-nav-section="projects">Projects</a>
+            <a href="#gallery" class="nav-link" data-nav-section="gallery">Gallery</a>
+            <a href="#experience" class="nav-link" data-nav-section="experience">Experience</a>
         </nav>
 
         <div class="nav-actions">
-            <div role="group" aria-label="Language Switcher" class="lang-switcher">
-                <button type="button" class="lang-btn is-active" data-lang-btn="en" aria-pressed="true">
-                    <span class="lang-code">GB</span>
-                    <span>EN</span>
-                </button>
-                <button type="button" class="lang-btn" data-lang-btn="am" aria-pressed="false">
-                    <span class="lang-code">ET</span>
-                    <span>አማ</span>
-                </button>
-            </div>
-
-            <a href="#contact" class="nav-contact" data-nav-section="contact">
-                <span data-i18n="navContact">Contact me</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-            </a>
-
+            <a href="#contact" class="nav-contact" data-nav-section="contact">Let's Talk <span aria-hidden="true">↗</span></a>
             <button
                 type="button"
                 id="nav-toggle"
@@ -3231,12 +3045,12 @@ footer a:hover {
                 aria-controls="mobile-nav"
                 aria-label="Open navigation menu"
             >
-                <svg class="icon-menu" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                     <line x1="4" y1="7" x2="20" y2="7"></line>
                     <line x1="4" y1="12" x2="20" y2="12"></line>
                     <line x1="4" y1="17" x2="20" y2="17"></line>
                 </svg>
-                <svg class="icon-close" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                 </svg>
@@ -3246,18 +3060,19 @@ footer a:hover {
     </div>
 
     <div id="mobile-nav" class="mobile-nav" hidden>
-        <nav class="mobile-nav-links" aria-label="Mobile navigation">
-            <a href="#home" class="mobile-nav-link is-active" data-nav-section="home" data-i18n="navHome" aria-current="location">Home</a>
-            <a href="#about" class="mobile-nav-link" data-nav-section="about" data-i18n="navAbout">About</a>
-            <a href="#skills" class="mobile-nav-link" data-nav-section="skills" data-i18n="navSkills">Skills</a>
-            <a href="#projects" class="mobile-nav-link" data-nav-section="projects" data-i18n="navProjects">Projects</a>
-            <a href="#gallery" class="mobile-nav-link" data-nav-section="gallery" data-i18n="navGallery">Gallery</a>
-            <a href="#experience" class="mobile-nav-link" data-nav-section="experience" data-i18n="navExperience">Experience</a>
-            <a href="#contact" class="mobile-nav-link mobile-nav-cta" data-nav-section="contact">
-                <span data-i18n="navContact">Contact me</span>
-                <span aria-hidden="true">↗</span>
-            </a>
+        <nav class="container mobile-nav-links" aria-label="Mobile navigation">
+            <a href="#home" class="mobile-nav-link is-active" data-nav-section="home" aria-current="location">Home</a>
+            <a href="#about" class="mobile-nav-link" data-nav-section="about">About</a>
+            <a href="#skills" class="mobile-nav-link" data-nav-section="skills">Skills</a>
+            <a href="#projects" class="mobile-nav-link" data-nav-section="projects">Projects</a>
+            <a href="#gallery" class="mobile-nav-link" data-nav-section="gallery">Gallery</a>
+            <a href="#experience" class="mobile-nav-link" data-nav-section="experience">Experience</a>
+            <a href="#contact" class="mobile-nav-link mobile-nav-cta" data-nav-section="contact">Let's Talk <span aria-hidden="true">↗</span></a>
         </nav>
+    </div>
+
+    <div class="scroll-progress" aria-hidden="true">
+        <span class="scroll-progress-bar" id="scroll-progress-bar"></span>
     </div>
 </header>
 
@@ -3265,113 +3080,97 @@ footer a:hover {
 
 <main>
 
-<section class="hero" id="home" aria-label="Hero">
+<section class="hero" id="home" aria-labelledby="hero-title">
 
-    <div class="hero-stage">
+    <div class="container hero-content">
 
-        <!-- Left Intro Bio -->
-        <div class="hero-intro-copy" id="hero-intro-copy">
-            <div class="hero-intro-rule" aria-hidden="true"></div>
-            <p class="hero-intro-lead" id="hero-intro-lead">
-                <span class="hero-lead-bold" data-i18n="heroBold">Software engineer</span>
-                <span class="hero-lead-muted" data-i18n="heroMuted">crafting modern systems from frontends to backends,</span>
-                <span class="hero-lead-bold" data-i18n="heroEnd">clean on display, solid at core.</span>
+        <div class="hero-copy">
+
+            <p class="hero-eyebrow">
+                <span>Amanuel Betta</span>
+                <span class="hero-eyebrow-sep" aria-hidden="true">·</span>
+                <span class="hero-eyebrow-sub">Student &amp; Aspiring Developer</span>
             </p>
-            <div class="hero-intro-links">
-                <a href="#projects" class="hero-inline-link">
-                    <span data-i18n="heroProjects">Explore Projects</span>
-                    <span aria-hidden="true">↗</span>
+
+            <h1 id="hero-title">
+                Building ideas into reliable <span>software.</span>
+            </h1>
+
+            <p class="hero-lead">
+                Turning curiosity in HTML, CSS, and C++ into clean, practical web and software projects.
+            </p>
+
+            <p class="hero-description">
+                I'm a software development student focused on mastering core engineering fundamentals, solving everyday problems with code, and building projects that show steady growth.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="button primary-button">
+                    <span>Explore Projects</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
                 </a>
-                <a href="#contact" class="hero-inline-link hero-inline-link--muted" data-i18n="heroTouch">Get in Touch</a>
+
+                <a href="#contact" class="button secondary-button">
+                    Get in Touch
+                </a>
+
+                <button
+                    type="button"
+                    id="hero-copy-email"
+                    class="hero-copy-email"
+                    data-email="amanuelbetta98@gmail.com"
+                    aria-label="Copy email address amanuelbetta98@gmail.com"
+                >
+                    <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                    <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span id="hero-copy-label">Copy email</span>
+                </button>
             </div>
+
+            <div class="hero-meta" aria-label="Core focus">
+                <span class="hero-meta-item">HTML · CSS · C++</span>
+                <span class="hero-meta-sep" aria-hidden="true">·</span>
+                <span>Open to internships &amp; project collaborations</span>
+            </div>
+
         </div>
 
-        <!-- Right Vertical EN / AM Label -->
-        <div class="hero-vertical" id="hero-vertical" aria-hidden="true">
-            <div class="hero-vertical-top" id="hero-vertical-top">LIMITLESS</div>
-            <div class="hero-vertical-body">
-                <div class="hero-vertical-chars" id="hero-vertical-chars">
-                    <span>S</span><span>O</span><span>F</span><span>T</span><span>W</span><span>A</span><span>R</span><span>E</span>
-                    <span class="hero-vertical-gap"></span>
-                    <span>E</span><span>N</span><span>G</span><span>I</span><span>N</span><span>E</span><span>E</span><span>R</span>
+        <figure class="hero-media">
+            <div class="portrait-frame" id="portrait-frame">
+                <!--
+                  To add your real professional portrait:
+                  1. Save your photo at /assets/images/profile.jpg (recommended 3:4 ratio, e.g. 900x1200).
+                  2. Uncomment the <img> element below. Adjust --portrait-position (default: center 20%) if needed.
+                  <img
+                      src="/assets/images/profile.jpg"
+                      alt="Portrait of Amanuel Betta"
+                      class="portrait-img"
+                      width="900"
+                      height="1200"
+                      decoding="async"
+                      fetchpriority="high"
+                      onload="this.parentElement.classList.add('has-portrait')"
+                  >
+                -->
+                <div class="portrait-fallback" aria-hidden="true">
+                    <span class="portrait-fallback-monogram">AB</span>
+                    <span class="portrait-fallback-label">Portrait Coming Soon</span>
                 </div>
-                <div class="hero-vertical-line"></div>
             </div>
-        </div>
+            <figcaption class="portrait-caption">
+                <span class="portrait-caption-name">Amanuel Betta</span>
+                <span class="portrait-caption-role">Web Development &amp; C++</span>
+            </figcaption>
+        </figure>
 
-        <div class="hero-portrait-spacer" aria-hidden="true"></div>
-
-    </div>
-
-    <!-- Bottom-Anchored Interactive Spotlight Portrait Stage -->
-    <div class="hero-portrait-anchor">
-        <div
-            class="hero-portrait-box"
-            id="hero-portrait-box"
-            role="button"
-            tabindex="0"
-            aria-pressed="false"
-            aria-label="Interactive hero portrait canvas. Hover to spotlight or click to reveal."
-        >
-            <!-- Base layer (drop your real base portrait at /assets/portfolio/portrait_base.png and uncomment img) -->
-            <div class="hero-portrait-layer hero-portrait-base">
-                <span class="hero-portrait-hint" id="hero-portrait-hint">Hover or click</span>
-                <!--
-                  <img src="/assets/portfolio/portrait_base.png" alt="Amanuel Betta portrait" class="hero-portrait-img" draggable="false">
-                -->
-                <svg viewBox="0 0 440 491" class="hero-portrait-silhouette" fill="none" aria-hidden="true">
-                    <circle cx="220" cy="210" r="142" stroke="rgba(15,23,42,0.08)" stroke-width="1" />
-                    <circle cx="220" cy="210" r="184" stroke="rgba(15,23,42,0.05)" stroke-width="1" stroke-dasharray="4 6" />
-                    <path d="M108 426L190 124H250L332 426H278L258 352H182L198 296H242L220 212L158 426H108Z" fill="#0f172a" />
-                </svg>
-            </div>
-
-            <!-- Hover spotlight / click-reveal layer -->
-            <div class="hero-portrait-layer hero-portrait-reveal" id="hero-portrait-reveal" aria-hidden="true">
-                <span class="hero-portrait-hint hero-portrait-hint--dark">Amanuel Betta</span>
-                <!--
-                  <img src="/assets/portfolio/portrait_light.png" alt="Amanuel Betta portrait revealed" class="hero-portrait-img" draggable="false">
-                -->
-                <svg viewBox="0 0 440 491" class="hero-portrait-silhouette" fill="none" aria-hidden="true">
-                    <circle cx="220" cy="210" r="142" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
-                    <circle cx="220" cy="210" r="184" stroke="rgba(255,255,255,0.16)" stroke-width="1" stroke-dasharray="5 6" />
-                    <path d="M108 426L190 124H250L332 426H278L258 352H182L198 296H242L220 212L158 426H108Z" fill="#f8fafc" />
-                </svg>
-                <div class="hero-portrait-halftone" id="hero-portrait-halftone"></div>
-            </div>
-
-            <!-- Scroll-driven dark mode transition layer -->
-            <div class="hero-portrait-layer hero-portrait-dark" id="hero-portrait-dark" aria-hidden="true">
-                <!--
-                  <img src="/assets/portfolio/portrait_dark.png" alt="Amanuel Betta dark mode portrait" class="hero-portrait-img" draggable="false">
-                -->
-                <svg viewBox="0 0 440 491" class="hero-portrait-silhouette" fill="none" aria-hidden="true">
-                    <circle cx="220" cy="210" r="142" stroke="rgba(100,140,255,0.25)" stroke-width="1" />
-                    <path d="M108 426L190 124H250L332 426H278L258 352H182L198 296H242L220 212L158 426H108Z" fill="rgba(100,140,255,0.2)" />
-                </svg>
-            </div>
-        </div>
-    </div>
-
-    <!-- Bottom Giant Wordmark (difference-blended over portrait) -->
-    <div class="hero-wordmark-wrap" id="hero-wordmark-wrap">
-        <div class="hero-wordmark" aria-label="AMANUEL">
-            <span class="hero-wordmark-a">
-                <svg viewBox="4 4 76 86" aria-hidden="true">
-                    <path d="M4 90L33 4H51L80 90H62L55.5 68H31.5L36.8 52H50.2L42.2 25.5L21.5 90H4Z"></path>
-                </svg>
-            </span>
-            <span>M</span>
-            <span class="hero-wordmark-a">
-                <svg viewBox="4 4 76 86" aria-hidden="true">
-                    <path d="M4 90L33 4H51L80 90H62L55.5 68H31.5L36.8 52H50.2L42.2 25.5L21.5 90H4Z"></path>
-                </svg>
-            </span>
-            <span>N</span>
-            <span>U</span>
-            <span>E</span>
-            <span>L</span>
-        </div>
     </div>
 
 </section>
@@ -4170,10 +3969,10 @@ footer a:hover {
 
     <div class="container">
 
-        <div class="section-header">
-            <div>
+        <div class="gallery-header">
+            <div class="gallery-header-copy">
                 <p class="section-label">04 / GALLERY</p>
-                <h2 class="section-title" id="gallery-title">Interface & build snapshots.</h2>
+                <h2 id="gallery-title" class="section-title">Interface & build snapshots.</h2>
             </div>
             <p class="section-description">
                 Visual highlights from the layouts, console systems, and interactive UI experiments featured across this portfolio.
@@ -4251,10 +4050,10 @@ footer a:hover {
 
     <div class="container">
 
-        <div class="section-header">
-            <div>
+        <div class="experience-header">
+            <div class="experience-header-copy">
                 <p class="section-label">05 / EXPERIENCE</p>
-                <h2 class="section-title" id="experience-title">Learning & building timeline.</h2>
+                <h2 id="experience-title" class="section-title">Learning & building timeline.</h2>
             </div>
             <p class="section-description">
                 Hands-on academic coursework, personal software builds, and steady progress across web and programming fundamentals.
@@ -4299,7 +4098,7 @@ footer a:hover {
                 <div>
                     <h3 class="experience-role">Personal Portfolio & Responsive Showcases</h3>
                     <p class="experience-summary">
-                        Designed, iterated on, and tested this portfolio website along with the Hometown Responsive Showcase—focusing on readable typography, accessible navigation, bilingual support, and form validation.
+                        Designed, iterated on, and tested this portfolio website along with the Hometown Responsive Showcase—focusing on readable typography, accessible navigation, and contact form validation.
                     </p>
                     <p class="experience-tags">Semantic HTML · Responsive CSS · Interactive JS</p>
                 </div>
@@ -4582,22 +4381,12 @@ footer a:hover {
 })();
 
 (function () {
-    const introOverlay = document.getElementById('intro-overlay');
     const header = document.getElementById('site-header');
-    const heroSection = document.getElementById('home');
-    const heroIntroCopy = document.getElementById('hero-intro-copy');
-    const heroVertical = document.getElementById('hero-vertical');
-    const heroVerticalTop = document.getElementById('hero-vertical-top');
-    const heroVerticalChars = document.getElementById('hero-vertical-chars');
-    const heroWordmarkWrap = document.getElementById('hero-wordmark-wrap');
-    const portraitBox = document.getElementById('hero-portrait-box');
-    const portraitReveal = document.getElementById('hero-portrait-reveal');
-    const portraitDark = document.getElementById('hero-portrait-dark');
-    const portraitHalftone = document.getElementById('hero-portrait-halftone');
+    const navbar = header ? header.querySelector('.navbar') : null;
     const navToggle = document.getElementById('nav-toggle');
     const mobileNav = document.getElementById('mobile-nav');
+    const progressBar = document.getElementById('scroll-progress-bar');
     const navItems = Array.from(document.querySelectorAll('[data-nav-section]'));
-    const langBtns = Array.from(document.querySelectorAll('[data-lang-btn]'));
     const sectionIds = ['home', 'about', 'skills', 'projects', 'gallery', 'experience', 'contact'];
     const sections = sectionIds
         .map(function (id) {
@@ -4605,203 +4394,24 @@ footer a:hover {
         })
         .filter(Boolean);
 
+    if (!header || !navbar || sections.length === 0) return;
+
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let introFinished = false;
-    let currentLang = 'en';
-    let darkTransition = 0;
-    let revealed = false;
-    let isHovering = false;
-    let lensX = 220;
-    let lensY = 185;
     let ticking = false;
 
-    const COPY = {
-        en: {
-            navHome: 'Home',
-            navAbout: 'About',
-            navSkills: 'Skills',
-            navProjects: 'Projects',
-            navGallery: 'Gallery',
-            navExperience: 'Experience',
-            navContact: 'Contact me',
-            heroBold: 'Software engineer',
-            heroMuted: 'crafting modern systems from frontends to backends,',
-            heroEnd: 'clean on display, solid at core.',
-            heroProjects: 'Explore Projects',
-            heroTouch: 'Get in Touch',
-            verticalTop: 'LIMITLESS',
-            verticalTopClass: false,
-            verticalGroups: [
-                ['S', 'O', 'F', 'T', 'W', 'A', 'R', 'E'],
-                ['E', 'N', 'G', 'I', 'N', 'E', 'E', 'R']
-            ]
-        },
-        am: {
-            navHome: 'መነሻ',
-            navAbout: 'ስለ እኔ',
-            navSkills: 'ክህሎቶች',
-            navProjects: 'ፕሮጀክቶች',
-            navGallery: 'ጋለሪ',
-            navExperience: 'ልምድ',
-            navContact: 'አግኙኝ',
-            heroBold: 'የሶፍትዌር ኢንጂነር',
-            heroMuted: 'ከፊት ገጽ እስከ ሰርቨር ዘመናዊ ሲስተሞችን የሚገነባ፣',
-            heroEnd: 'በእይታ ንጹህ፣ በመሠረቱ ጠንካራ።',
-            heroProjects: 'ፕሮጀክቶችን ይመልከቱ',
-            heroTouch: 'ያግኙኝ',
-            verticalTop: 'ወሰን የለሽ',
-            verticalTopClass: true,
-            verticalGroups: [
-                ['የ', 'ሶ', 'ፍ', 'ት', 'ዌ', 'ር'],
-                ['ም', 'ህ', 'ን', 'ድ', 'ስ', 'ና']
-            ]
-        }
-    };
-
-    function applyLanguage(lang) {
-        currentLang = lang === 'am' ? 'am' : 'en';
-        const dict = COPY[currentLang];
-        document.documentElement.lang = currentLang;
-
-        document.querySelectorAll('[data-i18n]').forEach(function (el) {
-            const key = el.getAttribute('data-i18n');
-            if (key && dict[key]) {
-                el.textContent = dict[key];
-            }
-        });
-
-        langBtns.forEach(function (btn) {
-            const active = btn.getAttribute('data-lang-btn') === currentLang;
-            btn.classList.toggle('is-active', active);
-            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-
-        if (heroVerticalTop) {
-            heroVerticalTop.textContent = dict.verticalTop;
-            heroVerticalTop.classList.toggle('is-am', dict.verticalTopClass);
-        }
-
-        if (heroVerticalChars) {
-            heroVerticalChars.classList.toggle('is-am', currentLang === 'am');
-            heroVerticalChars.innerHTML = dict.verticalGroups
-                .map(function (group) {
-                    return group
-                        .map(function (ch) {
-                            return '<span>' + ch + '</span>';
-                        })
-                        .join('');
-                })
-                .join('<span class="hero-vertical-gap"></span>');
-        }
-    }
-
-    langBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            applyLanguage(btn.getAttribute('data-lang-btn') || 'en');
-        });
-    });
-
-    function finishIntro() {
-        if (introFinished) return;
-        introFinished = true;
-        if (introOverlay) {
-            introOverlay.classList.add('is-done');
-        }
-        if (header) header.classList.add('is-visible');
-        if (heroIntroCopy) heroIntroCopy.classList.add('is-visible');
-        if (heroVertical) heroVertical.classList.add('is-visible');
-        if (heroWordmarkWrap) heroWordmarkWrap.classList.add('is-visible');
-        updateScrollUI();
-    }
-
-    // Intro wipe & zoom-through timing (respects ?autostart=1 and reduced motion)
-    const params = new URLSearchParams(window.location.search);
-    if (!introOverlay || params.get('autostart') === '1' || reducedMotionQuery.matches) {
-        finishIntro();
-    } else {
-        const zoomTimer = window.setTimeout(function () {
-            introOverlay.classList.add('is-zoom');
-        }, 1150);
-        const doneTimer = window.setTimeout(finishIntro, 2450);
-
-        introOverlay.addEventListener('click', function () {
-            window.clearTimeout(zoomTimer);
-            window.clearTimeout(doneTimer);
-            finishIntro();
-        });
-    }
-
-    function updatePortraitLayers() {
-        if (!portraitReveal || !portraitDark) return;
-        const shouldShow = revealed || isHovering || darkTransition > 0.05;
-        portraitReveal.style.opacity = shouldShow ? '1' : '0';
-
-        if (revealed || darkTransition > 0.1) {
-            portraitReveal.style.clipPath = 'circle(120% at 50% 45%)';
-            portraitReveal.style.transition =
-                'clip-path 550ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease';
-        } else if (isHovering) {
-            portraitReveal.style.clipPath = 'circle(105px at ' + lensX + 'px ' + lensY + 'px)';
-            portraitReveal.style.transition = 'opacity 200ms ease';
-        } else {
-            portraitReveal.style.clipPath = 'circle(0px at 50% 45%)';
-            portraitReveal.style.transition =
-                'clip-path 550ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease';
-        }
-
-        if (portraitHalftone) {
-            portraitHalftone.style.opacity =
-                isHovering && !revealed && darkTransition < 0.1 ? '0.45' : '0';
-        }
-
-        portraitDark.style.opacity = darkTransition.toFixed(3);
-    }
-
-    if (portraitBox) {
-        portraitBox.addEventListener('pointerenter', function () {
-            isHovering = true;
-            updatePortraitLayers();
-        });
-        portraitBox.addEventListener('pointerleave', function () {
-            isHovering = false;
-            updatePortraitLayers();
-        });
-        portraitBox.addEventListener('pointermove', function (e) {
-            const rect = portraitBox.getBoundingClientRect();
-            lensX = Math.round(e.clientX - rect.left);
-            lensY = Math.round(e.clientY - rect.top);
-            updatePortraitLayers();
-        });
-        portraitBox.addEventListener('click', function () {
-            revealed = !revealed;
-            portraitBox.setAttribute('aria-pressed', String(revealed));
-            updatePortraitLayers();
-        });
-        portraitBox.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                revealed = !revealed;
-                portraitBox.setAttribute('aria-pressed', String(revealed));
-                updatePortraitLayers();
-            }
-        });
-    }
-
     function getHeaderHeight() {
-        return header ? header.offsetHeight || 76 : 76;
+        return navbar.offsetHeight || 76;
     }
 
     function updateHeaderOffset() {
         document.documentElement.style.setProperty('--header-offset', getHeaderHeight() + 12 + 'px');
     }
 
-    function getHeroDarkTransition(scrollY, vh) {
-        if (vh <= 0) return 0;
-        const start = vh * 0.15;
-        const end = vh * 0.72;
-        if (scrollY <= start) return 0;
-        if (scrollY >= end) return 1;
-        return (scrollY - start) / (end - start);
+    function calculateScrollProgress(scrollY, scrollHeight, innerHeight) {
+        const maxScroll = scrollHeight - innerHeight;
+        if (!Number.isFinite(maxScroll) || maxScroll <= 0) return 0;
+        const ratio = scrollY / maxScroll;
+        return Math.min(1, Math.max(0, ratio));
     }
 
     function resolveActiveSection(sectionPositions, scrollY, headerHeight, innerHeight, scrollHeight) {
@@ -4841,27 +4451,12 @@ footer a:hover {
         const innerHeight = window.innerHeight || docEl.clientHeight;
         const headerHeight = getHeaderHeight();
 
-        // White (255,255,255) -> Dark Portfolio Canvas (8,11,18)
-        darkTransition = getHeroDarkTransition(scrollY, innerHeight);
-        if (heroSection) {
-            const r = Math.round(255 * (1 - darkTransition) + 8 * darkTransition);
-            const g = Math.round(255 * (1 - darkTransition) + 11 * darkTransition);
-            const b = Math.round(255 * (1 - darkTransition) + 18 * darkTransition);
-            heroSection.style.backgroundColor = 'rgb(' + r + ', ' + g + ', ' + b + ')';
-        }
+        header.classList.toggle('is-scrolled', scrollY > 16);
 
-        const textFadeOpacity = Math.max(0, 1 - darkTransition * 1.65);
-        if (heroIntroCopy) {
-            heroIntroCopy.style.opacity = introFinished ? String(textFadeOpacity) : '0';
+        if (progressBar) {
+            const progress = calculateScrollProgress(scrollY, scrollHeight, innerHeight);
+            progressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
         }
-        if (heroVertical) {
-            heroVertical.style.opacity = introFinished ? String(textFadeOpacity) : '0';
-        }
-        if (heroWordmarkWrap) {
-            heroWordmarkWrap.style.opacity = introFinished ? String(textFadeOpacity) : '0';
-        }
-
-        updatePortraitLayers();
 
         const sectionPositions = sections.map(function (sec) {
             return {
@@ -4925,7 +4520,6 @@ footer a:hover {
 
         document.addEventListener('click', function (event) {
             if (
-                header &&
                 navToggle.getAttribute('aria-expanded') === 'true' &&
                 !header.contains(event.target)
             ) {
@@ -4953,7 +4547,8 @@ footer a:hover {
                           0,
                           target.getBoundingClientRect().top +
                               (window.scrollY || window.pageYOffset || 0) -
-                              (targetId === 'about' ? 40 : getHeaderHeight())
+                              getHeaderHeight() -
+                              12
                       );
 
             window.scrollTo({ top: top, behavior: behavior });
@@ -4979,6 +4574,53 @@ footer a:hover {
 
     updateHeaderOffset();
     updateScrollUI();
+})();
+
+(function () {
+    const copyBtn = document.getElementById('hero-copy-email');
+    const copyLabel = document.getElementById('hero-copy-label');
+    if (!copyBtn || !copyLabel) return;
+
+    let resetTimer = null;
+
+    copyBtn.addEventListener('click', async function () {
+        const email = copyBtn.getAttribute('data-email') || '';
+        if (!email) return;
+
+        let copied = false;
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            try {
+                await navigator.clipboard.writeText(email);
+                copied = true;
+            } catch (_err) {
+                copied = false;
+            }
+        }
+
+        if (!copied) {
+            const temp = document.createElement('textarea');
+            temp.value = email;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                copied = document.execCommand('copy');
+            } catch (_err) {
+                copied = false;
+            }
+            document.body.removeChild(temp);
+        }
+
+        if (resetTimer) clearTimeout(resetTimer);
+        copyBtn.classList.toggle('is-copied', copied);
+        copyLabel.textContent = copied ? 'Email copied' : email;
+        resetTimer = window.setTimeout(function () {
+            copyBtn.classList.remove('is-copied');
+            copyLabel.textContent = 'Copy email';
+        }, 2500);
+    });
 })();
 
 (function () {
