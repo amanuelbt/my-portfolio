@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node --check server.js && mkdir -p public && cp index.html public/index.html && (if [ -d assets ]; then cp -r assets public/; fi)",
+    "build": "node --check server.js && mkdir -p public && cp index.html public/index.html && (if [ -d assets ]; then cp -r assets public/; fi) && (if [ -d src/assets ]; then mkdir -p public/src && cp -r src/assets public/src/; fi)",
     "lint": "node --check server.js"
   },
   "dependencies": {
