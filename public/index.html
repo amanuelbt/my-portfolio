@@ -326,9 +326,12 @@ textarea:focus-visible {
 
 .hero {
     min-height: calc(100vh - 76px);
-    max-height: 820px;
+    min-height: calc(100svh - 76px);
+    max-height: 920px;
     padding: 0;
     display: flex;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
     position: relative;
     overflow: hidden;
@@ -338,41 +341,57 @@ textarea:focus-visible {
 .hero::before {
     content: "";
     position: absolute;
-    width: 720px;
-    height: 720px;
-    background: radial-gradient(circle, rgba(100, 140, 255, 0.16) 0%, rgba(100, 140, 255, 0.04) 42%, transparent 70%);
+    width: 780px;
+    height: 780px;
+    background: radial-gradient(circle, rgba(100, 140, 255, 0.16) 0%, rgba(100, 140, 255, 0.045) 42%, transparent 70%);
     border-radius: 50%;
-    right: -140px;
-    top: -120px;
+    right: -160px;
+    top: -150px;
     pointer-events: none;
     z-index: 0;
+    will-change: transform;
+    animation: heroGlowDrift 16s ease-in-out infinite alternate;
 }
 
 .hero::after {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(244, 246, 250, 0.055) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(244, 246, 250, 0.05) 1px, transparent 1px);
     background-size: 32px 32px;
-    mask-image: radial-gradient(ellipse 75% 75% at 72% 45%, #000 0%, transparent 78%);
-    -webkit-mask-image: radial-gradient(ellipse 75% 75% at 72% 45%, #000 0%, transparent 78%);
+    mask-image: radial-gradient(ellipse 72% 72% at 70% 44%, #000 0%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse 72% 72% at 70% 44%, #000 0%, transparent 78%);
     pointer-events: none;
     z-index: 0;
+}
+
+.hero-ambient-left {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    left: -180px;
+    bottom: -140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(100, 140, 255, 0.09) 0%, rgba(100, 140, 255, 0.02) 45%, transparent 72%);
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+    animation: heroGlowDriftReverse 20s ease-in-out infinite alternate;
 }
 
 .hero-content {
     position: relative;
     z-index: 2;
     display: grid;
-    grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
     align-items: center;
-    gap: 64px;
-    padding: 64px 0 72px;
+    gap: clamp(40px, 6vw, 84px);
+    padding: 56px 0 92px;
     width: 88%;
 }
 
 .hero-copy {
-    max-width: 640px;
+    max-width: 650px;
 }
 
 .hero-eyebrow {
@@ -380,54 +399,58 @@ textarea:focus-visible {
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    color: var(--blue);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    margin-bottom: 22px;
-}
-
-.hero-eyebrow-sep {
-    color: var(--muted);
-    font-weight: 500;
-}
-
-.hero-eyebrow-sub {
+    padding: 7px 14px 7px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(100, 140, 255, 0.24);
+    background: rgba(16, 22, 34, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     color: var(--text-secondary);
+    font-size: 13px;
     font-weight: 500;
+    letter-spacing: 0.015em;
+    margin-bottom: 26px;
+    animation: heroFadeUp 700ms var(--ease-out) 60ms both;
+}
+
+.hero-eyebrow-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 0 4px rgba(100, 140, 255, 0.16);
+    flex-shrink: 0;
+    animation: heroDotPulse 3.6s ease-in-out infinite;
 }
 
 .hero h1 {
     font-family: var(--font-display);
-    font-size: clamp(2.65rem, 5.2vw, 4.45rem);
+    font-size: clamp(3rem, 6.2vw, 5.15rem);
     font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.04em;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
     color: var(--text);
-    margin-bottom: 22px;
+    margin-bottom: 26px;
     text-wrap: balance;
+    animation: heroFadeUp 780ms var(--ease-out) 150ms both;
 }
 
-.hero h1 span {
+.hero h1 .hero-name-accent {
+    color: #84a5ff;
+}
+
+.hero h1 .hero-name-dot {
     color: var(--blue);
 }
 
-.hero-lead {
-    font-family: var(--font-body);
-    font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
-    color: var(--text-secondary);
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: -0.01em;
-    max-width: 48ch;
-    margin-bottom: 14px;
-}
-
 .hero-description {
-    color: var(--muted);
-    max-width: 52ch;
-    font-size: 15.5px;
-    line-height: 1.75;
+    color: var(--text-secondary);
+    max-width: 50ch;
+    font-size: clamp(1.0625rem, 1.4vw, 1.2rem);
+    font-weight: 400;
+    line-height: 1.68;
+    letter-spacing: -0.005em;
+    animation: heroFadeUp 760ms var(--ease-out) 250ms both;
 }
 
 .hero-buttons {
@@ -435,38 +458,50 @@ textarea:focus-visible {
     flex-wrap: wrap;
     align-items: center;
     gap: 14px;
-    margin-top: 32px;
+    margin-top: 38px;
+    animation: heroFadeUp 760ms var(--ease-out) 350ms both;
 }
 
 .button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 46px;
-    padding: 12px 24px;
+    gap: 9px;
+    min-height: 50px;
+    padding: 13px 26px;
     border-radius: var(--radius-sm);
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 600;
     letter-spacing: 0.01em;
     white-space: nowrap;
     flex-shrink: 0;
-    transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    transition: transform 220ms var(--ease-out), background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out), color 220ms var(--ease-out);
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.button:active {
+    transform: translateY(0) scale(0.98);
 }
 
 .button svg {
-    transition: transform var(--transition-fast);
+    transition: transform 220ms var(--ease-out);
 }
 
 .primary-button {
-    background: var(--blue);
+    background: linear-gradient(135deg, #5d85ff 0%, #4870f0 100%);
     color: #ffffff;
-    box-shadow: 0 8px 24px rgba(100, 140, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 10px 28px rgba(72, 112, 240, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .primary-button:hover {
-    background: var(--blue-hover);
+    background: linear-gradient(135deg, #6990ff 0%, #5278f5 100%);
     transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(72, 112, 240, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .primary-button:hover svg {
@@ -475,7 +510,7 @@ textarea:focus-visible {
 
 .secondary-button {
     border: 1px solid var(--border-strong);
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(16, 22, 34, 0.6);
     color: var(--text);
 }
 
@@ -483,19 +518,23 @@ textarea:focus-visible {
     background: var(--surface-light);
     border-color: var(--border-accent);
     transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.26);
+}
+
+.secondary-button:hover svg {
+    transform: translateY(2px);
 }
 
 .hero-copy-email {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    min-height: 46px;
-    padding: 8px 6px;
+    gap: 6px;
+    padding: 4px 2px;
     border: none;
     background: transparent;
     color: var(--muted);
     font-family: var(--font-body);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
@@ -504,6 +543,12 @@ textarea:focus-visible {
 
 .hero-copy-email:hover {
     color: var(--text);
+}
+
+.hero-copy-email:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+    border-radius: 4px;
 }
 
 .hero-copy-email.is-copied {
@@ -526,13 +571,14 @@ textarea:focus-visible {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-    margin-top: 32px;
+    gap: 10px 14px;
+    margin-top: 38px;
     padding-top: 22px;
     border-top: 1px solid var(--border);
     color: var(--muted);
     font-size: 13px;
     font-weight: 500;
+    animation: heroFadeUp 760ms var(--ease-out) 440ms both;
 }
 
 .hero-meta-item {
@@ -549,41 +595,71 @@ textarea:focus-visible {
 .hero-media {
     position: relative;
     width: 100%;
-    max-width: 380px;
+    max-width: 388px;
     margin-left: auto;
     --portrait-position: center 20%;
+    animation: heroMediaReveal 900ms var(--ease-out) 190ms both;
+}
+
+.hero-media-glow {
+    position: absolute;
+    inset: -14% -12% -10% -12%;
+    background: radial-gradient(circle at 50% 42%, rgba(100, 140, 255, 0.2), transparent 64%);
+    filter: blur(22px);
+    pointer-events: none;
+    z-index: 0;
 }
 
 .hero-media::before {
     content: "";
     position: absolute;
-    inset: 14px -14px -14px 14px;
+    inset: 16px -16px -16px 16px;
     border: 1px solid rgba(100, 140, 255, 0.22);
-    border-radius: var(--radius-lg);
+    border-radius: 20px;
+    background: linear-gradient(145deg, rgba(100, 140, 255, 0.04), transparent 55%);
     pointer-events: none;
     z-index: 0;
+    transition: transform 520ms var(--ease-out), border-color 360ms var(--ease-out);
+}
+
+.hero-media:hover::before {
+    transform: translate(3px, 3px);
+    border-color: rgba(100, 140, 255, 0.36);
 }
 
 .portrait-frame {
     position: relative;
     z-index: 1;
     aspect-ratio: 3 / 4;
-    border-radius: var(--radius-lg);
+    border-radius: 20px;
     overflow: hidden;
-    border: 1px solid var(--border-strong);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     background:
-        radial-gradient(circle at 28% 22%, rgba(100, 140, 255, 0.22), transparent 58%),
-        radial-gradient(circle at 78% 82%, rgba(100, 140, 255, 0.1), transparent 52%),
-        linear-gradient(160deg, var(--surface-elevated), #090e1c);
-    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42);
+        radial-gradient(circle at 26% 18%, rgba(100, 140, 255, 0.24), transparent 58%),
+        radial-gradient(circle at 80% 84%, rgba(100, 140, 255, 0.12), transparent 52%),
+        linear-gradient(160deg, #192234 0%, #090e1b 100%);
+    box-shadow:
+        0 32px 72px rgba(0, 0, 0, 0.48),
+        0 0 0 1px rgba(100, 140, 255, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: transform 520ms var(--ease-out), border-color 360ms var(--ease-out), box-shadow 520ms var(--ease-out);
+}
+
+.hero-media:hover .portrait-frame {
+    transform: translateY(-4px);
+    border-color: rgba(100, 140, 255, 0.36);
+    box-shadow:
+        0 40px 84px rgba(0, 0, 0, 0.56),
+        0 0 0 1px rgba(100, 140, 255, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .portrait-frame::after {
     content: "";
     position: absolute;
     inset: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: calc(var(--radius-lg) - 8px);
+    border: 1px solid rgba(255, 255, 255, 0.065);
+    border-radius: 12px;
     pointer-events: none;
     z-index: 3;
 }
@@ -596,11 +672,11 @@ textarea:focus-visible {
     display: block;
     object-fit: cover;
     object-position: var(--portrait-position);
-    transition: transform 0.6s var(--ease-out);
+    transition: transform 0.65s var(--ease-out);
 }
 
 .portrait-frame.has-portrait:hover .portrait-img {
-    transform: scale(1.025);
+    transform: scale(1.03);
 }
 
 .portrait-frame.has-portrait .portrait-fallback {
@@ -614,7 +690,7 @@ textarea:focus-visible {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 14px;
     padding: 32px;
     text-align: center;
     z-index: 1;
@@ -622,18 +698,19 @@ textarea:focus-visible {
 
 .portrait-fallback-monogram {
     font-family: var(--font-display);
-    font-size: 76px;
+    font-size: clamp(4.25rem, 6vw, 5.25rem);
     font-weight: 700;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.055em;
     line-height: 1;
     color: var(--blue);
-    opacity: 0.92;
+    opacity: 0.94;
+    text-shadow: 0 12px 32px rgba(100, 140, 255, 0.24);
 }
 
 .portrait-fallback-label {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--muted);
 }
@@ -645,8 +722,8 @@ textarea:focus-visible {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    margin-top: 16px;
-    padding: 0 2px;
+    margin-top: 18px;
+    padding: 0 4px;
     font-size: 13px;
     color: var(--muted);
 }
@@ -658,6 +735,153 @@ textarea:focus-visible {
 
 .portrait-caption-role {
     color: var(--text-secondary);
+}
+
+/* SUBTLE SCROLL INDICATOR */
+
+.hero-scroll-indicator {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: color var(--transition-fast);
+    animation: heroFadeOnly 720ms var(--ease-out) 600ms both;
+}
+
+.hero-scroll-indicator:hover {
+    color: var(--text);
+}
+
+.hero-scroll-indicator:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 6px;
+    border-radius: 6px;
+}
+
+.hero-scroll-track {
+    position: relative;
+    width: 1px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+}
+
+.hero-scroll-track::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 16px;
+    background: linear-gradient(180deg, transparent, var(--blue), #c6d5ff);
+    animation: heroScrollGlide 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* HERO KEYFRAMES */
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroMediaReveal {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.965);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes heroFadeOnly {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes heroGlowDrift {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+        transform: translate3d(-28px, 22px, 0) scale(1.06);
+    }
+}
+
+@keyframes heroGlowDriftReverse {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+        transform: translate3d(24px, -18px, 0) scale(1.05);
+    }
+}
+
+@keyframes heroDotPulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 0 4px rgba(100, 140, 255, 0.16);
+    }
+    50% {
+        opacity: 0.78;
+        box-shadow: 0 0 0 7px rgba(100, 140, 255, 0.06);
+    }
+}
+
+@keyframes heroScrollGlide {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    30% {
+        opacity: 1;
+    }
+    75% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(250%);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero::before,
+    .hero-ambient-left,
+    .hero-eyebrow,
+    .hero-eyebrow-dot,
+    .hero h1,
+    .hero-description,
+    .hero-buttons,
+    .hero-meta,
+    .hero-media,
+    .hero-scroll-indicator,
+    .hero-scroll-track::after {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
 }
 
 /* INTRO STRIP */
@@ -4381,11 +4605,16 @@ footer a:hover {
         min-height: 64px;
     }
 
+    .hero {
+        min-height: calc(100svh - 64px);
+        max-height: none;
+    }
+
     .hero-content {
         grid-template-columns: 1fr;
         text-align: center;
-        padding: 48px 0 56px;
-        gap: 40px;
+        padding: 44px 0 36px;
+        gap: 36px;
     }
 
     .hero-copy {
@@ -4394,9 +4623,9 @@ footer a:hover {
 
     .hero-eyebrow {
         justify-content: center;
+        font-size: 12.5px;
     }
 
-    .hero-lead,
     .hero-description {
         margin-left: auto;
         margin-right: auto;
@@ -4404,12 +4633,14 @@ footer a:hover {
 
     .hero-buttons {
         justify-content: center;
+        margin-top: 30px;
     }
 
     .hero-meta {
         flex-direction: column;
         justify-content: center;
-        gap: 4px;
+        gap: 6px;
+        margin-top: 30px;
     }
 
     .hero-meta-sep {
@@ -4423,10 +4654,18 @@ footer a:hover {
 
     .hero-media::before {
         inset: 10px -10px -10px 10px;
+        border-radius: 16px;
     }
 
     .portrait-frame {
         aspect-ratio: 4 / 5;
+        border-radius: 16px;
+    }
+
+    .hero-scroll-indicator {
+        position: static;
+        transform: none;
+        margin: 0 auto 28px;
     }
 }
 
@@ -4528,11 +4767,16 @@ footer a:hover {
 
 @media(max-width:380px) {
     .hero h1 {
-        font-size: 40px;
+        font-size: 42px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
     }
 
     .hero-media {
-        max-width: 240px;
+        max-width: 244px;
     }
 
     .portrait-fallback-monogram {
@@ -4661,41 +4905,46 @@ footer a:hover {
 
 <section class="hero" id="home" aria-labelledby="hero-title">
 
+    <div class="hero-ambient-left" aria-hidden="true"></div>
+
     <div class="container hero-content">
 
         <div class="hero-copy">
 
             <p class="hero-eyebrow">
-                <span>Amanuel Betta</span>
-                <span class="hero-eyebrow-sep" aria-hidden="true">·</span>
-                <span class="hero-eyebrow-sub">Student &amp; Aspiring Developer</span>
+                <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+                <span>Student &amp; Aspiring Full-Stack Developer</span>
             </p>
 
             <h1 id="hero-title">
-                Building ideas into reliable <span>software.</span>
+                Amanuel <span class="hero-name-accent">Betta</span><span class="hero-name-dot" aria-hidden="true">.</span>
             </h1>
 
-            <p class="hero-lead">
-                Turning curiosity in HTML, CSS, and C++ into clean, practical web and software projects.
-            </p>
-
             <p class="hero-description">
-                I'm a software development student focused on mastering core engineering fundamentals, solving everyday problems with code, and building projects that show steady growth.
+                I'm Amanuel Betta, turning ideas into modern digital experiences through code, creativity, and continuous learning.
             </p>
 
             <div class="hero-buttons">
                 <a href="#projects" class="button primary-button">
-                    <span>Explore Projects</span>
+                    <span>Explore My Work</span>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <line x1="7" y1="17" x2="17" y2="7"></line>
                         <polyline points="7 7 17 7 17 17"></polyline>
                     </svg>
                 </a>
 
-                <a href="#contact" class="button secondary-button">
-                    Get in Touch
+                <a href="#about" class="button secondary-button">
+                    <span>About Me</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <polyline points="19 12 12 19 5 12"></polyline>
+                    </svg>
                 </a>
+            </div>
 
+            <div class="hero-meta" aria-label="Core focus and contact">
+                <span class="hero-meta-item">HTML · CSS · C++</span>
+                <span class="hero-meta-sep" aria-hidden="true">·</span>
                 <button
                     type="button"
                     id="hero-copy-email"
@@ -4703,26 +4952,21 @@ footer a:hover {
                     data-email="amanuelbetta98@gmail.com"
                     aria-label="Copy email address amanuelbetta98@gmail.com"
                 >
-                    <svg class="icon-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                     </svg>
-                    <svg class="icon-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="20 6 9 17 4 12"></polyline>
                     </svg>
                     <span id="hero-copy-label">Copy email</span>
                 </button>
             </div>
 
-            <div class="hero-meta" aria-label="Core focus">
-                <span class="hero-meta-item">HTML · CSS · C++</span>
-                <span class="hero-meta-sep" aria-hidden="true">·</span>
-                <span>Open to internships &amp; project collaborations</span>
-            </div>
-
         </div>
 
         <figure class="hero-media">
+            <div class="hero-media-glow" aria-hidden="true"></div>
             <div class="portrait-frame" id="portrait-frame">
                 <!--
                   To add your real professional portrait:
@@ -4751,6 +4995,11 @@ footer a:hover {
         </figure>
 
     </div>
+
+    <a href="#about" class="hero-scroll-indicator" aria-label="Scroll to About Me section">
+        <span>Scroll</span>
+        <span class="hero-scroll-track" aria-hidden="true"></span>
+    </a>
 
 </section>
 
