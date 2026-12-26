@@ -178,13 +178,14 @@ header.is-scrolled .desktop-nav {
     position: absolute;
     left: 50%;
     bottom: 4px;
-    width: 4px;
-    height: 4px;
+    width: 14px;
+    height: 2px;
     border-radius: 999px;
-    background: #ff4b2b;
-    transform: translateX(-50%) scale(0);
+    background: linear-gradient(90deg, #ff452e 0%, #ff996c 100%);
+    box-shadow: 0 0 8px rgba(255, 72, 42, 0.55);
+    transform: translateX(-50%) scaleX(0);
     opacity: 0;
-    transition: transform var(--transition-fast), opacity var(--transition-fast);
+    transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out);
 }
 
 .nav-link:hover {
@@ -199,7 +200,7 @@ header.is-scrolled .desktop-nav {
 
 .nav-link:hover::after,
 .nav-link.is-active::after {
-    transform: translateX(-50%) scale(1);
+    transform: translateX(-50%) scaleX(1);
     opacity: 1;
 }
 
@@ -346,7 +347,7 @@ header.is-scrolled .desktop-nav {
     left: 0;
     right: 0;
     top: 0;
-    height: 2px;
+    height: 2.5px;
     pointer-events: none;
     overflow: hidden;
     z-index: 120;
@@ -357,6 +358,7 @@ header.is-scrolled .desktop-nav {
     width: 100%;
     height: 100%;
     background: linear-gradient(90deg, #b9131c 0%, #ff452e 55%, #ffaa7d 100%);
+    box-shadow: 0 0 12px rgba(255, 72, 42, 0.55);
     transform-origin: left center;
     transform: scaleX(0);
     will-change: transform;
@@ -1045,7 +1047,10 @@ section {
 /* ABOUT */
 
 #about {
+    position: relative;
     overflow-x: clip;
+    background:
+        radial-gradient(ellipse 46% 52% at 14% 46%, rgba(225, 32, 24, 0.11) 0%, transparent 72%);
 }
 
 .about-grid {
@@ -1948,7 +1953,10 @@ section {
 /* SKILLS */
 
 .skills-section {
-    background: var(--background-alt);
+    position: relative;
+    background:
+        radial-gradient(ellipse 48% 58% at 88% 12%, rgba(255, 88, 44, 0.085) 0%, transparent 70%),
+        var(--background-alt);
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
 }
@@ -1993,6 +2001,7 @@ section {
 
 .skill-card:hover {
     border-color: var(--border-accent);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), 0 0 28px rgba(255, 68, 42, 0.09);
     background: var(--surface-elevated);
     transform: translateY(-4px);
 }
@@ -2063,6 +2072,12 @@ section {
 }
 
 /* PROJECTS */
+
+#projects {
+    position: relative;
+    background:
+        radial-gradient(ellipse 62% 44% at 50% 94%, rgba(220, 28, 22, 0.105) 0%, transparent 70%);
+}
 
 .projects-heading {
     display: flex;
@@ -3641,7 +3656,10 @@ section {
 /* GALLERY */
 
 .gallery-section {
-    background: var(--background-alt);
+    position: relative;
+    background:
+        radial-gradient(ellipse 44% 52% at 10% 14%, rgba(255, 86, 48, 0.08) 0%, transparent 68%),
+        var(--background-alt);
     border-top: 1px solid var(--border);
     padding: 96px 0;
 }
@@ -4744,6 +4762,195 @@ footer a:hover {
     *::after {
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
+    }
+}
+
+/* SCROLL REVEAL SYSTEM & FLOATING BACK-TO-TOP */
+
+.reveal-ready .reveal-label,
+.reveal-ready .reveal-desc,
+.reveal-ready .reveal-up {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    transition:
+        opacity 680ms var(--ease-out) var(--reveal-delay, 0ms),
+        transform 740ms var(--ease-out) var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.reveal-ready .reveal-label {
+    transform: translate3d(0, 12px, 0);
+}
+
+.reveal-ready .reveal-desc {
+    transform: translate3d(0, 16px, 0);
+}
+
+.reveal-ready .reveal-scale {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0) scale(0.955);
+    transition:
+        opacity 700ms var(--ease-out) var(--reveal-delay, 0ms),
+        transform 780ms var(--ease-out) var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.reveal-ready .reveal-title {
+    will-change: opacity, transform;
+}
+
+.reveal-ready .reveal-title .reveal-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+}
+
+.reveal-ready .reveal-title .reveal-line-inner {
+    display: block;
+    opacity: 0;
+    transform: translate3d(0, 108%, 0);
+    transition:
+        opacity 680ms var(--ease-out) var(--line-delay, 0ms),
+        transform 800ms var(--ease-out) var(--line-delay, 0ms);
+}
+
+.reveal-ready .reveal-label.is-revealed,
+.reveal-ready .reveal-desc.is-revealed,
+.reveal-ready .reveal-up.is-revealed,
+.reveal-ready .reveal-scale.is-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.reveal-ready .reveal-title.is-revealed .reveal-line-inner {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* Subtle crimson hover glow polish on secondary interactive cards */
+.project-mini-card:hover {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3), 0 0 22px rgba(255, 68, 42, 0.07);
+}
+
+.gallery-card:hover {
+    border-color: rgba(255, 86, 56, 0.36);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.34), 0 0 24px rgba(255, 68, 42, 0.08);
+}
+
+/* Back-to-top floating button with crimson progress ring */
+.back-to-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 95;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(14, 10, 11, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(0, 14px, 0) scale(0.9);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48);
+    transition:
+        opacity 260ms var(--ease-out),
+        transform 280ms var(--ease-out),
+        border-color var(--transition-fast),
+        background-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.back-to-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+.back-to-top:hover {
+    border-color: rgba(255, 86, 56, 0.65);
+    background: rgba(26, 12, 14, 0.94);
+    color: #fff8f5;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.56), 0 0 22px rgba(255, 68, 42, 0.28);
+    transform: translate3d(0, -2px, 0) scale(1.04);
+}
+
+.back-to-top:active {
+    transform: translate3d(0, 0, 0) scale(0.96);
+}
+
+.back-to-top:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+}
+
+.back-to-top-ring {
+    position: absolute;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    transform: rotate(-90deg);
+    pointer-events: none;
+}
+
+.back-to-top-ring circle {
+    fill: none;
+    stroke-width: 2;
+}
+
+.back-to-top-ring .ring-track {
+    stroke: rgba(255, 255, 255, 0.08);
+}
+
+.back-to-top-ring .ring-progress {
+    stroke: url(#btt-crimson-grad);
+    stroke-linecap: round;
+    stroke-dasharray: 125.66;
+    stroke-dashoffset: 125.66;
+}
+
+.back-to-top-arrow {
+    position: relative;
+    z-index: 1;
+    transition: transform 220ms var(--ease-out);
+}
+
+.back-to-top:hover .back-to-top-arrow {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 650px) {
+    .back-to-top {
+        right: 16px;
+        bottom: 16px;
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-ready .reveal-label,
+    .reveal-ready .reveal-desc,
+    .reveal-ready .reveal-up,
+    .reveal-ready .reveal-scale,
+    .reveal-ready .reveal-title .reveal-line-inner {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .back-to-top,
+    .back-to-top-arrow {
+        transition: none !important;
     }
 }
 
@@ -6060,6 +6267,33 @@ footer a:hover {
 
 </footer>
 
+<!-- FLOATING BACK-TO-TOP BUTTON -->
+
+<button
+    type="button"
+    id="back-to-top"
+    class="back-to-top"
+    aria-label="Back to top"
+    aria-hidden="true"
+    tabindex="-1"
+>
+    <svg class="back-to-top-ring" viewBox="0 0 44 44" aria-hidden="true">
+        <defs>
+            <linearGradient id="btt-crimson-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff996c" />
+                <stop offset="55%" stop-color="#ff452e" />
+                <stop offset="100%" stop-color="#b9131c" />
+            </linearGradient>
+        </defs>
+        <circle class="ring-track" cx="22" cy="22" r="20"></circle>
+        <circle class="ring-progress" id="back-to-top-ring-progress" cx="22" cy="22" r="20"></circle>
+    </svg>
+    <svg class="back-to-top-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="12" y1="19" x2="12" y2="5"></line>
+        <polyline points="6 11 12 5 18 11"></polyline>
+    </svg>
+</button>
+
 <script>
 (function () {
     const form = document.getElementById('contact-form');
@@ -6204,11 +6438,11 @@ footer a:hover {
     let ticking = false;
 
     function getHeaderHeight() {
-        return navbar.offsetHeight || 76;
+        return Math.max(header.offsetHeight || 0, navbar.offsetHeight || 0, 72);
     }
 
     function updateHeaderOffset() {
-        document.documentElement.style.setProperty('--header-offset', getHeaderHeight() + 12 + 'px');
+        document.documentElement.style.setProperty('--header-offset', getHeaderHeight() + 14 + 'px');
     }
 
     function calculateScrollProgress(scrollY, scrollHeight, innerHeight) {
@@ -6248,18 +6482,34 @@ footer a:hover {
         });
     }
 
+    const backToTopBtn = document.getElementById('back-to-top');
+    const bttRing = document.getElementById('back-to-top-ring-progress');
+    const BTT_CIRCUMFERENCE = 125.66;
+
     function updateScrollUI() {
         const scrollY = window.scrollY || window.pageYOffset || 0;
         const docEl = document.documentElement;
         const scrollHeight = docEl.scrollHeight;
         const innerHeight = window.innerHeight || docEl.clientHeight;
         const headerHeight = getHeaderHeight();
+        const progress = calculateScrollProgress(scrollY, scrollHeight, innerHeight);
 
         header.classList.toggle('is-scrolled', scrollY > 16);
 
         if (progressBar) {
-            const progress = calculateScrollProgress(scrollY, scrollHeight, innerHeight);
             progressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
+        }
+
+        if (backToTopBtn) {
+            const modalOpen =
+                document.body.style.overflow === 'hidden';
+            const showBtn = scrollY > 420 && !modalOpen;
+            backToTopBtn.classList.toggle('is-visible', showBtn);
+            backToTopBtn.setAttribute('aria-hidden', showBtn ? 'false' : 'true');
+            backToTopBtn.tabIndex = showBtn ? 0 : -1;
+            if (bttRing) {
+                bttRing.style.strokeDashoffset = (BTT_CIRCUMFERENCE * (1 - progress)).toFixed(2);
+            }
         }
 
         const sectionPositions = sections.map(function (sec) {
@@ -6279,6 +6529,17 @@ footer a:hover {
         if (activeId) {
             setActiveSection(activeId);
         }
+    }
+
+    if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', function () {
+            const behavior = reducedMotionQuery.matches ? 'auto' : 'smooth';
+            window.scrollTo({ top: 0, behavior: behavior });
+            setActiveSection('home');
+            if (window.history && typeof window.history.replaceState === 'function') {
+                window.history.replaceState(null, '', '#home');
+            }
+        });
     }
 
     function scheduleScrollUpdate() {
@@ -6370,7 +6631,7 @@ footer a:hover {
     window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });
     window.addEventListener('resize', function () {
         updateHeaderOffset();
-        if (window.innerWidth > 768) {
+        if (window.innerWidth > 960) {
             setMobileMenuOpen(false, false);
         }
         scheduleScrollUpdate();
@@ -7450,6 +7711,152 @@ footer a:hover {
                 e.preventDefault();
                 first.focus();
             }
+        }
+    });
+})();
+</script>
+
+<script>
+(function () {
+    // Progressive-enhancement IntersectionObserver scroll reveals
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motionQuery.matches || !('IntersectionObserver' in window)) return;
+
+    function splitHeadingLines(heading) {
+        if (!heading || heading.dataset.linesSplit === 'true') return;
+        const rawHtml = heading.innerHTML.trim();
+        const parts = rawHtml.split(/<br\s*\/?>/i);
+        heading.textContent = '';
+        parts.forEach(function (part, idx) {
+            const outer = document.createElement('span');
+            outer.className = 'reveal-line';
+            const inner = document.createElement('span');
+            inner.className = 'reveal-line-inner';
+            inner.style.setProperty('--line-delay', (70 + idx * 100) + 'ms');
+            inner.innerHTML = part.trim();
+            outer.appendChild(inner);
+            heading.appendChild(outer);
+        });
+        heading.dataset.linesSplit = 'true';
+    }
+
+    function mark(el, cls, delayMs) {
+        if (!el) return null;
+        el.classList.add(cls);
+        if (typeof delayMs === 'number' && delayMs > 0) {
+            el.style.setProperty('--reveal-delay', delayMs + 'ms');
+        }
+        return el;
+    }
+
+    const targets = [];
+
+    // Headings & labels across all below-the-fold sections
+    document.querySelectorAll('main section:not(#home)').forEach(function (sec) {
+        sec.querySelectorAll('.section-label').forEach(function (el) {
+            targets.push(mark(el, 'reveal-label', 0));
+        });
+        sec.querySelectorAll('.section-title').forEach(function (el) {
+            splitHeadingLines(el);
+            targets.push(mark(el, 'reveal-title', 0));
+        });
+        sec.querySelectorAll('.section-description').forEach(function (el) {
+            targets.push(mark(el, 'reveal-desc', 150));
+        });
+    });
+
+    // About Me blocks & hanging badge
+    targets.push(mark(document.querySelector('.about-badge-wrap'), 'reveal-scale', 90));
+    targets.push(mark(document.querySelector('.about-facts'), 'reveal-up', 160));
+    targets.push(mark(document.querySelector('.about-lead'), 'reveal-up', 140));
+    document.querySelectorAll('.about-main .about-text').forEach(function (el, i) {
+        targets.push(mark(el, 'reveal-up', 210 + i * 70));
+    });
+    document.querySelectorAll('.about-details > *').forEach(function (el, i) {
+        targets.push(mark(el, 'reveal-up', i * 100));
+    });
+
+    // Skills cards staggered
+    document.querySelectorAll('.skills-grid .skill-card').forEach(function (el, i) {
+        targets.push(mark(el, 'reveal-scale', i * 65));
+    });
+
+    // Projects flagship case studies & secondary strip staggered
+    document.querySelectorAll('.case-study-grid .case-study-card').forEach(function (el, i) {
+        targets.push(mark(el, 'reveal-scale', i * 110));
+    });
+    document.querySelectorAll('.projects-archive-row .project-mini-card').forEach(function (el, i) {
+        targets.push(mark(el, 'reveal-up', 80 + i * 90));
+    });
+
+    // Gallery cards staggered
+    document.querySelectorAll('.gallery-bento .gallery-card').forEach(function (el, i) {
+        targets.push(mark(el, 'reveal-scale', i * 75));
+    });
+
+    // Experience timeline rows staggered
+    document.querySelectorAll('.experience-list .experience-item').forEach(function (el, i) {
+        targets.push(mark(el, 'reveal-up', i * 90));
+    });
+
+    // Contact box
+    targets.push(mark(document.querySelector('.contact-box'), 'reveal-scale', 40));
+
+    const validTargets = targets.filter(Boolean);
+    if (validTargets.length === 0) return;
+
+    document.documentElement.classList.add('reveal-ready');
+
+    function revealElement(el) {
+        el.classList.add('is-revealed');
+    }
+
+    const observer = new IntersectionObserver(
+        function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    revealElement(entry.target);
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: 0.12,
+            rootMargin: '0px 0px -48px 0px'
+        }
+    );
+
+    validTargets.forEach(function (el) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92) {
+            revealElement(el);
+        } else {
+            observer.observe(el);
+        }
+    });
+
+    // Safety net: reveal any element scrolled past via anchor jumps
+    let scrollRevealTimer = null;
+    window.addEventListener('scroll', function () {
+        if (scrollRevealTimer) return;
+        scrollRevealTimer = window.setTimeout(function () {
+            const thresholdY = window.innerHeight + 120;
+            validTargets.forEach(function (el) {
+                if (el.classList.contains('is-revealed')) return;
+                if (el.getBoundingClientRect().top < thresholdY) {
+                    revealElement(el);
+                    observer.unobserve(el);
+                }
+            });
+            scrollRevealTimer = null;
+        }, 120);
+    }, { passive: true });
+
+    motionQuery.addEventListener('change', function () {
+        if (motionQuery.matches) {
+            observer.disconnect();
+            validTargets.forEach(revealElement);
+            document.documentElement.classList.remove('reveal-ready');
         }
     });
 })();
