@@ -456,7 +456,7 @@ textarea:focus-visible {
     z-index: 6;
 }
 
-.hero-emblem-svg--red {
+.hero-emblem-svg.hero-emblem-svg--red {
     display: none;
 }
 
@@ -720,7 +720,19 @@ html[data-theme="dark"] .pdm-link-btn.is-primary {
 
 .hero.is-ready .hero-bio {
     opacity: var(--hero-text-opacity, 1);
-    transform: translateY(0);
+    transform: translate3d(0, var(--hero-bio-y, 0px), 0);
+}
+
+.hero.is-scroll-driven .hero-bio,
+.hero.is-scroll-driven .hero-vertical-label,
+.hero.is-scroll-driven .hero-wordmark-wrap {
+    transition: none;
+    will-change: opacity, transform;
+}
+
+.hero.is-text-faded .hero-bio,
+.hero.is-text-faded .hero-vertical-label {
+    pointer-events: none;
 }
 
 .hero-bio-rule {
@@ -769,7 +781,7 @@ html[data-theme="dark"] .pdm-link-btn.is-primary {
 
 .hero.is-ready .hero-vertical-label {
     opacity: var(--hero-text-opacity, 1);
-    transform: translateX(0);
+    transform: translate3d(0, var(--hero-label-y, 0px), 0);
 }
 
 .hero-vertical-kicker {
@@ -941,7 +953,7 @@ html[data-theme="dark"] .pdm-link-btn.is-primary {
 
 .hero-portrait-stage:hover .hero-stage-hint,
 .hero-portrait-stage:focus-visible .hero-stage-hint {
-    opacity: 0.88;
+    opacity: calc(0.88 * var(--hero-text-opacity, 1));
 }
 
 /* Giant bottom wordmark (difference-blended over interactive stage) */
@@ -961,7 +973,7 @@ html[data-theme="dark"] .pdm-link-btn.is-primary {
 
 .hero.is-ready .hero-wordmark-wrap {
     opacity: var(--hero-text-opacity, 1);
-    transform: translateY(0);
+    transform: translate3d(0, var(--hero-wordmark-y, 0px), 0);
 }
 
 .hero-wordmark-letters {
@@ -6875,12 +6887,21 @@ footer a:hover {
     // Intro overlay lifecycle
     let zoomTimer = null;
     let doneTimer = null;
+    let scrollDriveTimer = null;
     function finishIntro() {
         if (zoomTimer) window.clearTimeout(zoomTimer);
         if (doneTimer) window.clearTimeout(doneTimer);
+        if (scrollDriveTimer) window.clearTimeout(scrollDriveTimer);
         if (intro) intro.hidden = true;
         if (siteHeader) siteHeader.classList.remove('is-intro-hidden');
         hero.classList.add('is-ready');
+        if (motionQuery.matches || (window.scrollY || 0) > 2) {
+            hero.classList.add('is-scroll-driven');
+        } else {
+            scrollDriveTimer = window.setTimeout(function () {
+                hero.classList.add('is-scroll-driven');
+            }, 900);
+        }
     }
 
     const params = new URLSearchParams(window.location.search);
@@ -6942,8 +6963,28 @@ footer a:hover {
         }
     }
 
+    function getHeroTextFade(scrollY, vh) {
+        if (vh <= 0) return { opacity: 1, progress: 0 };
+        const start = vh * 0.02;
+        const end = vh * 0.58;
+        if (scrollY <= start) return { opacity: 1, progress: 0 };
+        if (scrollY >= end) return { opacity: 0, progress: 1 };
+        const u = (scrollY - start) / (end - start);
+        const eased = u * u * (3 - 2 * u);
+        return { opacity: 1 - eased, progress: eased };
+    }
+
     function updateDarkTransition() {
-        darkTransition = getHeroDarkTransition(window.scrollY || 0, window.innerHeight || 800);
+        const scrollY = window.scrollY || 0;
+        const vh = window.innerHeight || 800;
+        if (scrollY > 2 && hero.classList.contains('is-ready')) {
+            if (scrollDriveTimer) {
+                window.clearTimeout(scrollDriveTimer);
+                scrollDriveTimer = null;
+            }
+            hero.classList.add('is-scroll-driven');
+        }
+        darkTransition = getHeroDarkTransition(scrollY, vh);
         if (currentTheme === 'dark') {
             hero.style.backgroundColor = '#000000';
             if (darkLayer) darkLayer.style.opacity = '1';
@@ -6954,8 +6995,13 @@ footer a:hover {
             hero.style.backgroundColor = 'rgb(' + r + ', ' + g + ', ' + b + ')';
             if (darkLayer) darkLayer.style.opacity = darkTransition.toFixed(3);
         }
-        const textFadeOpacity = Math.max(0, 1 - darkTransition * 1.65);
-        hero.style.setProperty('--hero-text-opacity', textFadeOpacity.toFixed(3));
+        const textFade = getHeroTextFade(scrollY, vh);
+        const reduceMotion = motionQuery.matches;
+        hero.style.setProperty('--hero-text-opacity', textFade.opacity.toFixed(3));
+        hero.style.setProperty('--hero-bio-y', reduceMotion ? '0px' : (-textFade.progress * 34).toFixed(2) + 'px');
+        hero.style.setProperty('--hero-label-y', reduceMotion ? '0px' : (-textFade.progress * 26).toFixed(2) + 'px');
+        hero.style.setProperty('--hero-wordmark-y', reduceMotion ? '0px' : (-textFade.progress * 42).toFixed(2) + 'px');
+        hero.classList.toggle('is-text-faded', textFade.opacity <= 0.02);
         updateRevealClip();
     }
 
