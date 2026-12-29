@@ -1069,744 +1069,991 @@ section {
     line-height: 1.75;
 }
 
-/* ABOUT */
+/* ABOUT — TWO-COLUMN EDITORIAL + SWINGING 3D DEVELOPER PASS BADGE */
 
-#about {
-    position: relative;
-    overflow-x: clip;
-    background:
-        radial-gradient(ellipse 46% 52% at 14% 46%, rgba(255, 255, 255, 0.05) 0%, transparent 72%);
+.font-serif-italic {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+    font-style: italic;
+    font-weight: 800;
+    background: linear-gradient(90deg, #2563eb 0%, #3b82f6 50%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-.about-grid {
+html[data-theme="dark"] .font-serif-italic {
+    background: linear-gradient(90deg, #ff2020 0%, #ff593d 50%, #ff806d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 18px rgba(255, 32, 32, 0.24));
+}
+
+#about.about-section {
+    position: relative;
+    width: 100%;
+    background: #08090c;
+    color: #ffffff;
+    padding: 112px 0 144px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+html[data-theme="dark"] #about.about-section {
+    background: #000000;
+}
+
+.about-top-bridge {
+    pointer-events: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 128px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+    z-index: 0;
+}
+
+html[data-theme="dark"] .about-top-bridge {
+    background: linear-gradient(180deg, #000000 0%, transparent 100%);
+}
+
+.about-dark-glow {
+    pointer-events: none;
+    display: none;
+    position: absolute;
+    left: -96px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 520px;
+    height: 520px;
+    border-radius: 999px;
+    opacity: 0.2;
+    filter: blur(140px);
+    background: radial-gradient(circle, rgba(255, 32, 32, 0.55), rgba(255, 89, 61, 0.2) 50%, transparent 72%);
+    z-index: 0;
+}
+
+html[data-theme="dark"] .about-dark-glow {
+    display: block;
+}
+
+.about-inner {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.about-layout {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 72px;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 48px 40px;
     align-items: start;
 }
 
-.about-aside {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-}
-
-.about-aside .about-facts {
-    width: 100%;
-    max-width: 360px;
-}
-
-/* 3D HANGING DEVELOPER ID BADGE (ABOUT ME) */
-
-.about-badge-wrap {
-    position: relative;
-    width: 100%;
-    max-width: 336px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    --portrait-position: center 20%;
-    --glare-x: 28%;
-    --glare-y: 22%;
-    --glare-opacity: 0.24;
-    --shadow-x: 0px;
-    --shadow-scale: 1;
-}
-
-.badge-stage {
-    position: relative;
-    width: 100%;
-    max-width: 326px;
-    padding-top: 86px;
-    padding-bottom: 18px;
-    perspective: 1300px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    touch-action: pan-y;
-}
-
-/* Brushed metallic wall mount anchor inside About Me */
-.lanyard-anchor {
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 60px;
-    height: 11px;
-    border-radius: 6px;
-    background: linear-gradient(180deg, #52525b 0%, #27272a 55%, #121215 100%);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.58),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24);
-    z-index: 4;
-}
-
-/* Soft depth shadow beneath hanging badge */
-.badge-ambient-shadow {
-    position: absolute;
-    bottom: 6px;
-    left: 50%;
-    width: 78%;
-    height: 28px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.72) 0%, rgba(255, 255, 255, 0.108) 45%, transparent 74%);
-    filter: blur(8px);
-    transform: translate3d(calc(-50% + var(--shadow-x)), 0, 0) scaleX(var(--shadow-scale));
-    pointer-events: none;
-    z-index: 0;
-}
-
-/* Single hanging assembly — lanyard + metal hardware + badge move together */
-.lanyard-pivot {
-    position: relative;
-    width: 100%;
-    transform-origin: 50% -86px;
-    transform-style: preserve-3d;
-    will-change: transform;
-    z-index: 2;
-}
-
-/* Woven matte-obsidian fabric lanyard strap */
-.lanyard-strap {
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% + 2px);
-    width: 28px;
-    height: 88px;
-    transform: translateX(-50%);
-    border-radius: 0 0 3px 3px;
-    background-color: #1a1a1f;
-    background-image:
-        linear-gradient(90deg,
-            rgba(0, 0, 0, 0.36) 0%,
-            rgba(255, 255, 255, 0.096) 14%,
-            rgba(255, 255, 255, 0.036) 28%,
-            rgba(255, 255, 255, 0.08) 50%,
-            rgba(0, 0, 0, 0.14) 76%,
-            rgba(0, 0, 0, 0.42) 100%),
-        repeating-linear-gradient(45deg,
-            rgba(255, 255, 255, 0.05) 0px,
-            rgba(255, 255, 255, 0.05) 1px,
-            transparent 1px,
-            transparent 4px),
-        repeating-linear-gradient(-45deg,
-            rgba(0, 0, 0, 0.16) 0px,
-            rgba(0, 0, 0, 0.16) 1px,
-            transparent 1px,
-            transparent 4px),
-        linear-gradient(180deg, #0b0b0e 0%, #1c1c22 45%, #2b2b33 85%, #141418 100%);
-    box-shadow:
-        inset 3px 0 0 rgba(255, 255, 255, 0.08),
-        inset -3px 0 0 rgba(0, 0, 0, 0.28),
-        6px 0 18px rgba(0, 0, 0, 0.42);
-    pointer-events: none;
-    z-index: 3;
-}
-
-.lanyard-strap::before,
-.lanyard-strap::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 8px;
-    width: 1px;
-    border-left: 1px dashed rgba(255, 255, 255, 0.203);
-}
-
-.lanyard-strap::before {
-    left: 4px;
-}
-
-.lanyard-strap::after {
-    right: 4px;
-}
-
-/* Metallic crimp clamp, swivel ring & lobster hook */
-.lanyard-hardware {
-    position: absolute;
-    left: 50%;
-    top: -40px;
-    transform: translateX(-50%) translateZ(6px);
-    width: 44px;
-    height: 70px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    pointer-events: none;
-    z-index: 8;
-}
-
-.hw-clamp {
-    width: 34px;
-    height: 18px;
-    border-radius: 3px 3px 6px 6px;
-    background: linear-gradient(180deg, #f4f4f5 0%, #a1a1aa 28%, #52525b 68%, #d4d4d8 100%);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    box-shadow:
-        0 4px 10px rgba(0, 0, 0, 0.52),
-        inset 0 1px 0 rgba(255, 255, 255, 0.65);
-    position: relative;
-}
-
-.hw-clamp::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(circle at 35% 35%, #f5f7fa, #71717a 65%, #27272a 100%);
-}
-
-.hw-hook-svg {
-    width: 30px;
-    height: 52px;
-    margin-top: -3px;
-    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.62));
-}
-
-/* 3D card tilt + flip wrapper */
-.badge-tilt {
-    position: relative;
-    width: 100%;
-    transform-style: preserve-3d;
-    will-change: transform;
-}
-
-.badge-flipper {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 326 / 516;
-    transform-style: preserve-3d;
-    transition: transform 740ms cubic-bezier(0.22, 1, 0.36, 1);
-    cursor: pointer;
-    border-radius: 22px;
-    outline-offset: 6px;
-}
-
-.badge-flipper.is-flipped {
-    transform: rotateY(180deg);
-}
-
-.badge-flipper:focus-visible {
-    outline: 2px solid #e4e4e7;
-    outline-offset: 6px;
-}
-
-/* Front & Back shared face styles */
-.badge-face {
-    position: absolute;
-    inset: 0;
-    border-radius: 22px;
-    overflow: hidden;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.218);
-    background:
-        radial-gradient(ellipse 85% 58% at 86% 12%, rgba(255, 255, 255, 0.198) 0%, transparent 56%),
-        radial-gradient(ellipse 75% 60% at 14% 88%, rgba(255, 255, 255, 0.18) 0%, transparent 60%),
-        linear-gradient(156deg, #1e1e24 0%, #111116 38%, #08080c 72%, #16161c 100%);
-    box-shadow:
-        0 30px 70px rgba(0, 0, 0, 0.66),
-        0 10px 26px rgba(255, 255, 255, 0.099),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.55);
-    display: flex;
-    flex-direction: column;
-    color: #f5f5f7;
-    text-align: left;
-}
-
-.badge-face--front {
-    transform: translateZ(1px);
-    padding: 36px 24px 22px;
-}
-
-.badge-face--back {
-    transform: rotateY(180deg) translateZ(1px);
-    padding: 32px 20px 16px;
-    cursor: default;
-}
-
-/* Decorative curved guilloché / pass artwork lines */
-.badge-art-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0.44;
-}
-
-/* Subtle moving glossy sheen responding to cursor tilt */
-.badge-gloss {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 3;
-    background: radial-gradient(
-        circle 240px at var(--glare-x) var(--glare-y),
-        rgba(244, 244, 245, 0.24) 0%,
-        rgba(255, 255, 255, 0.048) 38%,
-        transparent 72%
-    );
-    mix-blend-mode: screen;
-    opacity: var(--glare-opacity);
-    transition: opacity 260ms var(--ease-out);
-}
-
-/* Top punched oval lanyard slot */
-.badge-slot {
-    position: absolute;
-    top: 13px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 54px;
-    height: 12px;
-    border-radius: 999px;
-    background: #09090b;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow:
-        inset 0 2px 5px rgba(0, 0, 0, 0.9),
-        0 1px 0 rgba(255, 255, 255, 0.12);
-    z-index: 4;
-}
-
-.badge-content {
-    position: relative;
-    z-index: 2;
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-}
-
-/* Front layout: bold membership pass (name, title, location) */
-.badge-front-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.badge-pass-brand {
-    font-family: var(--font-display);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: #e4e4e7;
-    text-transform: uppercase;
-}
-
-.badge-pass-code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 10.5px;
-    color: rgba(255, 255, 255, 0.55);
-    letter-spacing: 0.08em;
-}
-
-.badge-front-hero {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 20px 0 18px;
-}
-
-.badge-front-emblem {
-    width: 68px;
-    height: 68px;
-    margin-bottom: 24px;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.265);
-    background:
-        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.162), transparent 68%),
-        rgba(11, 11, 14, 0.72);
-    box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.18),
-        0 12px 26px rgba(0, 0, 0, 0.38);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.badge-front-monogram {
-    font-family: var(--font-display);
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    color: #e4e4e7;
-    line-height: 1;
-}
-
-.badge-identity-label {
-    font-size: 10.5px;
-    font-weight: 700;
-    letter-spacing: 0.18em;
-    color: #e4e4e7;
-    margin-bottom: 10px;
-}
-
-.badge-name {
-    font-family: var(--font-display);
-    font-size: 30px;
-    font-weight: 700;
-    line-height: 1.04;
-    letter-spacing: -0.03em;
-    color: #ffffff;
-    margin-bottom: 12px;
-}
-
-.badge-role {
-    font-size: 11.5px;
-    font-weight: 600;
-    line-height: 1.5;
-    letter-spacing: 0.08em;
-    color: #d4d4d8;
-    text-transform: uppercase;
-}
-
-.badge-front-meta {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 22px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 10px;
-    letter-spacing: 0.12em;
-    color: rgba(255, 255, 255, 0.53);
-    text-transform: uppercase;
-}
-
-.badge-front-meta-dot {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: #e4e4e7;
-    flex-shrink: 0;
-}
-
-.badge-front-footer {
-    margin-top: auto;
-    padding-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.badge-location {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: #e4e4e7;
-}
-
-.badge-location svg {
-    color: #e4e4e7;
-    flex-shrink: 0;
-}
-
-.badge-barcode {
-    width: 48px;
-    height: 18px;
-    color: rgba(244, 244, 245, 0.56);
-    flex-shrink: 0;
-}
-
-/* Back layout: portrait, bio, skills, projects, email & GitHub */
-.badge-back-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.badge-back-heading {
-    font-family: var(--font-display);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    color: #e4e4e7;
-}
-
-.badge-back-id {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 10px;
-    color: rgba(255, 255, 255, 0.55);
-}
-
-.badge-back-profile {
-    display: grid;
-    grid-template-columns: 62px minmax(0, 1fr);
-    gap: 12px;
-    align-items: center;
-    margin-bottom: 10px;
-}
-
-.badge-photo-frame {
-    position: relative;
-    width: 62px;
-    height: 76px;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.218);
-    background:
-        radial-gradient(circle at 50% 34%, rgba(255, 255, 255, 0.135), transparent 64%),
-        linear-gradient(160deg, #1a1a20 0%, #0b0b0f 100%);
-    box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.52);
-    flex-shrink: 0;
-}
-
-.badge-photo-img {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    object-position: var(--portrait-position);
-}
-
-.badge-photo-frame.has-portrait .badge-photo-fallback {
-    display: none;
-}
-
-.badge-photo-fallback {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    text-align: center;
-}
-
-.badge-photo-monogram {
-    font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.05em;
-    line-height: 1;
-    color: #e4e4e7;
-}
-
-.badge-photo-caption {
-    font-size: 8.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.507);
-}
-
-.badge-back-identity {
+.about-left {
     min-width: 0;
 }
 
-.badge-back-name {
-    font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.02em;
+.about-dash {
+    width: 32px;
+    height: 2px;
+    background: #52525b;
+    margin-bottom: 28px;
+}
+
+html[data-theme="dark"] .about-dash {
+    background: #ff2020;
+    box-shadow: 0 0 10px rgba(255, 32, 32, 0.6);
+}
+
+.about-headline {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+    font-size: clamp(30px, 4.1vw, 50px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
     color: #ffffff;
-    margin-bottom: 3px;
+    text-wrap: balance;
+    margin: 0;
 }
 
-.badge-back-role {
-    font-size: 10.5px;
-    line-height: 1.32;
-    color: #d4d4d8;
-    margin-bottom: 4px;
+.about-headline[lang="am"] {
+    font-family: 'Noto Serif Ethiopic', 'Noto Sans Ethiopic', serif;
+    line-height: 1.3;
+    letter-spacing: 0;
 }
 
-.badge-back-loc {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: rgba(255, 255, 255, 0.55);
-}
-
-.badge-info-list {
+.about-copy {
+    margin-top: 36px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding-top: 8px;
-    margin-bottom: 8px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    gap: 20px;
+    color: #a3a3a3;
+    font-size: clamp(15.5px, 1.4vw, 17px);
+    line-height: 1.68;
+    max-width: 640px;
 }
 
-.badge-info-row {
-    display: grid;
-    grid-template-columns: 54px minmax(0, 1fr);
-    gap: 8px;
-    align-items: baseline;
-    font-size: 10.5px;
-    line-height: 1.38;
+html[data-theme="dark"] .about-copy {
+    color: #b0b0b0;
 }
 
-.badge-info-key {
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: rgba(255, 255, 255, 0.55);
+.about-copy[lang="am"] {
+    font-family: 'Noto Sans Ethiopic', sans-serif;
 }
 
-.badge-info-link {
-    color: #f5f5f7;
-    text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, 0.351);
-    text-underline-offset: 2px;
-    transition: color var(--transition-fast);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: inline-block;
-    max-width: 100%;
-    vertical-align: bottom;
-}
-
-.badge-info-link:hover {
-    color: #ffffff;
-    text-decoration-color: #e4e4e7;
-}
-
-.badge-back-section {
-    padding-top: 7px;
-    margin-top: 5px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.badge-back-label {
-    display: block;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    color: #e4e4e7;
-    margin-bottom: 3px;
-}
-
-.badge-back-about {
-    font-size: 10.5px;
-    line-height: 1.4;
-    color: #d4d4d8;
-}
-
-.badge-back-skills {
-    font-size: 10.5px;
-    line-height: 1.4;
-    color: #e4e4e7;
-    font-weight: 500;
-}
-
-.badge-back-projects {
-    list-style: none;
+.about-ctas {
+    padding-top: 12px;
     display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-.badge-back-projects li {
-    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 5px;
-    font-size: 10.5px;
-    line-height: 1.32;
-    color: #e4e4e7;
+    gap: 14px;
 }
 
-.badge-back-projects svg {
-    color: #e4e4e7;
+.about-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: none;
+    background: #ffffff;
+    color: #0a0a0c;
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 220ms var(--ease-out), transform 220ms var(--ease-out), filter 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+
+.about-btn-primary:hover {
+    background: #e5e5e5;
+    transform: translateY(-1px);
+}
+
+.about-btn-primary svg {
+    width: 16px;
+    height: 16px;
     flex-shrink: 0;
 }
 
-.badge-back-actions {
-    margin-top: auto;
-    padding-top: 9px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+html[data-theme="dark"] .about-btn-primary {
+    background: linear-gradient(90deg, #ff2020 0%, #ff593d 55%, #ff806d 100%);
+    color: #ffffff;
+    box-shadow: 0 0 24px rgba(255, 32, 32, 0.3);
 }
 
-.badge-action-btn {
+html[data-theme="dark"] .about-btn-primary:hover {
+    background: linear-gradient(90deg, #ff2020 0%, #ff593d 55%, #ff806d 100%);
+    filter: brightness(1.1);
+}
+
+.about-btn-secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    min-height: 30px;
-    padding: 5px 10px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.218);
-    background: rgba(255, 255, 255, 0.05);
-    color: #f5f5f7;
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.04);
+    color: #ffffff;
     font-family: var(--font-body);
-    font-size: 11px;
-    font-weight: 600;
+    font-size: 13.5px;
+    font-weight: 500;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    flex-shrink: 0;
+    transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out);
 }
 
-.badge-action-btn:hover {
-    background: rgba(255, 255, 255, 0.117);
-    border-color: rgba(255, 255, 255, 0.437);
+.about-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
 }
 
-.badge-action-btn.is-done {
-    border-color: rgba(158, 242, 192, 0.5);
-    background: rgba(46, 204, 113, 0.14);
-    color: #b7f6cf;
+html[data-theme="dark"] .about-btn-secondary {
+    background: #0a0a0a;
 }
 
-/* Subtle interaction hint under badge */
-.badge-hint-row {
+html[data-theme="dark"] .about-btn-secondary:hover {
+    background: #141414;
+    border-color: rgba(255, 32, 32, 0.5);
+}
+
+.about-spec-wrap {
+    margin-top: 40px;
+    max-width: 600px;
+}
+
+.about-spec-card {
+    background: rgba(16, 18, 23, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 8px 32px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .about-spec-card {
+    background: #0a0a0a;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+}
+
+.about-spec-row {
+    padding: 16px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.about-spec-row + .about-spec-row {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.about-spec-key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #737373;
+}
+
+html[data-theme="dark"] .about-spec-key {
+    color: #b0b0b0;
+}
+
+.about-spec-val {
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    text-align: right;
+}
+
+.about-spec-val--status {
+    color: #34d399;
+}
+
+html[data-theme="dark"] .about-spec-val--status {
+    color: #ff593d;
+}
+
+.about-right {
+    display: flex;
+    justify-content: center;
+    align-self: center;
+    width: 100%;
+}
+
+/* Swinging & Flippable 3D Developer Pass ID Badge */
+
+@keyframes badgeSwing {
+    0%, 100% {
+        transform: rotate(-3.2deg);
+    }
+    50% {
+        transform: rotate(3.2deg);
+    }
+}
+
+.dev-badge-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+    width: 100%;
+    padding: 8px 0;
+}
+
+.badge-pendulum {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4px;
+    transform-origin: 50% 0%;
+    will-change: transform;
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.badge-pendulum-idle {
+    animation: badgeSwing 5.4s ease-in-out infinite;
+}
+
+.badge-pendulum.is-hovered {
+    animation: none;
+    transition: transform 150ms ease-out;
+}
+
+.dev-badge-mount {
+    width: 64px;
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #737373 0%, #404040 50%, #171717 100%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.8);
+    z-index: 20;
+}
+
+.dev-badge-strap {
+    position: relative;
+    margin-top: -4px;
+    width: 36px;
+    height: 56px;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6), 0 6px 14px rgba(0, 0, 0, 0.5);
+    z-index: 10;
+    background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.28) 0px, rgba(0, 0, 0, 0.28) 2px, transparent 2px, transparent 6px),
+        linear-gradient(90deg, #172554 0%, #1d4ed8 38%, #3b82f6 52%, #1e40af 72%, #0f172a 100%);
+}
+
+html[data-theme="dark"] .dev-badge-strap {
+    background:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.08) 0px, rgba(255, 255, 255, 0.08) 2px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.28) 0px, rgba(0, 0, 0, 0.28) 2px, transparent 2px, transparent 6px),
+        linear-gradient(90deg, #5c0c0c 0%, #b91c1c 35%, #ff2020 50%, #991b1b 70%, #450a0a 100%);
+}
+
+.dev-badge-stitch {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.15);
+    border-left: 1px dashed rgba(0, 0, 0, 0.3);
+}
+
+.dev-badge-stitch--l {
+    left: 4px;
+}
+
+.dev-badge-stitch--r {
+    right: 4px;
+}
+
+.dev-badge-clamp {
+    position: relative;
+    margin-top: -6px;
+    width: 44px;
+    height: 20px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #e5e5e5 0%, #a3a3a3 50%, #525252 100%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.65);
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    margin-top: 4px;
+    z-index: 20;
 }
 
-.badge-flip-hint {
+.dev-badge-rivet {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(38, 38, 38, 0.72);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.dev-badge-rings {
+    position: relative;
+    margin-top: -4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 20;
+}
+
+.dev-badge-ring {
+    width: 16px;
+    height: 14px;
+    border-radius: 999px;
+    border: 2.5px solid #d4d4d4;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.dev-badge-hook {
+    margin-top: -4px;
+    width: 14px;
+    height: 24px;
+    border-radius: 999px;
+    border: 2.5px solid rgba(229, 229, 229, 0.95);
+    background: transparent;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.badge-perspective {
+    perspective: 1200px;
+    margin-top: -16px;
+    width: 322px;
+    height: 488px;
+    position: relative;
+    z-index: 10;
+    will-change: transform;
+    transform: perspective(1200px) translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg);
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.badge-perspective.is-hovered {
+    transition: transform 150ms ease-out;
+}
+
+.badge-preserve-3d {
+    transform-style: preserve-3d;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    border-radius: 24px;
+    transform: rotateY(0deg);
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.badge-preserve-3d.is-flipped {
+    transform: rotateY(180deg);
+}
+
+.badge-preserve-3d:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 5px;
+}
+
+html[data-theme="dark"] .badge-preserve-3d:focus-visible {
+    outline-color: #ff593d;
+}
+
+.badge-backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(96, 165, 250, 0.36);
+    background:
+        radial-gradient(ellipse 90% 60% at 85% 6%, rgba(59, 130, 246, 0.3), rgba(56, 189, 248, 0.1) 42%, transparent 72%),
+        radial-gradient(ellipse 75% 45% at 18% 82%, rgba(37, 99, 235, 0.16), transparent 70%),
+        linear-gradient(165deg, #0c1322 0%, #0a0e18 52%, #070a12 100%);
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72), 0 0 38px rgba(59, 130, 246, 0.14);
+}
+
+html[data-theme="dark"] .badge-backface-hidden {
+    border-color: rgba(255, 89, 61, 0.38);
+    background:
+        radial-gradient(ellipse 90% 60% at 85% 6%, rgba(255, 32, 32, 0.34), rgba(255, 89, 61, 0.12) 42%, transparent 72%),
+        radial-gradient(ellipse 75% 45% at 18% 82%, rgba(255, 32, 32, 0.18), transparent 70%),
+        linear-gradient(165deg, #19090b 0%, #0d0607 52%, #080405 100%);
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85), 0 0 38px rgba(255, 32, 32, 0.18);
+}
+
+.dev-badge-face--front {
+    justify-content: space-between;
+    transform: translateZ(1px);
+    pointer-events: auto;
+}
+
+.dev-badge-face--back {
+    transform: rotateY(180deg) translateZ(1px);
+    pointer-events: none;
+}
+
+.badge-preserve-3d.is-flipped .dev-badge-face--front {
+    pointer-events: none;
+}
+
+.badge-preserve-3d.is-flipped .dev-badge-face--back {
+    pointer-events: auto;
+}
+
+.dev-badge-arc-svg {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.2;
+}
+
+.dev-badge-arc-svg--back {
+    opacity: 0.15;
+}
+
+.dev-badge-arc-svg--red {
+    display: none;
+}
+
+html[data-theme="dark"] .dev-badge-arc-svg--blue {
+    display: none;
+}
+
+html[data-theme="dark"] .dev-badge-arc-svg--red {
+    display: block;
+}
+
+.dev-badge-sheen {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 300ms ease;
+    background: radial-gradient(circle 190px at var(--sheen-x, 50%) var(--sheen-y, 50%), rgba(96, 165, 250, 0.18), transparent 72%);
+}
+
+.dev-badge-sheen--back {
+    background: radial-gradient(circle 190px at var(--sheen-back-x, 50%) var(--sheen-y, 50%), rgba(96, 165, 250, 0.18), transparent 72%);
+}
+
+html[data-theme="dark"] .dev-badge-sheen {
+    background: radial-gradient(circle 190px at var(--sheen-x, 50%) var(--sheen-y, 50%), rgba(255, 89, 61, 0.16), transparent 72%);
+}
+
+html[data-theme="dark"] .dev-badge-sheen--back {
+    background: radial-gradient(circle 190px at var(--sheen-back-x, 50%) var(--sheen-y, 50%), rgba(255, 89, 61, 0.16), transparent 72%);
+}
+
+.dev-badge-zone.is-hovered .dev-badge-sheen {
+    opacity: 1;
+}
+
+.dev-badge-slot {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+    z-index: 20;
+}
+
+.dev-badge-front-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-top: 20px;
+}
+
+.dev-badge-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.dev-badge-brand {
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.dev-badge-id {
+    color: rgba(147, 197, 253, 0.9);
+    font-weight: 600;
+}
+
+html[data-theme="dark"] .dev-badge-id {
+    color: rgba(255, 128, 109, 0.9);
+}
+
+.dev-badge-photo-box {
+    margin-top: 16px;
+    width: 100%;
+    height: 206px;
+    border-radius: 16px;
+    border: 1px solid rgba(96, 165, 250, 0.22);
+    background: radial-gradient(circle at 50% 42%, rgba(59, 130, 246, 0.22), rgba(7, 12, 24, 0.92) 72%);
+    box-shadow: inset 0 8px 24px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+html[data-theme="dark"] .dev-badge-photo-box {
+    border-color: rgba(255, 89, 61, 0.22);
+    background: radial-gradient(circle at 50% 42%, rgba(255, 32, 32, 0.2), rgba(10, 5, 6, 0.92) 72%);
+}
+
+.dev-badge-monogram {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 60px;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    background: linear-gradient(135deg, #7dd3fc 0%, #60a5fa 50%, #2563eb 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.32));
+}
+
+html[data-theme="dark"] .dev-badge-monogram {
+    background: linear-gradient(135deg, #ff806d 0%, #ff593d 50%, #ff2020 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(255, 32, 32, 0.35));
+}
+
+.dev-badge-photo-label {
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #a3a3a3;
+}
+
+.dev-badge-identity {
+    margin-top: 20px;
+}
+
+.dev-badge-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #60a5fa;
+}
+
+html[data-theme="dark"] .dev-badge-eyebrow {
+    color: #ff593d;
+}
+
+.dev-badge-name {
+    margin: 4px 0 0;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.dev-badge-role {
+    margin: 4px 0 0;
+    font-family: 'JetBrains Mono', 'Noto Sans Ethiopic', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #b0b0b0;
+    line-height: 1.38;
+    max-width: 220px;
+}
+
+.dev-badge-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.dev-badge-loc {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.dev-badge-loc svg {
+    width: 14px;
+    height: 14px;
+    color: #60a5fa;
+    flex-shrink: 0;
+}
+
+html[data-theme="dark"] .dev-badge-loc svg {
+    color: #ff593d;
+}
+
+.dev-badge-loc span {
+    font-family: 'JetBrains Mono', 'Noto Sans Ethiopic', monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #d4d4d4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dev-badge-barcode {
+    width: 56px;
+    height: 16px;
+    flex-shrink: 0;
+    opacity: 0.75;
+}
+
+/* Back face */
+.dev-badge-back-content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-top: 16px;
+    text-align: left;
+}
+
+.dev-badge-back-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dev-badge-accent {
+    font-weight: 700;
+    color: #60a5fa;
+}
+
+html[data-theme="dark"] .dev-badge-accent {
+    color: #ff593d;
+}
+
+.dev-badge-back-code {
+    color: #d4d4d4;
+    font-weight: 600;
+}
+
+.dev-badge-meta {
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dev-badge-meta-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.dev-badge-meta-key {
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(147, 197, 253, 0.85);
+    flex-shrink: 0;
+}
+
+html[data-theme="dark"] .dev-badge-meta-key {
+    color: rgba(255, 128, 109, 0.85);
+}
+
+.dev-badge-meta-val {
+    font-weight: 600;
+    color: #ffffff;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dev-badge-meta-val--soft {
+    font-weight: 400;
+    color: #e5e5e5;
+}
+
+.dev-badge-meta-link {
+    color: #93c5fd;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.25);
+    text-underline-offset: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 180ms ease;
+}
+
+.dev-badge-meta-link:hover {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .dev-badge-meta-link {
+    color: #ff806d;
+}
+
+.dev-badge-back-block {
+    padding: 8px 0;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dev-badge-back-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #60a5fa;
+    margin-bottom: 4px;
+}
+
+html[data-theme="dark"] .dev-badge-back-label {
+    color: #ff593d;
+}
+
+.dev-badge-back-about {
+    font-size: 10.5px;
+    line-height: 1.42;
+    color: #b0b0b0;
+}
+
+.dev-badge-back-skills {
+    font-size: 10px;
+    font-weight: 500;
+    color: #e5e5e5;
+    letter-spacing: 0.01em;
+    line-height: 1.38;
+}
+
+.dev-badge-projects-block {
+    padding: 8px 0;
+}
+
+.dev-badge-projects-block .dev-badge-back-label {
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.dev-badge-projects-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dev-badge-projects-list li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    color: #e5e5e5;
+}
+
+.dev-badge-projects-list svg {
+    width: 12px;
+    height: 12px;
+    color: #60a5fa;
+    flex-shrink: 0;
+}
+
+html[data-theme="dark"] .dev-badge-projects-list svg {
+    color: #ff593d;
+}
+
+.dev-badge-actions {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 10px 0 2px;
+}
+
+.dev-badge-action-btn {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 10.5px;
+    font-weight: 600;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 5px 12px;
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-family: var(--font-body);
-    font-size: 12.5px;
-    font-weight: 500;
+    justify-content: center;
+    gap: 6px;
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    color: #ffffff;
     cursor: pointer;
-    border-radius: var(--radius-sm);
-    transition: color var(--transition-fast);
+    transition: background-color 180ms ease, border-color 180ms ease;
 }
 
-.badge-flip-hint:hover {
-    color: var(--text);
+.dev-badge-action-btn:hover {
+    background: rgba(59, 130, 246, 0.2);
+    border-color: rgba(96, 165, 250, 0.6);
 }
 
-.badge-flip-hint svg {
-    color: #e4e4e7;
+html[data-theme="dark"] .dev-badge-action-btn {
+    background: rgba(26, 11, 13, 0.9);
+    border-color: rgba(255, 89, 61, 0.3);
+}
+
+html[data-theme="dark"] .dev-badge-action-btn:hover {
+    background: rgba(255, 32, 32, 0.2);
+    border-color: rgba(255, 89, 61, 0.6);
+}
+
+.dev-badge-action-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+
+.dev-badge-flip-btn {
+    margin-top: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    color: #a3a3a3;
+    font-family: var(--font-body);
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 180ms ease;
+}
+
+html[data-theme="dark"] .dev-badge-flip-btn {
+    color: #b0b0b0;
+}
+
+.dev-badge-flip-btn:hover {
+    color: #ffffff;
+}
+
+.dev-badge-flip-btn svg {
+    width: 14px;
+    height: 14px;
+    color: #60a5fa;
+    transition: transform 500ms var(--ease-out);
+}
+
+html[data-theme="dark"] .dev-badge-flip-btn svg {
+    color: #ff593d;
+}
+
+.dev-badge-flip-btn.is-flipped svg {
+    transform: rotate(180deg);
 }
 
 .badge-status-sr {
@@ -1818,161 +2065,37 @@ section {
     white-space: nowrap;
 }
 
-.about-facts {
-    display: flex;
-    flex-direction: column;
+@media (max-width: 1024px) {
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
 }
 
-.about-fact {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    padding: 13px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 14px;
+@media (max-width: 640px) {
+    #about.about-section {
+        padding: 96px 0 112px;
+    }
+
+    .about-spec-card {
+        padding: 6px 22px;
+    }
+
+    .badge-perspective {
+        width: 300px;
+    }
 }
 
-.about-fact:first-child {
-    border-top: 1px solid var(--border);
-}
+@media (prefers-reduced-motion: reduce) {
+    .badge-pendulum-idle {
+        animation: none !important;
+    }
 
-.about-fact dt {
-    color: var(--muted);
-    font-weight: 500;
-    flex-shrink: 0;
-}
-
-.about-fact dd {
-    color: var(--text-secondary);
-    font-weight: 500;
-    text-align: right;
-}
-
-.about-main {
-    min-width: 0;
-}
-
-.about-lead {
-    font-family: var(--font-body);
-    font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
-    font-weight: 500;
-    line-height: 1.55;
-    letter-spacing: -0.01em;
-    color: var(--text-secondary);
-    max-width: 58ch;
-    margin-bottom: 18px;
-}
-
-.about-text {
-    color: var(--muted);
-    font-size: 15.5px;
-    max-width: 62ch;
-    margin-bottom: 16px;
-    line-height: 1.75;
-}
-
-.about-text:last-child {
-    margin-bottom: 0;
-}
-
-.about-details {
-    display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    gap: 64px;
-    margin-top: 64px;
-    padding-top: 52px;
-    border-top: 1px solid var(--border);
-}
-
-.about-subheading {
-    font-family: var(--font-display);
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    margin-bottom: 6px;
-}
-
-.about-subdesc {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 24px;
-    max-width: 48ch;
-}
-
-.about-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-}
-
-.about-interest-item {
-    padding: 18px 0;
-    border-top: 1px solid var(--border);
-}
-
-.about-interest-item:last-child {
-    border-bottom: 1px solid var(--border);
-}
-
-.about-item-title {
-    font-family: var(--font-display);
-    font-size: 15.5px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--text);
-    margin-bottom: 6px;
-}
-
-.about-item-desc {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.65;
-    max-width: 54ch;
-}
-
-.about-journey-item {
-    display: grid;
-    grid-template-columns: 36px minmax(0, 1fr);
-    gap: 14px;
-    align-items: start;
-    padding: 18px 0;
-    border-top: 1px solid var(--border);
-}
-
-.about-journey-item:last-child {
-    border-bottom: 1px solid var(--border);
-}
-
-.about-step-num {
-    font-family: var(--font-display);
-    font-size: 13px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--blue);
-    line-height: 1.7;
-}
-
-.about-journey-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 6px 14px;
-    margin-bottom: 6px;
-}
-
-.about-journey-head .about-item-title {
-    margin-bottom: 0;
-}
-
-.about-stage-label {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--muted);
-    white-space: nowrap;
+    .badge-pendulum,
+    .badge-perspective,
+    .badge-preserve-3d {
+        transition: none !important;
+    }
 }
 
 /* SKILLS */
@@ -4485,34 +4608,7 @@ footer a:hover {
         max-width: 320px;
     }
 
-    .about-badge-wrap {
-        max-width: 312px;
-    }
 
-    .badge-stage {
-        max-width: 304px;
-        padding-top: 78px;
-    }
-
-    .lanyard-strap {
-        height: 80px;
-    }
-
-    .lanyard-pivot {
-        transform-origin: 50% -78px;
-    }
-
-    .badge-name {
-        font-size: 27px;
-    }
-
-    .about-grid {
-        gap: 44px;
-    }
-
-    .about-details {
-        gap: 40px;
-    }
 
     .skills-header {
         flex-direction: column;
@@ -4667,43 +4763,7 @@ footer a:hover {
         justify-content: center;
     }
 
-    .about-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
 
-    .about-badge-wrap {
-        max-width: 310px;
-    }
-
-    .badge-stage {
-        max-width: 300px;
-        padding-top: 76px;
-    }
-
-    .lanyard-strap {
-        height: 78px;
-    }
-
-    .lanyard-pivot {
-        transform-origin: 50% -76px;
-    }
-
-    .about-details {
-        grid-template-columns: 1fr;
-        gap: 44px;
-        margin-top: 48px;
-        padding-top: 40px;
-    }
-
-    .about-fact {
-        flex-direction: column;
-        gap: 4px;
-    }
-
-    .about-fact dd {
-        text-align: left;
-    }
 
     .skills-grid {
         grid-template-columns: 1fr;
@@ -4767,43 +4827,7 @@ footer a:hover {
         height: 280px;
     }
 
-    .about-badge-wrap {
-        max-width: 292px;
-    }
 
-    .badge-stage {
-        max-width: 286px;
-    }
-
-    .badge-flipper {
-        aspect-ratio: 286 / 478;
-    }
-
-    .badge-face--front {
-        padding: 34px 18px 18px;
-    }
-
-    .badge-face--back {
-        padding: 30px 15px 14px;
-    }
-
-    .badge-name {
-        font-size: 25px;
-    }
-
-    .badge-back-profile {
-        grid-template-columns: 56px minmax(0, 1fr);
-        gap: 10px;
-    }
-
-    .badge-photo-frame {
-        width: 56px;
-        height: 68px;
-    }
-
-    .badge-back-name {
-        font-size: 15px;
-    }
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -5272,374 +5296,256 @@ footer a:hover {
 
 <!-- ABOUT -->
 
-<section id="about" aria-labelledby="about-title">
+<section id="about" class="about-section" data-testid="about-section" aria-labelledby="about-title">
 
-    <div class="container">
+    <div class="about-top-bridge" aria-hidden="true"></div>
+    <div class="about-dark-glow" aria-hidden="true"></div>
 
-        <div class="about-grid">
+    <div class="about-inner">
 
-            <div class="about-aside">
+        <div class="about-layout">
 
-                <div class="about-badge-wrap" id="about-badge-wrap">
+            <!-- Left Column: Headline, Narrative, CTAs & Spec Metadata Table -->
+            <div class="about-left">
+                <div class="about-dash" aria-hidden="true"></div>
 
-                    <div class="badge-stage" id="badge-stage">
-
-                        <div class="lanyard-anchor" aria-hidden="true"></div>
-                        <div class="badge-ambient-shadow" id="badge-ambient-shadow" aria-hidden="true"></div>
-
-                        <div class="lanyard-pivot" id="lanyard-pivot">
-
-                            <div class="lanyard-strap" aria-hidden="true"></div>
-
-                            <div class="lanyard-hardware" aria-hidden="true">
-                                <div class="hw-clamp"></div>
-                                <svg class="hw-hook-svg" viewBox="0 0 36 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <defs>
-                                        <linearGradient id="metalGrad" x1="0" y1="0" x2="36" y2="60" gradientUnits="userSpaceOnUse">
-                                            <stop offset="0%" stop-color="#f4f4f5" />
-                                            <stop offset="32%" stop-color="#a1a1aa" />
-                                            <stop offset="65%" stop-color="#52525b" />
-                                            <stop offset="100%" stop-color="#e4e4e7" />
-                                        </linearGradient>
-                                    </defs>
-                                    <rect x="11" y="2" width="14" height="10" rx="5" stroke="url(#metalGrad)" stroke-width="3.2" />
-                                    <rect x="15" y="10" width="6" height="10" rx="2" fill="url(#metalGrad)" />
-                                    <path d="M18 19C12 19 8.5 23.5 8.5 29.5C8.5 34 11 37.5 14 40L15 51.5C15 54 16.5 55.5 18 55.5C19.5 55.5 21 54 21 51.5L22 40C25 37.5 27.5 34 27.5 29.5C27.5 23.5 24 19 18 19Z" stroke="url(#metalGrad)" stroke-width="3.2" stroke-linejoin="round" fill="none" />
-                                    <path d="M12.5 39L20.5 35.5" stroke="#d4d4d8" stroke-width="1.8" stroke-linecap="round" />
-                                </svg>
-                            </div>
-
-                            <div class="badge-tilt" id="badge-tilt">
-
-                                <div
-                                    class="badge-flipper"
-                                    id="id-badge-flipper"
-                                    role="button"
-                                    tabindex="0"
-                                    aria-pressed="false"
-                                    aria-label="Interactive developer ID badge for Amanuel Betta. Click or press Enter to flip and view portrait, biography, skills, projects, and contact details."
-                                >
-
-                                    <!-- FRONT OF BADGE: Name, Title & Location -->
-                                    <div class="badge-face badge-face--front" id="badge-front">
-
-                                        <svg class="badge-art-svg" viewBox="0 0 326 516" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                                            <path d="M-40 120C60 40 210 65 370 -10" stroke="rgba(255, 255, 255, 0.265)" stroke-width="1.1" />
-                                            <path d="M-40 144C75 64 225 90 370 16" stroke="rgba(255, 255, 255, 0.172)" stroke-width="0.9" />
-                                            <path d="M-30 168C88 88 238 115 375 44" stroke="rgba(255, 255, 255, 0.096)" stroke-width="0.8" />
-                                            <path d="M-50 405C75 335 215 375 370 300" stroke="rgba(255, 255, 255, 0.218)" stroke-width="1" />
-                                            <path d="M-50 428C80 362 220 400 370 328" stroke="rgba(255, 255, 255, 0.096)" stroke-width="0.8" />
-                                            <circle cx="290" cy="76" r="88" stroke="rgba(255, 255, 255, 0.096)" stroke-width="0.9" />
-                                            <circle cx="290" cy="76" r="118" stroke="rgba(255, 255, 255, 0.06)" stroke-width="0.8" />
-                                        </svg>
-                                        <div class="badge-gloss" aria-hidden="true"></div>
-                                        <div class="badge-slot" aria-hidden="true"></div>
-
-                                        <div class="badge-content">
-
-                                            <div class="badge-front-top">
-                                                <span class="badge-pass-brand">Developer Pass</span>
-                                                <span class="badge-pass-code">ID · AB-01</span>
-                                            </div>
-
-                                            <div class="badge-front-hero">
-                                                <div class="badge-front-emblem" aria-hidden="true">
-                                                    <span class="badge-front-monogram">AB</span>
-                                                </div>
-
-                                                <p class="badge-identity-label">DEVELOPER PROFILE</p>
-                                                <p class="badge-name">AMANUEL<br>BETTA</p>
-                                                <p class="badge-role">Student &amp; Aspiring<br>Full-Stack Developer</p>
-
-                                                <div class="badge-front-meta" aria-hidden="true">
-                                                    <span>Web Dev</span>
-                                                    <span class="badge-front-meta-dot"></span>
-                                                    <span>C++</span>
-                                                    <span class="badge-front-meta-dot"></span>
-                                                    <span>Portfolio</span>
-                                                </div>
-                                            </div>
-
-                                            <div class="badge-front-footer">
-                                                <span class="badge-location">
-                                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                                        <circle cx="12" cy="10" r="3"></circle>
-                                                    </svg>
-                                                    <span>ARBA MINCH, ETHIOPIA</span>
-                                                </span>
-
-                                                <svg class="badge-barcode" viewBox="0 0 64 20" fill="currentColor" aria-hidden="true">
-                                                    <rect x="0" y="0" width="2" height="20" />
-                                                    <rect x="4" y="0" width="1" height="20" />
-                                                    <rect x="7" y="0" width="3" height="20" />
-                                                    <rect x="12" y="0" width="1.5" height="20" />
-                                                    <rect x="16" y="0" width="2" height="20" />
-                                                    <rect x="21" y="0" width="1" height="20" />
-                                                    <rect x="24" y="0" width="3" height="20" />
-                                                    <rect x="29" y="0" width="1.5" height="20" />
-                                                    <rect x="33" y="0" width="2.5" height="20" />
-                                                    <rect x="38" y="0" width="1" height="20" />
-                                                    <rect x="42" y="0" width="2" height="20" />
-                                                    <rect x="46" y="0" width="3" height="20" />
-                                                    <rect x="52" y="0" width="1.5" height="20" />
-                                                    <rect x="56" y="0" width="2" height="20" />
-                                                    <rect x="61" y="0" width="3" height="20" />
-                                                </svg>
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-
-                                    <!-- BACK OF BADGE: Portrait, Bio, Skills, Projects, Email & GitHub -->
-                                    <div class="badge-face badge-face--back" id="badge-back" aria-hidden="true">
-
-                                        <svg class="badge-art-svg" viewBox="0 0 326 516" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                                            <path d="M-30 90C90 30 220 120 360 40" stroke="rgba(255, 255, 255, 0.218)" stroke-width="1" />
-                                            <path d="M-40 440C80 370 220 425 370 350" stroke="rgba(255, 255, 255, 0.187)" stroke-width="1" />
-                                            <path d="M-40 462C90 395 230 445 370 374" stroke="rgba(255, 255, 255, 0.084)" stroke-width="0.8" />
-                                        </svg>
-                                        <div class="badge-gloss" aria-hidden="true"></div>
-                                        <div class="badge-slot" aria-hidden="true"></div>
-
-                                        <div class="badge-content">
-
-                                            <div class="badge-back-top">
-                                                <span class="badge-back-heading">IDENTITY DETAILS</span>
-                                                <span class="badge-back-id">AB · ETH</span>
-                                            </div>
-
-                                            <div class="badge-back-profile">
-                                                <div class="badge-photo-frame" id="badge-photo-frame">
-                                                    <!--
-                                                      To add your real professional portrait:
-                                                      1. Save your photo at /assets/images/profile.jpg (recommended 3:4 ratio, e.g. 900x1200).
-                                                      2. Uncomment the <img> below. Adjust --portrait-position (default: center 20%) if needed.
-                                                      <img
-                                                          src="/assets/images/profile.jpg"
-                                                          alt="Portrait of Amanuel Betta"
-                                                          class="badge-photo-img"
-                                                          width="900"
-                                                          height="1200"
-                                                          decoding="async"
-                                                          onload="this.parentElement.classList.add('has-portrait')"
-                                                      >
-                                                    -->
-                                                    <div class="badge-photo-fallback" aria-hidden="true">
-                                                        <span class="badge-photo-monogram">AB</span>
-                                                        <span class="badge-photo-caption">Photo</span>
-                                                    </div>
-                                                </div>
-
-                                                <div class="badge-back-identity">
-                                                    <p class="badge-back-name">Amanuel Betta</p>
-                                                    <p class="badge-back-role">Student &amp; Aspiring Full-Stack Developer</p>
-                                                    <p class="badge-back-loc">Arba Minch, Ethiopia</p>
-                                                </div>
-                                            </div>
-
-                                            <div class="badge-info-list">
-                                                <div class="badge-info-row">
-                                                    <span class="badge-info-key">EMAIL</span>
-                                                    <a href="mailto:amanuelbetta98@gmail.com" class="badge-info-link" data-badge-stop>amanuelbetta98@gmail.com</a>
-                                                </div>
-                                                <div class="badge-info-row">
-                                                    <span class="badge-info-key">GITHUB</span>
-                                                    <a href="https://github.com/amanuelbt" target="_blank" rel="noopener noreferrer" class="badge-info-link" data-badge-stop>github.com/amanuelbt</a>
-                                                </div>
-                                            </div>
-
-                                            <div class="badge-back-section">
-                                                <span class="badge-back-label">BIOGRAPHY</span>
-                                                <p class="badge-back-about">
-                                                    Student developer building practical software and web applications while strengthening core full-stack fundamentals.
-                                                </p>
-                                            </div>
-
-                                            <div class="badge-back-section">
-                                                <span class="badge-back-label">SKILLS</span>
-                                                <p class="badge-back-skills">
-                                                    HTML · CSS · JavaScript · C++ · Web Development
-                                                </p>
-                                            </div>
-
-                                            <div class="badge-back-section">
-                                                <span class="badge-back-label">PROJECTS</span>
-                                                <ul class="badge-back-projects">
-                                                    <li>
-                                                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                                                        <span>Hometown Responsive Showcase</span>
-                                                    </li>
-                                                    <li>
-                                                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                                                        <span>Employee Payroll Management System</span>
-                                                    </li>
-                                                    <li>
-                                                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                                                        <span>Personal Portfolio</span>
-                                                    </li>
-                                                </ul>
-                                            </div>
-
-                                            <div class="badge-back-actions">
-                                                <button type="button" class="badge-action-btn" id="badge-copy-info" data-badge-stop>
-                                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                                                    </svg>
-                                                    <span id="badge-copy-label">Copy Info</span>
-                                                </button>
-
-                                                <button type="button" class="badge-action-btn" id="badge-share-profile" data-badge-stop>
-                                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                        <circle cx="18" cy="5" r="3"></circle>
-                                                        <circle cx="6" cy="12" r="3"></circle>
-                                                        <circle cx="18" cy="19" r="3"></circle>
-                                                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                                                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                                                    </svg>
-                                                    <span id="badge-share-label">Share</span>
-                                                </button>
-                                            </div>
-
-                                        </div>
-
-                                    </div>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <div class="badge-hint-row">
-                        <button type="button" class="badge-flip-hint" id="badge-flip-hint" aria-controls="id-badge-flipper">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M21 2v6h-6"></path>
-                                <path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path>
-                                <path d="M3 22v-6h6"></path>
-                                <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
-                            </svg>
-                            <span id="badge-flip-hint-label">Click to flip</span>
-                        </button>
-                    </div>
-
-                    <span class="badge-status-sr" id="badge-live-status" aria-live="polite"></span>
-
-                </div>
-
-                <dl class="about-facts" aria-label="Quick profile details">
-                    <div class="about-fact">
-                        <dt>Core focus</dt>
-                        <dd>Web Development &amp; C++</dd>
-                    </div>
-                    <div class="about-fact">
-                        <dt>Approach</dt>
-                        <dd>Fundamentals through practice</dd>
-                    </div>
-                    <div class="about-fact">
-                        <dt>Availability</dt>
-                        <dd>Internships &amp; collaborations</dd>
-                    </div>
-                </dl>
-
-            </div>
-
-            <div class="about-main">
-
-                <p class="section-label">01 / ABOUT ME</p>
-
-                <h2 id="about-title" class="section-title">
-                    Getting better with every line of code.
+                <h2 id="about-title" class="about-headline" lang="en">
+                    <span id="about-headline-prefix">I'm Amanuel Betta, a passionate developer building modern digital experiences through code, creativity, and</span>
+                    <span class="font-serif-italic" id="about-headline-italic">continuous learning.</span>
                 </h2>
 
-                <p class="about-lead">
-                    I'm Amanuel Betta, a student and aspiring software developer building a strong foundation across web development and C++.
-                </p>
+                <div class="about-copy" id="about-copy" lang="en">
+                    <p id="about-para-1">
+                        A software engineer passionate about transforming ideas into reliable digital products: precise animations, clean interfaces, and lightweight performance on every display.
+                    </p>
+                    <p id="about-para-2">
+                        Strong across the full stack, bridging the gap between responsive frontends and scalable backend architecture from end to end.
+                    </p>
 
-                <p class="about-text">
-                    My work sits at the intersection of structured problem solving and thoughtful web presentation. On the web side, I focus on semantic HTML and clean CSS layouts that are readable, responsive, and easy to navigate. In C++, I practice core programming concepts—including arrays, structures, and logical decomposition—to build practical console applications such as an employee payroll calculator.
-                </p>
+                    <div class="about-ctas">
+                        <a href="#projects" class="about-btn-primary">
+                            <span id="about-cta-projects">View projects</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14"></path>
+                                <path d="m12 5 7 7-7 7"></path>
+                            </svg>
+                        </a>
+                        <a href="#contact" class="about-btn-secondary" id="about-cta-contact">Contact me</a>
+                    </div>
+                </div>
 
-                <p class="about-text">
-                    Every project I ship is a step toward writing clearer, more dependable software. I value steady progress, learning by building, and collaborating with people who care about creating useful technology that solves real everyday needs.
-                </p>
-
+                <div class="about-spec-wrap">
+                    <div class="about-spec-card">
+                        <div class="about-spec-row">
+                            <span class="about-spec-key" id="about-role-label">ROLE</span>
+                            <span class="about-spec-val" id="about-role-value">Software Engineer</span>
+                        </div>
+                        <div class="about-spec-row">
+                            <span class="about-spec-key" id="about-location-label">LOCATION</span>
+                            <span class="about-spec-val" id="about-location-value">Remote / Worldwide</span>
+                        </div>
+                        <div class="about-spec-row">
+                            <span class="about-spec-key" id="about-status-label">STATUS</span>
+                            <span class="about-spec-val about-spec-val--status" id="about-status-value">Open for projects</span>
+                        </div>
+                        <div class="about-spec-row">
+                            <span class="about-spec-key" id="about-focus-label">FOCUS</span>
+                            <span class="about-spec-val" id="about-focus-value">Software engineering &amp; web systems</span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-        </div>
+            <!-- Right Column: Swinging & Flippable Developer Pass ID Badge -->
+            <div class="about-right">
+                <div class="dev-badge-zone" id="dev-badge-zone" data-testid="developer-badge-wrapper">
 
-        <div class="about-details">
+                    <div class="badge-pendulum badge-pendulum-idle" id="dev-badge-pendulum">
+                        <div class="dev-badge-mount" aria-hidden="true"></div>
 
-            <div>
-                <h3 class="about-subheading">Development Interests</h3>
-                <p class="about-subdesc">Areas where I spend most of my curiosity and practice time.</p>
-
-                <ul class="about-list">
-                    <li class="about-interest-item">
-                        <h4 class="about-item-title">Front-End Web Foundations</h4>
-                        <p class="about-item-desc">Structuring accessible, responsive pages with semantic HTML and well-organized CSS typography, spacing, and layout grids.</p>
-                    </li>
-                    <li class="about-interest-item">
-                        <h4 class="about-item-title">Core Programming &amp; Logic</h4>
-                        <p class="about-item-desc">Strengthening algorithmic thinking in C++ by modeling real records and calculations using arrays, structures, and clear control flow.</p>
-                    </li>
-                    <li class="about-interest-item">
-                        <h4 class="about-item-title">Practical Problem Solving</h4>
-                        <p class="about-item-desc">Turning straightforward everyday needs into simple, maintainable software tools rather than overly complex prototypes.</p>
-                    </li>
-                </ul>
-            </div>
-
-            <div>
-                <h3 class="about-subheading">Learning Journey</h3>
-                <p class="about-subdesc">How my skills and projects have progressed so far.</p>
-
-                <ol class="about-list">
-                    <li class="about-journey-item">
-                        <span class="about-step-num" aria-hidden="true">01.</span>
-                        <div>
-                            <div class="about-journey-head">
-                                <h4 class="about-item-title">Web Foundations</h4>
-                                <span class="about-stage-label">HTML</span>
-                            </div>
-                            <p class="about-item-desc">Built my first website to understand document structure, semantic elements, and how pages come together in the browser.</p>
+                        <div class="dev-badge-strap" aria-hidden="true">
+                            <div class="dev-badge-stitch dev-badge-stitch--l"></div>
+                            <div class="dev-badge-stitch dev-badge-stitch--r"></div>
                         </div>
-                    </li>
-                    <li class="about-journey-item">
-                        <span class="about-step-num" aria-hidden="true">02.</span>
-                        <div>
-                            <div class="about-journey-head">
-                                <h4 class="about-item-title">Visual Design &amp; Layout</h4>
-                                <span class="about-stage-label">HTML · CSS</span>
-                            </div>
-                            <p class="about-item-desc">Designed and refined this personal portfolio to practice responsive grids, typography, color contrast, and visual consistency.</p>
+
+                        <div class="dev-badge-clamp" aria-hidden="true">
+                            <div class="dev-badge-rivet"></div>
                         </div>
-                    </li>
-                    <li class="about-journey-item">
-                        <span class="about-step-num" aria-hidden="true">03.</span>
-                        <div>
-                            <div class="about-journey-head">
-                                <h4 class="about-item-title">Structured Programming</h4>
-                                <span class="about-stage-label">C++</span>
-                            </div>
-                            <p class="about-item-desc">Created an Employee Payroll System to record working hours and compute weekly salaries using arrays and structures.</p>
+
+                        <div class="dev-badge-rings" aria-hidden="true">
+                            <div class="dev-badge-ring"></div>
+                            <div class="dev-badge-hook"></div>
                         </div>
-                    </li>
-                    <li class="about-journey-item">
-                        <span class="about-step-num" aria-hidden="true">04.</span>
-                        <div>
-                            <div class="about-journey-head">
-                                <h4 class="about-item-title">Looking Ahead</h4>
-                                <span class="about-stage-label">In Progress</span>
+
+                        <div class="badge-perspective" id="dev-badge-tilt" data-testid="developer-badge-tilt">
+                            <div
+                                class="badge-preserve-3d"
+                                id="dev-badge-card"
+                                data-testid="developer-badge-card"
+                                role="button"
+                                tabindex="0"
+                                aria-pressed="false"
+                                aria-label="Interactive developer pass ID badge for Amanuel Betta. Click or press Enter to flip."
+                            >
+                                <!-- FRONT FACE -->
+                                <div class="badge-backface-hidden dev-badge-face--front" id="badge-front">
+                                    <svg aria-hidden="true" viewBox="0 0 300 440" class="dev-badge-arc-svg dev-badge-arc-svg--blue" fill="none">
+                                        <path d="M-30 120 Q 150 40 340 160" stroke="#60a5fa" stroke-width="0.9"></path>
+                                        <path d="M-40 165 Q 150 85 340 205" stroke="#3b82f6" stroke-width="0.7"></path>
+                                        <path d="M-20 330 Q 160 265 340 365" stroke="#38bdf8" stroke-width="0.8"></path>
+                                        <circle cx="255" cy="28" r="95" stroke="#60a5fa" stroke-width="0.7"></circle>
+                                    </svg>
+                                    <svg aria-hidden="true" viewBox="0 0 300 440" class="dev-badge-arc-svg dev-badge-arc-svg--red" fill="none">
+                                        <path d="M-30 120 Q 150 40 340 160" stroke="#FF593D" stroke-width="0.9"></path>
+                                        <path d="M-40 165 Q 150 85 340 205" stroke="#FF2020" stroke-width="0.7"></path>
+                                        <path d="M-20 330 Q 160 265 340 365" stroke="#FF806D" stroke-width="0.8"></path>
+                                        <circle cx="255" cy="28" r="95" stroke="#FF593D" stroke-width="0.7"></circle>
+                                    </svg>
+
+                                    <div class="dev-badge-sheen" aria-hidden="true"></div>
+                                    <div class="dev-badge-slot" aria-hidden="true"></div>
+
+                                    <div class="dev-badge-front-content">
+                                        <div class="dev-badge-topbar">
+                                            <span class="dev-badge-brand" id="badge-pass-label">DEVELOPER PASS</span>
+                                            <span class="dev-badge-id">ID · AB-01</span>
+                                        </div>
+
+                                        <div class="dev-badge-photo-box">
+                                            <div class="dev-badge-monogram">AB</div>
+                                            <span class="dev-badge-photo-label" id="badge-photo-label">PHOTO AREA</span>
+                                        </div>
+
+                                        <div class="dev-badge-identity">
+                                            <div class="dev-badge-eyebrow" id="badge-profile-label">DEVELOPER PROFILE</div>
+                                            <h3 class="dev-badge-name" id="badge-front-name">Amanuel Betta</h3>
+                                            <p class="dev-badge-role" id="badge-front-role">Student &amp; Aspiring Full-Stack Developer</p>
+                                        </div>
+
+                                        <div class="dev-badge-footer">
+                                            <div class="dev-badge-loc">
+                                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                                                    <circle cx="12" cy="10" r="3"></circle>
+                                                </svg>
+                                                <span id="badge-front-location">Arba Minch, Ethiopia</span>
+                                            </div>
+                                            <svg viewBox="0 0 68 20" class="dev-badge-barcode" aria-hidden="true"><rect x="0" y="0" width="2" height="20" fill="#e5e5e5" /><rect x="5" y="0" width="3" height="20" fill="#e5e5e5" /><rect x="11" y="0" width="2" height="20" fill="#e5e5e5" /><rect x="16" y="0" width="1" height="20" fill="#e5e5e5" /><rect x="22" y="0" width="2" height="20" fill="#e5e5e5" /><rect x="27" y="0" width="1" height="20" fill="#e5e5e5" /><rect x="32" y="0" width="3" height="20" fill="#e5e5e5" /><rect x="38" y="0" width="2" height="20" fill="#e5e5e5" /><rect x="43" y="0" width="1" height="20" fill="#e5e5e5" /><rect x="49" y="0" width="1" height="20" fill="#e5e5e5" /><rect x="54" y="0" width="1" height="20" fill="#e5e5e5" /><rect x="59" y="0" width="1" height="20" fill="#e5e5e5" /><rect x="65" y="0" width="1" height="20" fill="#e5e5e5" /></svg>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- BACK FACE -->
+                                <div class="badge-backface-hidden dev-badge-face--back" id="badge-back" aria-hidden="true">
+                                    <svg aria-hidden="true" viewBox="0 0 300 440" class="dev-badge-arc-svg dev-badge-arc-svg--back dev-badge-arc-svg--blue" fill="none">
+                                        <path d="M-30 90 Q 150 20 340 130" stroke="#60a5fa" stroke-width="0.9"></path>
+                                        <path d="M-30 350 Q 150 290 340 390" stroke="#38bdf8" stroke-width="0.8"></path>
+                                    </svg>
+                                    <svg aria-hidden="true" viewBox="0 0 300 440" class="dev-badge-arc-svg dev-badge-arc-svg--back dev-badge-arc-svg--red" fill="none">
+                                        <path d="M-30 90 Q 150 20 340 130" stroke="#FF593D" stroke-width="0.9"></path>
+                                        <path d="M-30 350 Q 150 290 340 390" stroke="#FF806D" stroke-width="0.8"></path>
+                                    </svg>
+
+                                    <div class="dev-badge-sheen dev-badge-sheen--back" aria-hidden="true"></div>
+                                    <div class="dev-badge-slot" aria-hidden="true"></div>
+
+                                    <div class="dev-badge-back-content">
+                                        <div class="dev-badge-back-head">
+                                            <span class="dev-badge-accent" id="badge-details-heading">IDENTITY DETAILS</span>
+                                            <span class="dev-badge-back-code">AB · ETH</span>
+                                        </div>
+
+                                        <div class="dev-badge-meta">
+                                            <div class="dev-badge-meta-row">
+                                                <span class="dev-badge-meta-key" id="badge-key-name">NAME</span>
+                                                <span class="dev-badge-meta-val" id="badge-back-name">Amanuel Betta</span>
+                                            </div>
+                                            <div class="dev-badge-meta-row">
+                                                <span class="dev-badge-meta-key" id="badge-key-loc">LOCATION</span>
+                                                <span class="dev-badge-meta-val dev-badge-meta-val--soft" id="badge-back-loc">Arba Minch, Ethiopia</span>
+                                            </div>
+                                            <div class="dev-badge-meta-row">
+                                                <span class="dev-badge-meta-key" id="badge-key-role">ROLE</span>
+                                                <span class="dev-badge-meta-val dev-badge-meta-val--soft" id="badge-back-role">Student &amp; Full-Stack Developer</span>
+                                            </div>
+                                            <div class="dev-badge-meta-row">
+                                                <span class="dev-badge-meta-key" id="badge-key-email">EMAIL</span>
+                                                <a href="mailto:amanuelbetta98@gmail.com" class="dev-badge-meta-link" data-badge-stop>amanuelbetta98@gmail.com</a>
+                                            </div>
+                                            <div class="dev-badge-meta-row">
+                                                <span class="dev-badge-meta-key">GITHUB</span>
+                                                <a href="https://github.com/amanuelbt" target="_blank" rel="noopener noreferrer" class="dev-badge-meta-link" data-badge-stop>github.com/amanuelbt</a>
+                                            </div>
+                                        </div>
+
+                                        <div class="dev-badge-back-block">
+                                            <div class="dev-badge-back-label" id="badge-about-heading">ABOUT</div>
+                                            <p class="dev-badge-back-about" id="badge-back-about">
+                                                Student developer building practical software and web applications while strengthening core full-stack fundamentals.
+                                            </p>
+                                        </div>
+
+                                        <div class="dev-badge-back-block">
+                                            <div class="dev-badge-back-label" id="badge-skills-heading">SKILLS</div>
+                                            <p class="dev-badge-back-skills">HTML · CSS · JavaScript · C++ · Web Development</p>
+                                        </div>
+
+                                        <div class="dev-badge-projects-block">
+                                            <div class="dev-badge-back-label" id="badge-projects-heading">PROJECTS</div>
+                                            <ul class="dev-badge-projects-list">
+                                                <li>
+                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                                    <span>ABnotes</span>
+                                                </li>
+                                                <li>
+                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                                    <span>Addis-Craft Modern Ethiopian e-commerce</span>
+                                                </li>
+                                                <li>
+                                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                                                    <span>Personal Portfolio</span>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="dev-badge-actions">
+                                            <button type="button" class="dev-badge-action-btn" id="badge-copy-info" aria-label="Copy badge info" data-badge-stop>
+                                                <svg id="badge-copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                                                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                                                </svg>
+                                                <span id="badge-copy-label">Copy Info</span>
+                                            </button>
+
+                                            <button type="button" class="dev-badge-action-btn" id="badge-share-profile" aria-label="Share badge info" data-badge-stop>
+                                                <svg id="badge-share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <circle cx="18" cy="5" r="3"></circle>
+                                                    <circle cx="6" cy="12" r="3"></circle>
+                                                    <circle cx="18" cy="19" r="3"></circle>
+                                                    <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                                    <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                                                </svg>
+                                                <span id="badge-share-label">Share</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <p class="about-item-desc">Continuing to deepen engineering fundamentals, build more complete projects, and seek internships or collaborative learning opportunities.</p>
                         </div>
-                    </li>
-                </ol>
+                    </div>
+
+                    <button type="button" class="dev-badge-flip-btn" id="badge-flip-hint" aria-pressed="false" aria-label="Flip badge to show back" aria-controls="dev-badge-card">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                            <path d="M21 3v5h-5"></path>
+                            <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                            <path d="M8 16H3v5"></path>
+                        </svg>
+                        <span id="badge-flip-hint-label">Click to flip</span>
+                    </button>
+
+                    <span class="badge-status-sr" id="badge-live-status" aria-live="polite"></span>
+                </div>
             </div>
 
         </div>
@@ -6875,6 +6781,8 @@ footer a:hover {
             btn.classList.toggle('is-active', active);
             btn.setAttribute('aria-pressed', String(active));
         });
+        window.__portfolioLang = lang;
+        window.dispatchEvent(new CustomEvent('portfolio:langchange', { detail: lang }));
     }
 
     langButtons.forEach(function (btn) {
@@ -7195,84 +7103,300 @@ footer a:hover {
 })();
 
 (function () {
-    const stage = document.getElementById('badge-stage');
-    const pivot = document.getElementById('lanyard-pivot');
-    const tiltEl = document.getElementById('badge-tilt');
-    const flipper = document.getElementById('id-badge-flipper');
+    const BADGE_INFO = {
+        idCode: 'ID · AB-01',
+        name: 'Amanuel Betta',
+        role: {
+            en: 'Student & Aspiring Full-Stack Developer',
+            am: 'ተማሪ እና ሙሉ-ስታክ ዲቨሎፐር'
+        },
+        roleShort: {
+            en: 'Student & Full-Stack Developer',
+            am: 'ተማሪ እና ሙሉ-ስታክ ዲቨሎፐር'
+        },
+        location: {
+            en: 'Arba Minch, Ethiopia',
+            am: 'አርባ ምንጭ፣ ኢትዮጵያ'
+        },
+        email: 'amanuelbetta98@gmail.com',
+        githubUrl: 'https://github.com/amanuelbt',
+        about: {
+            en: 'Student developer building practical software and web applications while strengthening core full-stack fundamentals.',
+            am: 'ተግባራዊ ሶፍትዌር እና የዌብ መተግበሪያዎችን እየገነባ መሰረታዊ የሙሉ-ስታክ ክህሎቶችን የሚያጠናክር ተማሪ ዲቨሎፐር።'
+        },
+        skillsLine: 'HTML · CSS · JavaScript · C++ · Web Development'
+    };
+
+    const ABOUT_TRANSLATIONS = {
+        en: {
+            contactMe: 'Contact me',
+            aboutHeadlinePrefix: "I'm Amanuel Betta, a passionate developer building modern digital experiences through code, creativity, and",
+            aboutHeadlineItalic: 'continuous learning.',
+            aboutParagraph1: 'A software engineer passionate about transforming ideas into reliable digital products: precise animations, clean interfaces, and lightweight performance on every display.',
+            aboutParagraph2: 'Strong across the full stack, bridging the gap between responsive frontends and scalable backend architecture from end to end.',
+            viewProjects: 'View projects',
+            roleLabel: 'ROLE',
+            roleValue: 'Software Engineer',
+            locationLabel: 'LOCATION',
+            locationValue: 'Remote / Worldwide',
+            statusLabel: 'STATUS',
+            statusValue: 'Open for projects',
+            focusLabel: 'FOCUS',
+            focusValue: 'Software engineering & web systems',
+            passLabel: 'DEVELOPER PASS',
+            photoArea: 'PHOTO AREA',
+            profileLabel: 'DEVELOPER PROFILE',
+            nameDisplay: 'Amanuel Betta',
+            detailsHeading: 'IDENTITY DETAILS',
+            keyName: 'NAME',
+            keyLoc: 'LOCATION',
+            keyRole: 'ROLE',
+            keyEmail: 'EMAIL',
+            aboutHeading: 'ABOUT',
+            skillsHeading: 'SKILLS',
+            projectsHeading: 'PROJECTS',
+            copyInfo: 'Copy Info',
+            copied: 'Copied',
+            share: 'Share',
+            shared: 'Shared',
+            clickToFlip: 'Click to flip',
+            clickToFront: 'Click to show front'
+        },
+        am: {
+            contactMe: 'አግኙኝ',
+            aboutHeadlinePrefix: 'እኔ አማኑኤል ቤታ ነኝ፤ ዘመናዊ ዲጂታል ተሞክሮዎችን በኮድ እና በፈጠራ የምገነባ፣',
+            aboutHeadlineItalic: 'ሁሌም የሚማር ዲቨሎፐር።',
+            aboutParagraph1: 'ሃሳቦችን ወደ አስተማማኝ ዲጂታል ምርቶች መቀየር የሚወድ የሶፍትዌር ኢንጂነር፡ ትክክለኛ አኒሜሽኖች፣ ንጹህ ዲዛይኖች እና በሁሉም ስክሪኖች ላይ ፈጣን አፈጻጸም።',
+            aboutParagraph2: 'በሙሉ ስታክ ልምድ ያለው፣ ምላሽ ሰጪ የፊት ገጽ ዲዛይኖችን ከጠንካራ የባክኤንድ አርክቴክቸር ጋር ከመጀመሪያ እስከ መጨረሻ የሚያገናኝ።',
+            viewProjects: 'ፕሮጀክቶችን ይመልከቱ',
+            roleLabel: 'ሚና',
+            roleValue: 'የሶፍትዌር ኢንጂነር',
+            locationLabel: 'ቦታ',
+            locationValue: 'በርቀት / ዓለም አቀፍ',
+            statusLabel: 'ሁኔታ',
+            statusValue: 'ለፕሮጀክቶች ዝግጁ',
+            focusLabel: 'ትኩረት',
+            focusValue: 'የሶፍትዌር ምህንድስና እና ዌብ ሲስተሞች',
+            passLabel: 'የዲቨሎፐር ፓስ',
+            photoArea: 'ፎቶ ቦታ',
+            profileLabel: 'የዲቨሎፐር መገለጫ',
+            nameDisplay: 'አማኑኤል ቤታ',
+            detailsHeading: 'የማንነት ዝርዝር',
+            keyName: 'ስም',
+            keyLoc: 'ቦታ',
+            keyRole: 'ሚና',
+            keyEmail: 'ኢሜል',
+            aboutHeading: 'ስለ እኔ',
+            skillsHeading: 'ክህሎቶች',
+            projectsHeading: 'ፕሮጀክቶች',
+            copyInfo: 'መረጃ ቅዳ',
+            copied: 'ተቀድቷል',
+            share: 'አጋራ',
+            shared: 'ተጋርቷል',
+            clickToFlip: 'ለመገልበጥ ይጫኑ',
+            clickToFront: 'ፊት ለማሳየት ይጫኑ'
+        }
+    };
+
+    function formatBadgeCopyText() {
+        return [
+            BADGE_INFO.name + ' (' + BADGE_INFO.idCode + ')',
+            'Role: ' + BADGE_INFO.role.en,
+            'Location: ' + BADGE_INFO.location.en,
+            'Email: ' + BADGE_INFO.email,
+            'GitHub: ' + BADGE_INFO.githubUrl,
+            'Skills: ' + BADGE_INFO.skillsLine
+        ].join('\n');
+    }
+
+    function calculateBadgeCursorOffset(normalizedX, normalizedY) {
+        const clamp = function (val) { return Math.max(-1, Math.min(1, val)); };
+        const nx = clamp(normalizedX);
+        const ny = clamp(normalizedY);
+        return {
+            tx: Number((nx * 14).toFixed(2)),
+            ty: Number((ny * 10).toFixed(2)),
+            rotateX: Number((-ny * 11).toFixed(2)),
+            rotateY: Number((nx * 15).toFixed(2)),
+            swingDeg: Number((nx * 5.2).toFixed(2)),
+            sheenX: Number((50 + nx * 42).toFixed(1)),
+            sheenY: Number((50 + ny * 42).toFixed(1))
+        };
+    }
+
+    const COPY_SVG = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>';
+    const SHARE_SVG = '<circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>';
+    const CHECK_SVG = '<path d="M20 6 9 17l-5-5"></path>';
+
+    const zone = document.getElementById('dev-badge-zone');
+    const pendulum = document.getElementById('dev-badge-pendulum');
+    const tiltEl = document.getElementById('dev-badge-tilt');
+    const cardEl = document.getElementById('dev-badge-card');
     const frontFace = document.getElementById('badge-front');
     const backFace = document.getElementById('badge-back');
-    const flipHint = document.getElementById('badge-flip-hint');
-    const flipHintLabel = document.getElementById('badge-flip-hint-label');
-    const copyInfoBtn = document.getElementById('badge-copy-info');
-    const copyInfoLabel = document.getElementById('badge-copy-label');
+    const flipBtn = document.getElementById('badge-flip-hint');
+    const flipLabel = document.getElementById('badge-flip-hint-label');
+    const copyBtn = document.getElementById('badge-copy-info');
+    const copyIcon = document.getElementById('badge-copy-icon');
+    const copyLabel = document.getElementById('badge-copy-label');
     const shareBtn = document.getElementById('badge-share-profile');
+    const shareIcon = document.getElementById('badge-share-icon');
     const shareLabel = document.getElementById('badge-share-label');
     const liveStatus = document.getElementById('badge-live-status');
-    const badgeWrap = stage ? stage.closest('.about-badge-wrap') : null;
-    const aboutSection = document.getElementById('about');
-
-    if (!stage || !pivot || !tiltEl || !flipper || !badgeWrap) return;
-
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let isFlipped = false;
 
-    // Toggle front/back flip with accessible state sync
+    if (!zone || !pendulum || !tiltEl || !cardEl) return;
+
+    let currentLang = window.__portfolioLang === 'am' ? 'am' : 'en';
+    let isFlipped = false;
+    let isCopied = false;
+    let isShared = false;
+
+    function setText(id, text) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+    }
+
+    function applyAboutLang(lang) {
+        currentLang = lang === 'am' ? 'am' : 'en';
+        const t = ABOUT_TRANSLATIONS[currentLang];
+        const headline = document.getElementById('about-title');
+        const copyWrap = document.getElementById('about-copy');
+        if (headline) headline.setAttribute('lang', currentLang);
+        if (copyWrap) copyWrap.setAttribute('lang', currentLang);
+
+        setText('about-headline-prefix', t.aboutHeadlinePrefix + ' ');
+        setText('about-headline-italic', t.aboutHeadlineItalic);
+        setText('about-para-1', t.aboutParagraph1);
+        setText('about-para-2', t.aboutParagraph2);
+        setText('about-cta-projects', t.viewProjects);
+        setText('about-cta-contact', t.contactMe);
+        setText('about-role-label', t.roleLabel);
+        setText('about-role-value', t.roleValue);
+        setText('about-location-label', t.locationLabel);
+        setText('about-location-value', t.locationValue);
+        setText('about-status-label', t.statusLabel);
+        setText('about-status-value', t.statusValue);
+        setText('about-focus-label', t.focusLabel);
+        setText('about-focus-value', t.focusValue);
+
+        setText('badge-pass-label', t.passLabel);
+        setText('badge-photo-label', t.photoArea);
+        setText('badge-profile-label', t.profileLabel);
+        setText('badge-front-name', t.nameDisplay);
+        setText('badge-front-role', BADGE_INFO.role[currentLang]);
+        setText('badge-front-location', BADGE_INFO.location[currentLang]);
+
+        setText('badge-details-heading', t.detailsHeading);
+        setText('badge-key-name', t.keyName);
+        setText('badge-back-name', t.nameDisplay);
+        setText('badge-key-loc', t.keyLoc);
+        setText('badge-back-loc', BADGE_INFO.location[currentLang]);
+        setText('badge-key-role', t.keyRole);
+        setText('badge-back-role', BADGE_INFO.roleShort[currentLang]);
+        setText('badge-key-email', t.keyEmail);
+        setText('badge-about-heading', t.aboutHeading);
+        setText('badge-back-about', BADGE_INFO.about[currentLang]);
+        setText('badge-skills-heading', t.skillsHeading);
+        setText('badge-projects-heading', t.projectsHeading);
+
+        if (copyLabel) copyLabel.textContent = isCopied ? t.copied : t.copyInfo;
+        if (shareLabel) shareLabel.textContent = isShared ? t.shared : t.share;
+        if (flipLabel) flipLabel.textContent = isFlipped ? t.clickToFront : t.clickToFlip;
+    }
+
     function setFlipped(next) {
         isFlipped = Boolean(next);
-        flipper.classList.toggle('is-flipped', isFlipped);
-        flipper.setAttribute('aria-pressed', String(isFlipped));
+        const t = ABOUT_TRANSLATIONS[currentLang];
+        cardEl.classList.toggle('is-flipped', isFlipped);
+        cardEl.setAttribute('aria-pressed', String(isFlipped));
         if (frontFace) frontFace.setAttribute('aria-hidden', String(isFlipped));
         if (backFace) backFace.setAttribute('aria-hidden', String(!isFlipped));
-        if (flipHintLabel) {
-            flipHintLabel.textContent = isFlipped ? 'Click to show front' : 'Click to flip';
+        if (flipBtn) {
+            flipBtn.classList.toggle('is-flipped', isFlipped);
+            flipBtn.setAttribute('aria-pressed', String(isFlipped));
+            flipBtn.setAttribute('aria-label', isFlipped ? 'Flip badge to show front' : 'Flip badge to show back');
         }
+        if (flipLabel) flipLabel.textContent = isFlipped ? t.clickToFront : t.clickToFlip;
         if (liveStatus) {
-            liveStatus.textContent = isFlipped
-                ? 'Showing back of developer ID badge'
-                : 'Showing front of developer ID badge';
-        }
-        // Subtle angular kick on flip when motion is enabled
-        if (!motionQuery.matches) {
-            swingVel += isFlipped ? 0.55 : -0.55;
-            startLoop();
+            liveStatus.textContent = isFlipped ? 'Showing back of developer pass badge' : 'Showing front of developer pass badge';
         }
     }
 
-    flipper.addEventListener('click', function (e) {
+    cardEl.addEventListener('click', function (e) {
         if (e.target.closest('[data-badge-stop]')) return;
         setFlipped(!isFlipped);
     });
 
-    flipper.addEventListener('keydown', function (e) {
-        if (e.target !== flipper) return;
+    cardEl.addEventListener('keydown', function (e) {
+        if (e.target !== cardEl) return;
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             setFlipped(!isFlipped);
         }
     });
 
-    if (flipHint) {
-        flipHint.addEventListener('click', function () {
+    if (flipBtn) {
+        flipBtn.addEventListener('click', function () {
             setFlipped(!isFlipped);
         });
     }
 
-    // Stop clicks on back links/buttons from flipping the badge
-    stage.querySelectorAll('[data-badge-stop]').forEach(function (el) {
+    zone.querySelectorAll('[data-badge-stop]').forEach(function (el) {
         el.addEventListener('click', function (e) {
             e.stopPropagation();
         });
     });
 
-    // Helper: clipboard copy with textarea fallback
+    function resetCursor() {
+        zone.classList.remove('is-hovered');
+        pendulum.classList.remove('is-hovered');
+        tiltEl.classList.remove('is-hovered');
+        pendulum.style.transform = '';
+        tiltEl.style.transform = 'perspective(1200px) translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg)';
+        zone.style.setProperty('--sheen-x', '50%');
+        zone.style.setProperty('--sheen-back-x', '50%');
+        zone.style.setProperty('--sheen-y', '50%');
+    }
+
+    zone.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'touch' || motionQuery.matches) return;
+        zone.classList.add('is-hovered');
+        pendulum.classList.add('is-hovered');
+        tiltEl.classList.add('is-hovered');
+    });
+
+    zone.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch' || motionQuery.matches) return;
+        const rect = zone.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        const offset = calculateBadgeCursorOffset(nx, ny);
+        zone.classList.add('is-hovered');
+        pendulum.classList.add('is-hovered');
+        tiltEl.classList.add('is-hovered');
+        pendulum.style.transform = 'rotate(' + offset.swingDeg + 'deg)';
+        tiltEl.style.transform =
+            'perspective(1200px) translate3d(' + offset.tx + 'px, ' + offset.ty + 'px, 0px) rotateX(' + offset.rotateX + 'deg) rotateY(' + offset.rotateY + 'deg)';
+        zone.style.setProperty('--sheen-x', offset.sheenX + '%');
+        zone.style.setProperty('--sheen-back-x', (100 - offset.sheenX).toFixed(1) + '%');
+        zone.style.setProperty('--sheen-y', offset.sheenY + '%');
+    });
+
+    zone.addEventListener('pointerleave', resetCursor);
+
     async function copyText(text) {
         if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
             try {
-                await navigator.clipboard.writeText(text);
+                await Promise.race([
+                    navigator.clipboard.writeText(text),
+                    new Promise(function (_, reject) {
+                        window.setTimeout(function () { reject(new Error('timeout')); }, 250);
+                    })
+                ]);
                 return true;
-            } catch (_err) {
-                // fall through
-            }
+            } catch (_err) {}
         }
         const temp = document.createElement('textarea');
         temp.value = text;
@@ -7291,286 +7415,61 @@ footer a:hover {
         return ok;
     }
 
-    // Copy contact information
-    if (copyInfoBtn && copyInfoLabel) {
+    if (copyBtn && copyLabel) {
         let copyTimer = null;
-        copyInfoBtn.addEventListener('click', async function (e) {
+        copyBtn.addEventListener('click', async function (e) {
             e.stopPropagation();
-            const info = [
-                'Amanuel Betta',
-                'Student & Aspiring Full-Stack Developer',
-                'Location: Arba Minch, Ethiopia',
-                'Email: amanuelbetta98@gmail.com',
-                'GitHub: https://github.com/amanuelbt'
-            ].join('\n');
-            const ok = await copyText(info);
-            if (copyTimer) clearTimeout(copyTimer);
-            copyInfoBtn.classList.toggle('is-done', ok);
-            copyInfoLabel.textContent = ok ? 'Copied' : 'Error';
-            if (liveStatus) {
-                liveStatus.textContent = ok ? 'Contact information copied to clipboard' : 'Unable to copy contact information';
-            }
+            await copyText(formatBadgeCopyText());
+            isCopied = true;
+            if (copyIcon) copyIcon.innerHTML = CHECK_SVG;
+            copyLabel.textContent = ABOUT_TRANSLATIONS[currentLang].copied;
+            if (liveStatus) liveStatus.textContent = 'Contact information copied to clipboard';
+            if (copyTimer) window.clearTimeout(copyTimer);
             copyTimer = window.setTimeout(function () {
-                copyInfoBtn.classList.remove('is-done');
-                copyInfoLabel.textContent = 'Copy Info';
-            }, 2400);
+                isCopied = false;
+                if (copyIcon) copyIcon.innerHTML = COPY_SVG;
+                copyLabel.textContent = ABOUT_TRANSLATIONS[currentLang].copyInfo;
+            }, 2000);
         });
     }
 
-    // Share profile using actual portfolio URL when available
     if (shareBtn && shareLabel) {
         let shareTimer = null;
         shareBtn.addEventListener('click', async function (e) {
             e.stopPropagation();
-            const shareUrl = window.location.origin + window.location.pathname;
-            let label = 'Link copied';
-            let done = false;
-
-            if (navigator.share && typeof navigator.share === 'function') {
+            const text = formatBadgeCopyText();
+            const url = window.location.href;
+            let didShare = false;
+            if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
                 try {
                     await navigator.share({
-                        title: 'Amanuel Betta | Developer Portfolio',
-                        text: 'Amanuel Betta — Student & Aspiring Full-Stack Developer',
-                        url: shareUrl
+                        title: BADGE_INFO.name + ' — Developer Pass',
+                        text: text,
+                        url: url
                     });
-                    label = 'Shared';
-                    done = true;
-                } catch (err) {
-                    if (err && err.name === 'AbortError') return;
-                    done = await copyText(shareUrl);
-                }
-            } else {
-                done = await copyText(shareUrl);
+                    didShare = true;
+                } catch (_err) {}
             }
-
-            if (shareTimer) clearTimeout(shareTimer);
-            shareBtn.classList.toggle('is-done', done);
-            shareLabel.textContent = done ? label : 'Copy failed';
-            if (liveStatus) {
-                liveStatus.textContent = done ? 'Profile link ready to share' : 'Unable to share profile link';
+            if (!didShare) {
+                await copyText(text + '\n' + url);
             }
+            isShared = true;
+            if (shareIcon) shareIcon.innerHTML = CHECK_SVG;
+            shareLabel.textContent = ABOUT_TRANSLATIONS[currentLang].shared;
+            if (liveStatus) liveStatus.textContent = 'Badge profile link ready to share';
+            if (shareTimer) window.clearTimeout(shareTimer);
             shareTimer = window.setTimeout(function () {
-                shareBtn.classList.remove('is-done');
-                shareLabel.textContent = 'Share';
-            }, 2400);
+                isShared = false;
+                if (shareIcon) shareIcon.innerHTML = SHARE_SVG;
+                shareLabel.textContent = ABOUT_TRANSLATIONS[currentLang].share;
+            }, 2000);
         });
     }
 
-    // Spring-damper pendulum physics (rotates lanyard + hardware + badge together)
-    let targetSwing = 0;
-    let targetTiltX = 0;
-    let targetTiltY = 0;
-    let targetGlareX = 28;
-    let targetGlareY = 22;
-    let targetGlareOp = 0.24;
-
-    let swing = 0;
-    let swingVel = 0;
-    let tiltX = 0;
-    let tiltXVel = 0;
-    let tiltY = 0;
-    let tiltYVel = 0;
-    let glareX = 28;
-    let glareY = 22;
-    let glareOp = 0.24;
-    let rafId = null;
-
-    const STIFFNESS = 0.055;
-    const DAMPING = 0.86;
-    const TILT_STIFFNESS = 0.08;
-    const TILT_DAMPING = 0.8;
-
-    function renderFrame() {
-        pivot.style.transform = 'rotateZ(' + swing.toFixed(3) + 'deg)';
-        tiltEl.style.transform =
-            'rotateX(' + tiltX.toFixed(3) + 'deg) rotateY(' + tiltY.toFixed(3) + 'deg)';
-        badgeWrap.style.setProperty('--glare-x', glareX.toFixed(1) + '%');
-        badgeWrap.style.setProperty('--glare-y', glareY.toFixed(1) + '%');
-        badgeWrap.style.setProperty('--glare-opacity', glareOp.toFixed(3));
-        badgeWrap.style.setProperty('--shadow-x', (-swing * 2.8).toFixed(1) + 'px');
-        badgeWrap.style.setProperty('--shadow-scale', (1 - Math.abs(swing) * 0.015).toFixed(3));
-    }
-
-    function stepPhysics() {
-        if (motionQuery.matches) {
-            swing = tiltX = tiltY = swingVel = tiltXVel = tiltYVel = 0;
-            glareX = 28;
-            glareY = 22;
-            glareOp = 0.22;
-            renderFrame();
-            rafId = null;
-            return;
-        }
-
-        // Pendulum spring-damper integration
-        swingVel += (targetSwing - swing) * STIFFNESS;
-        swingVel *= DAMPING;
-        swing += swingVel;
-
-        tiltXVel += (targetTiltX - tiltX) * TILT_STIFFNESS;
-        tiltXVel *= TILT_DAMPING;
-        tiltX += tiltXVel;
-
-        tiltYVel += (targetTiltY - tiltY) * TILT_STIFFNESS;
-        tiltYVel *= TILT_DAMPING;
-        tiltY += tiltYVel;
-
-        glareX += (targetGlareX - glareX) * 0.12;
-        glareY += (targetGlareY - glareY) * 0.12;
-        glareOp += (targetGlareOp - glareOp) * 0.1;
-
-        renderFrame();
-
-        const moving =
-            Math.abs(targetSwing - swing) > 0.02 ||
-            Math.abs(swingVel) > 0.02 ||
-            Math.abs(targetTiltX - tiltX) > 0.02 ||
-            Math.abs(tiltXVel) > 0.02 ||
-            Math.abs(targetTiltY - tiltY) > 0.02 ||
-            Math.abs(tiltYVel) > 0.02 ||
-            Math.abs(targetGlareOp - glareOp) > 0.005;
-
-        if (moving) {
-            rafId = window.requestAnimationFrame(stepPhysics);
-        } else {
-            rafId = null;
-        }
-    }
-
-    function startLoop() {
-        if (rafId !== null || motionQuery.matches) return;
-        rafId = window.requestAnimationFrame(stepPhysics);
-    }
-
-    function applyPointer(clientX, clientY, isProximity) {
-        if (motionQuery.matches) return;
-        const rect = flipper.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return;
-
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const nx = Math.max(-1, Math.min(1, (clientX - cx) / (rect.width * (isProximity ? 1.45 : 0.65))));
-        const ny = Math.max(-1, Math.min(1, (clientY - cy) / (rect.height * (isProximity ? 1.3 : 0.65))));
-
-        const strength = isProximity ? 0.45 : 1;
-        // Swinging opposite cursor drag creates natural pendulum inertia feel
-        targetSwing = -nx * 7.2 * strength;
-        targetTiltY = nx * 13 * strength;
-        targetTiltX = -ny * 7.5 * strength;
-
-        targetGlareX = ((clientX - rect.left) / rect.width) * 100;
-        targetGlareY = ((clientY - rect.top) / rect.height) * 100;
-        targetGlareOp = isProximity ? 0.28 : 0.56;
-        startLoop();
-    }
-
-    function resetPointer() {
-        targetSwing = 0;
-        targetTiltX = 0;
-        targetTiltY = 0;
-        targetGlareX = 28;
-        targetGlareY = 22;
-        targetGlareOp = 0.24;
-        startLoop();
-    }
-
-    // Direct hover/move across badge stage
-    stage.addEventListener('pointermove', function (e) {
-        if (e.pointerType === 'touch') return;
-        applyPointer(e.clientX, e.clientY, false);
+    window.addEventListener('portfolio:langchange', function (e) {
+        applyAboutLang(e && e.detail ? e.detail : 'en');
     });
-
-    stage.addEventListener('pointerleave', function (e) {
-        if (e.pointerType === 'touch') return;
-        resetPointer();
-    });
-
-    // Gentle proximity swing as cursor approaches within the About Me section
-    if (aboutSection) {
-        aboutSection.addEventListener('pointermove', function (e) {
-            if (e.pointerType === 'touch' || stage.contains(e.target)) return;
-            const rect = flipper.getBoundingClientRect();
-            const dx = Math.max(0, Math.abs(e.clientX - (rect.left + rect.width / 2)) - rect.width / 2);
-            const dy = Math.max(0, Math.abs(e.clientY - (rect.top + rect.height / 2)) - rect.height / 2);
-            const dist = Math.hypot(dx, dy);
-            if (dist < 240) {
-                applyPointer(e.clientX, e.clientY, true);
-            } else if (targetSwing !== 0 || targetTiltY !== 0) {
-                resetPointer();
-            }
-        });
-
-        aboutSection.addEventListener('pointerleave', function () {
-            resetPointer();
-        });
-    }
-
-    // Mobile touch drag tilt & swing (passive so page scroll stays smooth)
-    stage.addEventListener('touchmove', function (e) {
-        if (!e.touches || !e.touches[0]) return;
-        applyPointer(e.touches[0].clientX, e.touches[0].clientY, false);
-    }, { passive: true });
-
-    stage.addEventListener('touchend', resetPointer, { passive: true });
-    stage.addEventListener('touchcancel', resetPointer, { passive: true });
-
-    // Subtle directional swing triggered when scrolling into About Me
-    let lastScrollY = window.scrollY;
-    let scrollDirection = 1;
-    let aboutVisible = false;
-    let scrollTicking = false;
-
-    if (aboutSection && 'IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                const entering = entry.isIntersecting && !aboutVisible;
-                aboutVisible = entry.isIntersecting;
-                if (entering && !motionQuery.matches) {
-                    swingVel += scrollDirection * 0.58;
-                    tiltXVel += -scrollDirection * 0.2;
-                    startLoop();
-                }
-            });
-        }, { threshold: 0.2 });
-        observer.observe(aboutSection);
-    }
-
-    window.addEventListener('scroll', function () {
-        if (scrollTicking) return;
-        scrollTicking = true;
-        window.requestAnimationFrame(function () {
-            const currentY = window.scrollY;
-            const deltaY = currentY - lastScrollY;
-            lastScrollY = currentY;
-            if (Math.abs(deltaY) > 1.5) {
-                scrollDirection = deltaY > 0 ? 1 : -1;
-                if (aboutVisible && !motionQuery.matches) {
-                    const impulse = Math.max(-0.28, Math.min(0.28, deltaY * 0.006));
-                    swingVel += impulse;
-                    startLoop();
-                }
-            }
-            scrollTicking = false;
-        });
-    }, { passive: true });
-
-    // Subtle settle sway if About Me starts visible
-    if (!motionQuery.matches && aboutSection) {
-        const r = aboutSection.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) {
-            swing = -2.2;
-            swingVel = 0.22;
-            startLoop();
-        }
-    }
-
-    motionQuery.addEventListener('change', function () {
-        if (motionQuery.matches && rafId !== null) {
-            window.cancelAnimationFrame(rafId);
-            rafId = null;
-        }
-        stepPhysics();
-    });
+    applyAboutLang(currentLang);
 })();
 </script>
 
@@ -8247,16 +8146,12 @@ footer a:hover {
         });
     });
 
-    // About Me blocks & hanging badge
-    targets.push(mark(document.querySelector('.about-badge-wrap'), 'reveal-scale', 90));
-    targets.push(mark(document.querySelector('.about-facts'), 'reveal-up', 160));
-    targets.push(mark(document.querySelector('.about-lead'), 'reveal-up', 140));
-    document.querySelectorAll('.about-main .about-text').forEach(function (el, i) {
-        targets.push(mark(el, 'reveal-up', 210 + i * 70));
-    });
-    document.querySelectorAll('.about-details > *').forEach(function (el, i) {
-        targets.push(mark(el, 'reveal-up', i * 100));
-    });
+    // About Me blocks & swinging developer pass badge
+    targets.push(mark(document.querySelector('.about-dash'), 'reveal-label', 0));
+    targets.push(mark(document.querySelector('.about-headline'), 'reveal-up', 60));
+    targets.push(mark(document.querySelector('.about-copy'), 'reveal-up', 140));
+    targets.push(mark(document.querySelector('.about-spec-card'), 'reveal-up', 210));
+    targets.push(mark(document.querySelector('.dev-badge-zone'), 'reveal-scale', 110));
 
     // Skills cards staggered
     document.querySelectorAll('.skills-grid .skill-card').forEach(function (el, i) {
