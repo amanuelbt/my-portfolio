@@ -2098,125 +2098,415 @@ html[data-theme="dark"] .dev-badge-flip-btn svg {
     }
 }
 
-/* SKILLS */
+/* SKILLS — 4 CATEGORIZED SKILL SECTIONS WITH CIRCULAR RINGS */
 
-.skills-section {
+#skills.sk-section {
     position: relative;
-    background:
-        radial-gradient(ellipse 48% 58% at 88% 12%, rgba(255, 255, 255, 0.051) 0%, transparent 70%),
-        var(--background-alt);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    width: 100%;
+    background: #fcfcfc;
+    color: #171717;
+    padding: 96px 0 128px;
+    overflow: hidden;
+    border-top: none;
+    border-bottom: none;
 }
 
-.skills-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 32px;
-    margin-bottom: 44px;
+html[data-theme="dark"] #skills.sk-section {
+    background: #0a0a0a;
+    color: #ffffff;
 }
 
-.skills-header-copy {
-    max-width: 560px;
+.sk-dark-glow {
+    pointer-events: none;
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 40px;
+    width: 440px;
+    height: 440px;
+    border-radius: 999px;
+    opacity: 0.15;
+    filter: blur(130px);
+    background: radial-gradient(circle, rgba(255, 32, 32, 0.55), rgba(255, 89, 61, 0.15) 50%, transparent 72%);
+    z-index: 0;
 }
 
-.skills-header .section-title {
-    margin-bottom: 0;
+html[data-theme="dark"] .sk-dark-glow {
+    display: block;
 }
 
-.skills-header .section-description {
-    max-width: 44ch;
-    font-size: 15px;
-    line-height: 1.7;
+.sk-svg-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
 }
 
-.skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
+.sk-inner {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
 }
 
-.skill-card {
+.sk-dash {
+    width: 32px;
+    height: 2px;
+    background: #d4d4d4;
+    margin-bottom: 20px;
+}
+
+html[data-theme="dark"] .sk-dash {
+    background: #ff2020;
+    box-shadow: 0 0 10px rgba(255, 32, 32, 0.6);
+}
+
+.sk-title {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+    font-size: clamp(34px, 4.4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: #0a0a0a;
+    margin: 0;
+}
+
+html[data-theme="dark"] .sk-title {
+    color: #ffffff;
+}
+
+.sk-title[lang="am"] {
+    font-family: 'Noto Serif Ethiopic', 'Noto Sans Ethiopic', serif;
+    letter-spacing: 0;
+}
+
+.sk-subtitle {
+    margin-top: 12px;
+    color: #737373;
+    font-size: clamp(14px, 1.3vw, 16px);
+    line-height: 1.6;
+    max-width: 36rem;
+}
+
+html[data-theme="dark"] .sk-subtitle {
+    color: #b0b0b0;
+}
+
+.sk-subtitle[lang="am"] {
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+}
+
+.sk-categories {
+    margin-top: 56px;
     display: flex;
     flex-direction: column;
-    padding: 28px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+    gap: 48px;
 }
 
-.skill-card:hover {
-    border-color: var(--border-accent);
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.34), 0 0 28px rgba(255, 255, 255, 0.054);
-    background: var(--surface-elevated);
-    transform: translateY(-4px);
-}
-
-.skill-card-top {
+.sk-cat-head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    margin-bottom: 22px;
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
-.skill-icon {
-    width: 42px;
-    height: 42px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.066);
-    color: var(--blue);
+.sk-cat-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #2563eb;
+    flex-shrink: 0;
 }
 
-.skill-index {
-    font-family: var(--font-display);
-    font-size: 12px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
+.sk-cat-dot--exploring {
+    background: #0ea5e9;
 }
 
-.skill-category {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--blue);
-    margin-bottom: 6px;
+html[data-theme="dark"] .sk-cat-dot {
+    background: #ff2020;
 }
 
-.skill-card h3 {
-    font-family: var(--font-display);
-    font-size: 21px;
+html[data-theme="dark"] .sk-cat-dot--exploring {
+    background: #ff806d;
+}
+
+.sk-cat-title {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+    font-size: clamp(18px, 1.8vw, 20px);
     font-weight: 700;
     letter-spacing: -0.02em;
-    color: var(--text);
-    margin-bottom: 10px;
+    color: #171717;
+    margin: 0;
 }
 
-.skill-card p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.7;
-    margin-bottom: 22px;
+html[data-theme="dark"] .sk-cat-title {
+    color: #ffffff;
 }
 
-.skill-topics {
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-    color: var(--text-secondary);
-    font-size: 12.5px;
-    font-weight: 500;
-    line-height: 1.5;
+.sk-cat-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(229, 229, 229, 0.85);
 }
 
-.skill-topic-sep {
-    color: var(--blue);
-    margin: 0 7px;
+html[data-theme="dark"] .sk-cat-line {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.sk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.sk-grid--5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.sk-card {
+    position: relative;
+    border-radius: 24px;
+    background: #ffffff;
+    border: 1px solid rgba(229, 229, 229, 0.78);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out), border-color 300ms var(--ease-out);
+}
+
+.sk-card--compact {
+    padding: 24px 14px;
+}
+
+.sk-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 35%, var(--skill-glow, rgba(59, 130, 246, 0.14)), transparent 72%);
+    opacity: 0;
+    transition: opacity 300ms ease;
+    z-index: 0;
+}
+
+.sk-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.07);
+}
+
+.sk-card:hover::before {
+    opacity: 1;
+}
+
+html[data-theme="dark"] .sk-card {
+    background: #000000;
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] .sk-card::before {
+    background: radial-gradient(circle at 50% 35%, rgba(255, 32, 32, 0.16), transparent 72%);
+}
+
+html[data-theme="dark"] .sk-card:hover {
+    border-color: rgba(255, 32, 32, 0.45);
+    box-shadow: 0 16px 40px rgba(255, 32, 32, 0.14);
+}
+
+.sk-ring-wrap {
+    position: relative;
+    z-index: 1;
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.sk-ring-wrap--compact {
+    width: 86px;
+    height: 86px;
+}
+
+.sk-ring-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.sk-ring-track {
+    stroke: #f1f5f9;
+}
+
+html[data-theme="dark"] .sk-ring-track {
+    stroke: rgba(255, 255, 255, 0.08);
+}
+
+.sk-ring-arc {
+    stroke: var(--skill-color, #3b82f6);
+    stroke-width: 4.5;
+    opacity: 0.88;
+    transition: opacity 300ms ease, stroke-width 300ms ease;
+}
+
+.sk-card:hover .sk-ring-arc {
+    stroke-width: 5;
+    opacity: 1;
+}
+
+html[data-theme="dark"] .sk-ring-arc {
+    stroke: url(#skill-ring-dark-grad);
+    opacity: 0.85;
+}
+
+html[data-theme="dark"] .sk-card:hover .sk-ring-arc {
+    opacity: 1;
+}
+
+.sk-icon-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sk-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--icon-bg, #f5f5f5);
+}
+
+html[data-theme="dark"] .sk-icon-box {
+    background: #141414;
+}
+
+.sk-icon-box--js {
+    border-radius: 8px;
+    background: #facc15;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 6px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+html[data-theme="dark"] .sk-icon-box--js {
+    background: #facc15;
+}
+
+.sk-js-text {
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1;
+    color: #0a0a0a;
+    letter-spacing: -0.04em;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.sk-cpp-text {
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: #4f46e5;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+html[data-theme="dark"] .sk-cpp-text {
+    color: #ff806d;
+}
+
+.sk-github-svg {
+    width: 20px;
+    height: 20px;
+    color: #171717;
+    fill: currentColor;
+}
+
+html[data-theme="dark"] .sk-github-svg {
+    color: #ffffff;
+}
+
+.sk-vscode-cutout {
+    fill: #e8f4fc;
+}
+
+html[data-theme="dark"] .sk-vscode-cutout {
+    fill: #141414;
+}
+
+.sk-backend-svg {
+    color: #0f766e;
+}
+
+html[data-theme="dark"] .sk-backend-svg {
+    color: #2dd4bf;
+}
+
+.sk-name {
+    position: relative;
+    z-index: 1;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
     font-weight: 700;
+    line-height: 1.35;
+    color: #0a0a0a;
+    margin: 0;
+}
+
+.sk-card--compact .sk-name {
+    font-size: 14.5px;
+}
+
+html[data-theme="dark"] .sk-name {
+    color: #ffffff;
+}
+
+.sk-sub {
+    position: relative;
+    z-index: 1;
+    font-size: 12px;
+    color: #737373;
+    margin: 6px 0 0;
+    line-height: 1.45;
+}
+
+html[data-theme="dark"] .sk-sub {
+    color: #b0b0b0;
+}
+
+.sk-sub[lang="am"] {
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+}
+
+@media (max-width: 1024px) {
+    .sk-grid,
+    .sk-grid--5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    #skills.sk-section {
+        padding: 76px 0 96px;
+    }
+
+    .sk-grid,
+    .sk-grid--5 {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
 }
 
 /* PROJECTS */
@@ -4621,9 +4911,7 @@ footer a:hover {
         max-width: 60ch;
     }
 
-    .skills-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+
 
     .projects-heading {
         flex-direction: column;
@@ -4765,14 +5053,7 @@ footer a:hover {
 
 
 
-    .skills-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
 
-    .skill-card {
-        padding: 24px;
-    }
 
     .projects-grid {
         grid-template-columns: 1fr;
@@ -5556,137 +5837,32 @@ footer a:hover {
 
 <!-- SKILLS -->
 
-<section id="skills" class="skills-section" aria-labelledby="skills-title">
+<section id="skills" class="sk-section" data-testid="skills-section" aria-labelledby="skills-title">
 
-    <div class="container">
+    <div class="sk-dark-glow" aria-hidden="true"></div>
 
-        <div class="skills-header">
-            <div class="skills-header-copy">
-                <p class="section-label">02 / TECHNICAL SKILLS</p>
-                <h2 id="skills-title" class="section-title">Technologies I work with.</h2>
-            </div>
+    <!-- Shared SVG gradient for Dark Mode skill rings -->
+    <svg class="sk-svg-defs" aria-hidden="true">
+        <defs>
+            <linearGradient id="skill-ring-dark-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF2020" />
+                <stop offset="55%" stop-color="#FF593D" />
+                <stop offset="100%" stop-color="#FF806D" />
+            </linearGradient>
+        </defs>
+    </svg>
 
-            <p class="section-description">
-                Core languages, libraries, and platforms I use and study as I build web interfaces and structured software.
-            </p>
-        </div>
+    <div class="sk-inner">
+        <div class="sk-dash" aria-hidden="true"></div>
+        <h2 id="skills-title" class="sk-title" lang="en">
+            <span id="skills-title-prefix">Skills &amp;</span>
+            <span class="font-serif-italic" id="skills-title-italic">Tools</span>
+        </h2>
+        <p class="sk-subtitle" id="skills-subtitle" lang="en">
+            Technologies I leverage every day to build modern web solutions from interface to server.
+        </p>
 
-        <div class="skills-grid">
-
-            <article class="skill-card">
-                <div class="skill-card-top">
-                    <span class="skill-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="16 18 22 12 16 6"></polyline>
-                            <polyline points="8 6 2 12 8 18"></polyline>
-                        </svg>
-                    </span>
-                    <span class="skill-index" aria-hidden="true">01</span>
-                </div>
-                <span class="skill-category">Markup</span>
-                <h3>HTML</h3>
-                <p>Building semantic document structure, accessible headings, forms, and organized page layouts for the web.</p>
-                <div class="skill-topics">
-                    <span>Semantic tags</span><span class="skill-topic-sep" aria-hidden="true">·</span><span>Forms</span><span class="skill-topic-sep" aria-hidden="true">·</span><span>Accessibility</span>
-                </div>
-            </article>
-
-            <article class="skill-card">
-                <div class="skill-card-top">
-                    <span class="skill-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                            <rect x="3" y="14" width="18" height="7" rx="1"></rect>
-                        </svg>
-                    </span>
-                    <span class="skill-index" aria-hidden="true">02</span>
-                </div>
-                <span class="skill-category">Styling</span>
-                <h3>CSS</h3>
-                <p>Crafting responsive layouts, typography, spacing systems, color contrast, and visual consistency across screen sizes.</p>
-                <div class="skill-topics">
-                    <span>Flexbox &amp; Grid</span><span class="skill-topic-sep" aria-hidden="true">·</span><span>Responsive</span><span class="skill-topic-sep" aria-hidden="true">·</span><span>Variables</span>
-                </div>
-            </article>
-
-            <article class="skill-card">
-                <div class="skill-card-top">
-                    <span class="skill-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                        </svg>
-                    </span>
-                    <span class="skill-index" aria-hidden="true">03</span>
-                </div>
-                <span class="skill-category">Scripting</span>
-                <h3>JavaScript</h3>
-                <p>Adding client-side interactivity, DOM updates, form validation, and dynamic behavior to browser interfaces.</p>
-                <div class="skill-topics">
-                    <span>DOM</span><span class="skill-topic-sep" aria-hidden="true">·</span><span>Events</span><span class="skill-topic-sep" aria-hidden="true">·</span><span>Form logic</span>
-                </div>
-            </article>
-
-            <article class="skill-card">
-                <div class="skill-card-top">
-                    <span class="skill-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="2"></circle>
-                            <ellipse cx="12" cy="12" rx="10" ry="4"></ellipse>
-                            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"></ellipse>
-                            <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"></ellipse>
-                        </svg>
-                    </span>
-                    <span class="skill-index" aria-hidden="true">04</span>
-                </div>
-                <span class="skill-category">UI Library</span>
-                <h3>React</h3>
-                <p>Building reusable, component-based user interfaces and organizing interactive view state for modern web apps.</p>
-                <div class="skill-topics">
-                    <span>Components</span><span class="skill-topic-sep" aria-hidden="true">·</span><span>Props &amp; state</span><span class="skill-topic-sep" aria-hidden="true">·</span><span>Declarative UI</span>
-                </div>
-            </article>
-
-            <article class="skill-card">
-                <div class="skill-card-top">
-                    <span class="skill-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="4" y="4" width="16" height="16" rx="2"></rect>
-                            <rect x="9" y="9" width="6" height="6"></rect>
-                            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
-                        </svg>
-                    </span>
-                    <span class="skill-index" aria-hidden="true">05</span>
-                </div>
-                <span class="skill-category">Programming</span>
-                <h3>C++</h3>
-                <p>Writing structured programs for logical problem solving, data organization, and core programming fundamentals.</p>
-                <div class="skill-topics">
-                    <span>Arrays</span><span class="skill-topic-sep" aria-hidden="true">·</span><span>Structures</span><span class="skill-topic-sep" aria-hidden="true">·</span><span>Control flow</span>
-                </div>
-            </article>
-
-            <article class="skill-card">
-                <div class="skill-card-top">
-                    <span class="skill-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
-                            <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"></path>
-                            <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"></path>
-                        </svg>
-                    </span>
-                    <span class="skill-index" aria-hidden="true">06</span>
-                </div>
-                <span class="skill-category">Backend &amp; Data</span>
-                <h3>Supabase</h3>
-                <p>Exploring relational data storage, user authentication workflows, and backend integration for web applications.</p>
-                <div class="skill-topics">
-                    <span>Database</span><span class="skill-topic-sep" aria-hidden="true">·</span><span>Auth</span><span class="skill-topic-sep" aria-hidden="true">·</span><span>APIs</span>
-                </div>
-            </article>
-
-        </div>
-
+        <div class="sk-categories" id="skills-categories"></div>
     </div>
 
 </section>
@@ -8099,6 +8275,168 @@ footer a:hover {
 
 <script>
 (function () {
+    const SKILLS_COPY = {
+        en: {
+            prefix: 'Skills & ',
+            italic: 'Tools',
+            subtitle: 'Technologies I leverage every day to build modern web solutions from interface to server.'
+        },
+        am: {
+            prefix: 'ክህሎቶች እና ',
+            italic: 'መሣሪያዎች',
+            subtitle: 'ከፊት ገጽ እስከ ሰርቨር ዘመናዊ የዌብ መፍትሄዎችን ለመገንባት በየቀኑ የምጠቀምባቸው ቴክኖሎጂዎች።'
+        }
+    };
+
+    const SKILL_CATEGORIES = [
+        {
+            id: 'frontend',
+            title: { en: 'Frontend Development', am: 'ፍሮንትኤንድ ልማት' },
+            items: [
+                { id: 'html5', name: 'HTML5', subtitle: { en: 'Modern markup', am: 'ዘመናዊ ማርክአፕ' }, color: '#f97316', glowColor: 'rgba(249, 115, 22, 0.14)', iconBg: '#fff3ed' },
+                { id: 'css3', name: 'CSS3', subtitle: { en: 'Layout & visual styling', am: 'አቀማመጥ እና ቅጥ' }, color: '#3b82f6', glowColor: 'rgba(59, 130, 246, 0.14)', iconBg: '#eff6ff' },
+                { id: 'javascript', name: 'JavaScript', subtitle: { en: 'Interactivity & logic', am: 'መስተጋብር እና ሎጂክ' }, color: '#eab308', glowColor: 'rgba(234, 179, 8, 0.18)', iconBg: '#facc15' },
+                { id: 'responsive-design', name: 'Responsive Web Design', subtitle: { en: 'Mobile-first layouts', am: 'ለሁሉም ስክሪን ተስማሚ' }, color: '#06b6d4', glowColor: 'rgba(6, 182, 212, 0.14)', iconBg: '#ecfeff' },
+                { id: 'semantic-html', name: 'Semantic HTML', subtitle: { en: 'Accessible structure', am: 'ተደራሽ መዋቅር' }, color: '#ea580c', glowColor: 'rgba(234, 88, 12, 0.14)', iconBg: '#fff7ed' }
+            ]
+        },
+        {
+            id: 'programming',
+            title: { en: 'Programming', am: 'ፕሮግራሚንግ' },
+            items: [
+                { id: 'cpp', name: 'C++', subtitle: { en: 'Core problem solving', am: 'ዋና የችግር መፍታት' }, color: '#6366f1', glowColor: 'rgba(99, 102, 241, 0.16)', iconBg: '#eef2ff' },
+                { id: 'arrays-structures', name: 'Arrays and Structures', subtitle: { en: 'Foundational data models', am: 'መሰረታዊ የዳታ መዋቅሮች' }, color: '#8b5cf6', glowColor: 'rgba(139, 92, 246, 0.15)', iconBg: '#f5f3ff' }
+            ]
+        },
+        {
+            id: 'tools',
+            title: { en: 'Development Tools', am: 'የልማት መሣሪያዎች' },
+            items: [
+                { id: 'git', name: 'Git', subtitle: { en: 'Version control', am: 'የኮድ ስሪት ቁጥጥር' }, color: '#f05032', glowColor: 'rgba(240, 80, 50, 0.15)', iconBg: '#fff1ee' },
+                { id: 'github', name: 'GitHub', subtitle: { en: 'Repositories & collab', am: 'ሪፖዚቶሪ እና ትብብር' }, color: '#171717', glowColor: 'rgba(23, 23, 23, 0.1)', iconBg: '#f5f5f5' },
+                { id: 'vscode', name: 'Visual Studio Code', subtitle: { en: 'Primary code editor', am: 'ዋና የኮድ ኤዲተር' }, color: '#007acc', glowColor: 'rgba(0, 122, 204, 0.15)', iconBg: '#e8f4fc' }
+            ]
+        },
+        {
+            id: 'exploring',
+            title: { en: 'Currently Exploring', am: 'በአሁኑ ጊዜ እየተማርኩ ያለሁት' },
+            isExploring: true,
+            items: [
+                { id: 'react', name: 'React', subtitle: { en: 'Component-driven UI', am: 'በክፍሎች የተገነባ UI' }, color: '#0ea5e9', glowColor: 'rgba(14, 165, 233, 0.14)', iconBg: '#f0f9ff' },
+                { id: 'supabase', name: 'Supabase', subtitle: { en: 'Postgres, auth & APIs', am: 'ዳታቤዝ፣ ማረጋገጫ እና API' }, color: '#10b981', glowColor: 'rgba(16, 185, 129, 0.14)', iconBg: '#ecfdf5' },
+                { id: 'backend-dev', name: 'Backend Development', subtitle: { en: 'Servers & data flow', am: 'ሰርቨሮች እና የዳታ ፍሰት' }, color: '#0f766e', glowColor: 'rgba(15, 118, 110, 0.14)', iconBg: '#f0fdfa' }
+            ]
+        }
+    ];
+
+    function getSkillIconMarkup(skill) {
+        switch (skill.id) {
+            case 'html5':
+                return '<div class="sk-icon-box" style="--icon-bg:' + skill.iconBg + '"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M6 3l2 22 8 3 8-3 2-22H6z" fill="#f97316"></path><text x="16" y="21" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="sans-serif">5</text></svg></div>';
+            case 'css3':
+                return '<div class="sk-icon-box" style="--icon-bg:' + skill.iconBg + '"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M6 3l2 22 8 3 8-3 2-22H6z" fill="#3b82f6"></path><text x="16" y="21" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="sans-serif">3</text></svg></div>';
+            case 'javascript':
+                return '<div class="sk-icon-box sk-icon-box--js"><span class="sk-js-text">JS</span></div>';
+            case 'responsive-design':
+                return '<div class="sk-icon-box" style="--icon-bg:' + skill.iconBg + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"></path><path d="M10 19v-3.96 3.15"></path><path d="M7 19h5"></path><rect width="6" height="10" x="16" y="12" rx="2"></rect></svg></div>';
+            case 'semantic-html':
+                return '<div class="sk-icon-box" style="--icon-bg:' + skill.iconBg + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></div>';
+            case 'cpp':
+                return '<div class="sk-icon-box" style="--icon-bg:' + skill.iconBg + '"><span class="sk-cpp-text">C++</span></div>';
+            case 'arrays-structures':
+                return '<div class="sk-icon-box" style="--icon-bg:' + skill.iconBg + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg></div>';
+            case 'git':
+                return '<div class="sk-icon-box" style="--icon-bg:' + skill.iconBg + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#f05032" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg></div>';
+            case 'github':
+                return '<div class="sk-icon-box" style="--icon-bg:' + skill.iconBg + '"><svg viewBox="0 0 24 24" class="sk-github-svg" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .3.21.67.8.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"></path></svg></div>';
+            case 'vscode':
+                return '<div class="sk-icon-box" style="--icon-bg:' + skill.iconBg + '"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M23.5 4.2 12.2 14.7 6.8 10.5 4.5 11.8v8.4l2.3 1.3 5.4-4.2 11.3 10.5L27.5 26V6l-4-1.8z" fill="#007acc"></path><path d="M23.5 11.2 16 16l7.5 4.8V11.2z" class="sk-vscode-cutout"></path></svg></div>';
+            case 'react':
+                return '<div class="sk-icon-box" style="--icon-bg:' + skill.iconBg + '"><svg viewBox="0 0 32 32" width="24" height="24" fill="none" stroke="#0ea5e9" stroke-width="1.8" aria-hidden="true"><circle cx="16" cy="16" r="2.2" fill="#0ea5e9"></circle><ellipse cx="16" cy="16" rx="11" ry="4.4"></ellipse><ellipse cx="16" cy="16" rx="11" ry="4.4" transform="rotate(60 16 16)"></ellipse><ellipse cx="16" cy="16" rx="11" ry="4.4" transform="rotate(120 16 16)"></ellipse></svg></div>';
+            case 'supabase':
+                return '<div class="sk-icon-box" style="--icon-bg:' + skill.iconBg + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="rgba(16,185,129,0.25)" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg></div>';
+            default:
+                return '<div class="sk-icon-box" style="--icon-bg:' + skill.iconBg + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sk-backend-svg" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect><rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect><line x1="6" x2="6.01" y1="6" y2="6"></line><line x1="6" x2="6.01" y1="18" y2="18"></line></svg></div>';
+        }
+    }
+
+    const container = document.getElementById('skills-categories');
+    if (!container) return;
+
+    const html = SKILL_CATEGORIES.map(function (category) {
+        const compact = category.items.length === 5;
+        const gridClass = compact ? 'sk-grid sk-grid--5' : 'sk-grid';
+        const dotClass = category.isExploring ? 'sk-cat-dot sk-cat-dot--exploring' : 'sk-cat-dot';
+        const dashAttr = category.isExploring ? ' stroke-dasharray="10 7"' : '';
+        const cards = category.items.map(function (skill) {
+            return (
+                '<div class="sk-card' + (compact ? ' sk-card--compact' : '') + '" style="--skill-color:' + skill.color + ';--skill-glow:' + skill.glowColor + '">' +
+                    '<div class="sk-ring-wrap' + (compact ? ' sk-ring-wrap--compact' : '') + '">' +
+                        '<svg viewBox="0 0 92 92" class="sk-ring-svg" aria-hidden="true">' +
+                            '<circle class="sk-ring-track" cx="46" cy="46" r="37" fill="none" stroke-width="4.5"></circle>' +
+                            '<circle class="sk-ring-arc" cx="46" cy="46" r="37" fill="none" stroke-linecap="round"' + dashAttr + '></circle>' +
+                        '</svg>' +
+                        '<div class="sk-icon-overlay">' + getSkillIconMarkup(skill) + '</div>' +
+                    '</div>' +
+                    '<h4 class="sk-name">' + skill.name + '</h4>' +
+                    '<p class="sk-sub" data-skill-sub="' + skill.id + '" lang="en">' + skill.subtitle.en + '</p>' +
+                '</div>'
+            );
+        }).join('');
+
+        return (
+            '<div class="sk-category" data-testid="skill-category-' + category.id + '">' +
+                '<div class="sk-cat-head">' +
+                    '<span class="' + dotClass + '" aria-hidden="true"></span>' +
+                    '<h3 class="sk-cat-title" data-skill-cat="' + category.id + '" lang="en">' + category.title.en + '</h3>' +
+                    '<div class="sk-cat-line" aria-hidden="true"></div>' +
+                '</div>' +
+                '<div class="' + gridClass + '">' + cards + '</div>' +
+            '</div>'
+        );
+    }).join('');
+
+    container.innerHTML = html;
+
+    function applySkillsLang(lang) {
+        const l = lang === 'am' ? 'am' : 'en';
+        const copy = SKILLS_COPY[l];
+        const titleEl = document.getElementById('skills-title');
+        const prefixEl = document.getElementById('skills-title-prefix');
+        const italicEl = document.getElementById('skills-title-italic');
+        const subEl = document.getElementById('skills-subtitle');
+        if (titleEl) titleEl.setAttribute('lang', l);
+        if (prefixEl) prefixEl.textContent = copy.prefix;
+        if (italicEl) italicEl.textContent = copy.italic;
+        if (subEl) {
+            subEl.setAttribute('lang', l);
+            subEl.textContent = copy.subtitle;
+        }
+        SKILL_CATEGORIES.forEach(function (cat) {
+            const catEl = container.querySelector('[data-skill-cat="' + cat.id + '"]');
+            if (catEl) {
+                catEl.setAttribute('lang', l);
+                catEl.textContent = cat.title[l];
+            }
+            cat.items.forEach(function (skill) {
+                const sub = container.querySelector('[data-skill-sub="' + skill.id + '"]');
+                if (sub) {
+                    sub.setAttribute('lang', l);
+                    sub.textContent = skill.subtitle[l];
+                }
+            });
+        });
+    }
+
+    window.addEventListener('portfolio:langchange', function (e) {
+        applySkillsLang(e && e.detail ? e.detail : 'en');
+    });
+    applySkillsLang(window.__portfolioLang || 'en');
+})();
+</script>
+
+<script>
+(function () {
     // Progressive-enhancement IntersectionObserver scroll reveals
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (motionQuery.matches || !('IntersectionObserver' in window)) return;
@@ -8153,9 +8491,15 @@ footer a:hover {
     targets.push(mark(document.querySelector('.about-spec-card'), 'reveal-up', 210));
     targets.push(mark(document.querySelector('.dev-badge-zone'), 'reveal-scale', 110));
 
-    // Skills cards staggered
-    document.querySelectorAll('.skills-grid .skill-card').forEach(function (el, i) {
-        targets.push(mark(el, 'reveal-scale', i * 65));
+    // Skills headings & cards staggered
+    targets.push(mark(document.querySelector('.sk-dash'), 'reveal-label', 0));
+    targets.push(mark(document.querySelector('.sk-title'), 'reveal-up', 50));
+    targets.push(mark(document.querySelector('.sk-subtitle'), 'reveal-desc', 110));
+    document.querySelectorAll('.sk-category').forEach(function (cat) {
+        targets.push(mark(cat.querySelector('.sk-cat-head'), 'reveal-up', 40));
+        cat.querySelectorAll('.sk-card').forEach(function (card, i) {
+            targets.push(mark(card, 'reveal-scale', i * 55));
+        });
     });
 
     // Projects flagship case studies & secondary strip staggered
