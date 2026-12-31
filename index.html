@@ -2509,1584 +2509,732 @@ html[data-theme="dark"] .sk-sub {
     }
 }
 
-/* PROJECTS */
+/* PROJECTS — 2x2 FILTERABLE SHOWCASE + DETAILS-ONLY LIGHTBOX DIALOG */
 
-#projects {
+#projects.pj-section {
     position: relative;
-    background:
-        radial-gradient(ellipse 62% 44% at 50% 94%, rgba(255, 255, 255, 0.047) 0%, transparent 70%);
-}
-
-.projects-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 32px;
-    margin-bottom: 44px;
-}
-
-.projects-heading-copy {
-    max-width: 560px;
-}
-
-.projects-heading .section-title {
-    margin-bottom: 0;
-}
-
-.projects-heading .section-description {
-    max-width: 44ch;
-    font-size: 15px;
-    line-height: 1.7;
-}
-
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-}
-
-.project-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
-}
-
-.project-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--border-accent);
-}
-
-.project-visual {
-    height: 236px;
-    background:
-        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.084), transparent 68%),
-        linear-gradient(180deg, #111116 0%, #08080c 100%);
-    border-bottom: 1px solid var(--border);
-    padding: 24px 28px 0;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.preview-window {
     width: 100%;
-    height: 100%;
-    background: #08080c;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-bottom: none;
-    border-radius: 10px 10px 0 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    transition: transform 260ms var(--ease-out);
+    background: #f3f3f1;
+    color: #171717;
+    padding: 96px 0 128px;
 }
 
-@media (hover: hover) {
-    .project-card:hover .preview-window {
-        transform: translateY(-4px);
-    }
+html[data-theme="dark"] #projects.pj-section {
+    background: #000000;
+    color: #ffffff;
 }
 
-.preview-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 9px 14px;
-    background: rgba(255, 255, 255, 0.025);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--muted);
-    letter-spacing: 0.02em;
+.pj-inner {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
 }
 
-.preview-bar-label {
-    color: var(--text-secondary);
-    font-family: var(--font-body);
-}
-
-.preview-bar-meta {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 10.5px;
-    color: var(--placeholder);
-}
-
-.preview-body {
-    flex: 1;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-/* Preview 01: Semantic HTML wireframe */
-.preview-html-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.preview-html-brand {
-    width: 64px;
-    height: 8px;
-    border-radius: 3px;
-    background: var(--text-secondary);
-    opacity: 0.85;
-}
-
-.preview-html-nav {
-    display: flex;
-    gap: 8px;
-}
-
-.preview-html-nav span {
-    width: 24px;
-    height: 5px;
-    border-radius: 2px;
-    background: rgba(161, 161, 170, 0.45);
-}
-
-.preview-html-cols {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 1.35fr 0.65fr;
-    gap: 12px;
-}
-
-.preview-html-main,
-.preview-html-aside {
-    padding: 12px;
-    border-radius: 6px;
-    background: rgba(22, 22, 25, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.preview-tag {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 9.5px;
-    color: var(--blue);
-    margin-bottom: 2px;
-}
-
-.preview-line {
-    height: 6px;
-    border-radius: 3px;
-    background: rgba(244, 244, 245, 0.24);
-}
-
-.preview-line.is-title {
-    width: 72%;
-    height: 9px;
-    background: rgba(244, 246, 250, 0.72);
-}
-
-.preview-line.is-short {
-    width: 56%;
-}
-
-.preview-line.is-med {
-    width: 84%;
-}
-
-.preview-line.is-muted {
-    background: rgba(161, 161, 170, 0.22);
-}
-
-/* Preview 02: Personal Portfolio mini hero */
-.preview-portfolio-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.preview-portfolio-logo {
-    font-family: var(--font-display);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text);
-}
-
-.preview-portfolio-logo span {
-    color: var(--blue);
-}
-
-.preview-portfolio-links {
-    display: flex;
-    gap: 10px;
-}
-
-.preview-portfolio-links span {
-    width: 22px;
-    height: 4px;
-    border-radius: 2px;
-    background: rgba(161, 161, 170, 0.45);
-}
-
-.preview-portfolio-links span.is-on {
-    background: var(--blue);
-}
-
-.preview-portfolio-hero {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: 16px;
-    align-items: center;
-}
-
-.preview-portfolio-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.preview-portfolio-headline {
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    color: var(--text);
-}
-
-.preview-portfolio-headline span {
-    color: var(--blue);
-}
-
-.preview-portfolio-actions {
-    display: flex;
-    gap: 7px;
-    margin-top: 6px;
-}
-
-.preview-btn-primary {
-    width: 58px;
-    height: 18px;
-    border-radius: 4px;
-    background: var(--blue);
-}
-
-.preview-btn-secondary {
-    width: 46px;
-    height: 18px;
-    border-radius: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.preview-portfolio-card {
-    height: 106px;
-    border-radius: 8px;
-    background:
-        radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.108), transparent 62%),
-        linear-gradient(155deg, #18181d, #121216);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-display);
-    font-size: 24px;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    color: var(--blue);
-}
-
-/* Preview 03: C++ Console Payroll output */
-.preview-console-body {
-    flex: 1;
-    padding: 15px 16px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 11px;
-    line-height: 1.55;
-    color: var(--text-secondary);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.preview-code-line {
-    color: var(--muted);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-.preview-code-line strong {
-    color: var(--blue);
-    font-weight: 600;
-}
-
-.preview-table {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding-top: 8px;
-    gap: 5px;
-    font-variant-numeric: tabular-nums;
-}
-
-.preview-table-row {
-    display: grid;
-    grid-template-columns: 1.3fr 0.65fr 0.75fr;
-    gap: 8px;
-    font-size: 10.5px;
-    align-items: center;
-}
-
-.preview-table-row span:not(:first-child) {
-    text-align: right;
-}
-
-.preview-table-row.is-head {
-    color: var(--placeholder);
-    font-size: 9.5px;
-    padding-bottom: 4px;
-    border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
-}
-
-.preview-table-row .val-accent {
-    color: #d4d4d8;
-    font-weight: 600;
-}
-
-/* Preview 04: Next builds stack blueprint */
-.preview-roadmap-body {
-    flex: 1;
-    padding: 14px 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 9px;
-}
-
-.preview-roadmap-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 12px;
-    border-radius: 6px;
-    background: rgba(22, 22, 25, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.preview-roadmap-name {
-    font-family: var(--font-display);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text);
-}
-
-.preview-roadmap-role {
-    font-size: 11px;
-    color: var(--blue);
-    font-weight: 500;
-    white-space: nowrap;
-}
-
-/* Card content */
-.project-info {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    padding: 26px 28px 28px;
-}
-
-.project-meta-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 10px;
-}
-
-.project-category {
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.project-index {
-    font-family: var(--font-display);
-    font-size: 12px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
-}
-
-.project-info h3 {
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    margin-bottom: 10px;
-}
-
-.project-info p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.72;
-    margin-bottom: 22px;
-}
-
-.project-footer {
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px 16px;
-}
-
-.project-tech-list {
+.pj-header {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    color: var(--text-secondary);
-    font-size: 12.5px;
-    font-weight: 500;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 48px;
 }
 
-.project-tech + .project-tech::before {
-    content: "·";
-    color: var(--blue);
-    margin: 0 7px;
-    font-weight: 700;
+.pj-dash {
+    width: 32px;
+    height: 2px;
+    background: #d4d4d4;
+    margin-bottom: 20px;
 }
 
-.project-link {
+html[data-theme="dark"] .pj-dash {
+    background: #ff2020;
+    box-shadow: 0 0 10px rgba(255, 32, 32, 0.6);
+}
+
+.pj-title {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+    font-size: clamp(34px, 4.4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: #0a0a0a;
+    margin: 0;
+}
+
+html[data-theme="dark"] .pj-title {
+    color: #ffffff;
+}
+
+.pj-title[lang="am"] {
+    font-family: 'Noto Serif Ethiopic', 'Noto Sans Ethiopic', serif;
+    letter-spacing: 0;
+}
+
+.pj-view-all {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    font-size: 13px;
+    gap: 12px;
+    padding: 6px 6px 6px 20px;
+    border-radius: 999px;
+    border: none;
+    background: #141414;
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 12px;
     font-weight: 600;
-    color: var(--blue);
+    cursor: pointer;
     white-space: nowrap;
-    transition: color var(--transition-fast);
+    flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
 }
 
-.project-link:hover {
-    color: #d4d4d8;
-    text-decoration: underline;
-    text-underline-offset: 3px;
+.pj-view-all:hover {
+    background: #262626;
 }
 
-.project-link-note {
-    font-size: 12.5px;
-    color: var(--placeholder);
+html[data-theme="dark"] .pj-view-all {
+    background: #0a0a0a;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: none;
+}
+
+html[data-theme="dark"] .pj-view-all:hover {
+    background: #141414;
+    border-color: rgba(255, 32, 32, 0.5);
+    box-shadow: 0 0 22px rgba(255, 32, 32, 0.25);
+}
+
+.pj-view-all-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #0a0a0c;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 220ms ease, color 220ms ease;
+}
+
+.pj-view-all:hover .pj-view-all-circle {
+    background: #60a5fa;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .pj-view-all-circle {
+    background: linear-gradient(90deg, #ff2020 0%, #ff593d 100%);
+    color: #ffffff;
+}
+
+.pj-view-all-circle svg {
+    width: 14px;
+    height: 14px;
+}
+
+.pj-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 32px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+}
+
+.pj-filters::-webkit-scrollbar {
+    display: none;
+}
+
+.pj-filter-btn {
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(255, 255, 255, 0.8);
+    color: #525252;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
     white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 
-/* INTERACTIVE PROJECT CASE STUDIES */
+.pj-filter-btn:hover {
+    background: #ffffff;
+    color: #171717;
+}
 
-.case-study-grid {
+.pj-filter-btn.is-active {
+    background: #171717;
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .pj-filter-btn {
+    background: #0a0a0a;
+    color: #b0b0b0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme="dark"] .pj-filter-btn:hover {
+    color: #ffffff;
+    border-color: rgba(255, 32, 32, 0.4);
+}
+
+html[data-theme="dark"] .pj-filter-btn.is-active {
+    background: linear-gradient(90deg, #ff2020 0%, #ff593d 55%, #ff806d 100%);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 0 16px rgba(255, 32, 32, 0.3);
+}
+
+.pj-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px;
 }
 
-.case-study-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    background:
-        linear-gradient(180deg, rgba(26, 26, 29, 0.42) 0%, rgba(22, 22, 25, 0.96) 100%),
-        var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    cursor: pointer;
-    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24);
-    transition: transform 320ms var(--ease-out), border-color 260ms var(--ease-out), box-shadow 320ms var(--ease-out);
-}
-
-.case-study-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(520px circle at 50% 0%, rgba(255, 255, 255, 0.072), transparent 60%);
-    opacity: 0;
-    transition: opacity 320ms var(--ease-out);
-    z-index: 1;
-}
-
-@media (hover: hover) {
-    .case-study-card:hover {
-        transform: translateY(-6px);
-        border-color: var(--border-accent);
-        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.096);
-    }
-
-    .case-study-card:hover::before {
-        opacity: 1;
-    }
-}
-
-.case-study-card:focus-within {
-    border-color: var(--border-accent);
-    box-shadow: 0 0 0 3px var(--blue-ring);
-}
-
-.case-study-media {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 11;
-    overflow: hidden;
-    border-bottom: 1px solid var(--border);
-    background:
-        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.108), transparent 68%),
-        linear-gradient(180deg, #121217 0%, #08080c 100%);
-}
-
-.case-study-media-btn {
-    display: block;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-
-.case-study-media-btn:focus-visible {
-    outline: none;
-}
-
-/* Browser-framed real screenshot preview */
-.cs-browser-stage {
-    width: 100%;
-    height: 100%;
-    padding: 16px 18px 0;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-}
-
-.cs-browser-frame {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    border-radius: 12px 12px 0 0;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-bottom: none;
-    background: #08080c;
-    overflow: hidden;
-    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.35);
-    transition: transform 420ms var(--ease-out);
-}
-
-@media (hover: hover) {
-    .case-study-card:hover .cs-browser-frame {
-        transform: translateY(-4px);
-    }
-}
-
-.cs-frame-chrome {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 9px 14px;
-    background: rgba(255, 255, 255, 0.035);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 11px;
-    color: var(--muted);
-    flex-shrink: 0;
-}
-
-.cs-frame-dots {
-    display: inline-flex;
-    gap: 5px;
-    flex-shrink: 0;
-}
-
-.cs-frame-dots span {
-    width: 7px;
-    height: 7px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.18);
-}
-
-.cs-frame-title {
-    color: var(--text-secondary);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.cs-frame-badge {
-    font-family: var(--font-body);
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    color: #d4d4d8;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.072);
-    border: 1px solid rgba(255, 255, 255, 0.218);
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.cs-frame-badge.is-live {
-    color: #8ee0b5;
-    background: rgba(52, 211, 153, 0.1);
-    border-color: rgba(52, 211, 153, 0.28);
-}
-
-.cs-screenshot-wrap {
-    position: relative;
-    flex: 1;
-    overflow: hidden;
-    background: #08080c;
-}
-
-.cs-screenshot-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    display: block;
-    transition: transform 520ms var(--ease-out);
-}
-
-@media (hover: hover) {
-    .case-study-card:hover .cs-screenshot-img {
-        transform: scale(1.04);
-    }
-}
-
-.cs-screenshot-fallback {
-    display: none;
-    height: 100%;
+.pj-card {
+    background: #ffffff;
+    border-radius: 28px;
     padding: 20px;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    text-align: center;
-    color: var(--text-secondary);
-    background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.108), transparent 65%), #0b0708;
-}
-
-.cs-screenshot-wrap.is-fallback .cs-screenshot-img {
-    display: none;
-}
-
-.cs-screenshot-wrap.is-fallback .cs-screenshot-fallback {
-    display: flex;
-}
-
-/* C++ conceptual architecture / console workflow preview */
-.cs-cpp-canvas {
-    flex: 1;
-    padding: 14px 14px 16px;
+    border: 1px solid rgba(229, 229, 229, 0.78);
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    gap: 10px;
-    background:
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.084), transparent 55%),
-        #0a0a0e;
-    background-size: 26px 26px, 26px 26px, auto, auto;
-    transition: transform 520ms var(--ease-out);
-}
-
-@media (hover: hover) {
-    .case-study-card:hover .cs-cpp-canvas {
-        transform: scale(1.02);
-    }
-}
-
-.cs-cpp-struct {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 11.5px;
-    line-height: 1.55;
-    color: var(--text-secondary);
-    padding: 11px 13px;
-    border-radius: 8px;
-    background: rgba(22, 22, 25, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    overflow: hidden;
-}
-
-.cs-code-kw {
-    color: #d4d4d8;
-    font-weight: 600;
-}
-
-.cs-code-type {
-    color: #e4e4e7;
-}
-
-.cs-code-cmt {
-    color: var(--placeholder);
-}
-
-.cs-cpp-modules {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-}
-
-.cs-cpp-module {
-    padding: 9px 11px;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.07);
-    background: rgba(22, 22, 25, 0.85);
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    transition: border-color 260ms var(--ease-out), background-color 260ms var(--ease-out);
-}
-
-@media (hover: hover) {
-    .case-study-card:hover .cs-cpp-module {
-        border-color: rgba(255, 255, 255, 0.218);
-        background: rgba(26, 26, 29, 0.92);
-    }
-}
-
-.cs-cpp-module-num {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 10px;
-    color: var(--blue);
-    font-variant-numeric: tabular-nums;
-}
-
-.cs-cpp-module-name {
-    font-family: var(--font-display);
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text);
-}
-
-.cs-media-caption-chip {
-    position: absolute;
-    left: 14px;
-    bottom: 12px;
-    z-index: 2;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(11, 11, 14, 0.84);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--text-secondary);
-    pointer-events: none;
-}
-
-.case-study-body {
-    position: relative;
-    z-index: 2;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    padding: 28px 30px 28px;
-}
-
-.case-study-meta {
-    display: flex;
-    align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 12px;
+    cursor: pointer;
+    transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out), border-color 300ms var(--ease-out);
 }
 
-.case-study-category {
-    color: var(--blue);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+.pj-card:hover {
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
 }
 
-.case-study-index {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--placeholder);
-    font-variant-numeric: tabular-nums;
+html[data-theme="dark"] .pj-card {
+    background: #0a0a0a;
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: none;
 }
 
-.case-study-title {
-    font-family: var(--font-display);
-    font-size: clamp(1.38rem, 2vw, 1.65rem);
-    font-weight: 700;
-    line-height: 1.22;
-    letter-spacing: -0.025em;
-    color: var(--text);
-    margin-bottom: 10px;
+html[data-theme="dark"] .pj-card:hover {
+    border-color: rgba(255, 32, 32, 0.45);
+    box-shadow: 0 18px 45px rgba(255, 32, 32, 0.12);
 }
 
-.case-study-desc {
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.68;
+.pj-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #eef2f6;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
     margin-bottom: 20px;
 }
 
-.case-study-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 24px;
+html[data-theme="dark"] .pj-media {
+    background: #121216;
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: none;
 }
 
-.case-study-tag {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 11px;
+.pj-media-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 360ms var(--ease-out);
+}
+
+.pj-card:hover .pj-media-img {
+    transform: scale(1.012);
+}
+
+.pj-media-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 6px 12px;
     border-radius: 999px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--text-secondary);
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    transition: border-color var(--transition-fast), color var(--transition-fast);
+    background: rgba(10, 10, 12, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    opacity: 0;
+    transform: translateY(4px);
+    pointer-events: none;
+    transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
 }
 
-@media (hover: hover) {
-    .case-study-card:hover .case-study-tag {
-        border-color: rgba(255, 255, 255, 0.218);
-        color: var(--text);
+.pj-card:hover .pj-media-hint,
+.pj-dialog-media:hover .pj-media-hint {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (hover: none) {
+    .pj-media-hint {
+        display: none;
     }
 }
 
-.case-study-footer {
-    margin-top: auto;
-    padding-top: 18px;
-    border-top: 1px solid var(--border);
+.pj-fallback {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #f1f5f9 0%, #eff6ff 50%, #e2e8f0 100%);
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    padding: 24px;
+    text-align: center;
+    transition: transform 500ms var(--ease-out);
 }
 
-.case-study-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    border-radius: var(--radius-sm);
-    border: 1px solid rgba(255, 255, 255, 0.328);
-    background: rgba(255, 255, 255, 0.072);
-    color: #f5f5f7;
-    font-family: var(--font-body);
-    font-size: 13.5px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), color 220ms var(--ease-out), transform 220ms var(--ease-out);
+.pj-card:hover .pj-fallback {
+    transform: scale(1.02);
 }
 
-.case-study-cta-arrow {
-    display: inline-block;
-    transition: transform 220ms var(--ease-out);
+html[data-theme="dark"] .pj-fallback {
+    background: linear-gradient(135deg, #161616 0%, #1f1212 50%, #0f0f0f 100%);
 }
 
-.case-study-cta:hover,
-.case-study-card:hover .case-study-cta {
-    background: var(--blue);
-    border-color: var(--blue);
-    color: #08080c;
-}
-
-.case-study-card:hover .case-study-cta-arrow,
-.case-study-cta:hover .case-study-cta-arrow {
-    transform: translateX(3px);
-}
-
-.case-study-cta:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: 3px;
-}
-
-.case-study-ext {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--muted);
-    transition: color var(--transition-fast);
-}
-
-.case-study-ext:hover {
-    color: var(--text);
-}
-
-/* Secondary compact archive / upcoming row */
-.projects-archive-row {
-    margin-top: 24px;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.project-mini-card {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 22px 24px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border);
-    background: rgba(22, 22, 25, 0.56);
-    transition: border-color var(--transition-fast), background-color var(--transition-fast);
-}
-
-.project-mini-card:hover {
-    border-color: var(--border-strong);
-    background: rgba(22, 22, 25, 0.85);
-}
-
-.project-mini-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--blue);
-    margin-bottom: 4px;
-}
-
-.project-mini-title {
-    font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 4px;
-}
-
-.project-mini-desc {
-    font-size: 13.5px;
-    line-height: 1.55;
-    color: var(--muted);
-    max-width: 44ch;
-}
-
-.project-mini-action {
-    flex-shrink: 0;
-    align-self: center;
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--placeholder);
-    white-space: nowrap;
-}
-
-.project-mini-action a {
-    color: var(--blue);
-    font-weight: 600;
-}
-
-.project-mini-action a:hover {
-    color: #d4d4d8;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-/* PROJECT CASE STUDY MODAL */
-
-.pdm-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 540;
+.pj-fallback-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #2563eb;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 24px;
-    background: rgba(8, 8, 11, 0.86);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    opacity: 0;
-    transition: opacity 260ms var(--ease-out);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.pdm-backdrop[hidden] {
-    display: none;
+html[data-theme="dark"] .pj-fallback-icon {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ff593d;
 }
 
-.pdm-backdrop.is-open {
-    opacity: 1;
+.pj-fallback-icon svg {
+    width: 24px;
+    height: 24px;
 }
 
-.pdm-dialog {
-    position: relative;
-    width: 100%;
-    max-width: 980px;
-    max-height: 90vh;
+.pj-fallback-label {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #262626;
+    max-width: 20rem;
+    line-height: 1.4;
+}
+
+html[data-theme="dark"] .pj-fallback-label {
+    color: #e5e5e5;
+}
+
+.pj-tags {
     display: flex;
-    flex-direction: column;
-    border-radius: 20px;
-    border: 1px solid var(--border-strong);
-    background: #08080c;
-    box-shadow: 0 40px 110px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.048);
-    overflow: hidden;
-    transform: translateY(22px) scale(0.975);
-    opacity: 0;
-    transition: transform 320ms var(--ease-out), opacity 260ms var(--ease-out);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #255673;
 }
 
-.pdm-backdrop.is-open .pdm-dialog {
-    transform: translateY(0) scale(1);
-    opacity: 1;
+html[data-theme="dark"] .pj-tags {
+    color: #ff9e8e;
 }
 
-.pdm-topbar {
-    position: sticky;
-    top: 0;
-    z-index: 4;
+.pj-tag-dot {
+    color: #a3a3a3;
+}
+
+html[data-theme="dark"] .pj-tag-dot {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.pj-card-foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 16px 24px;
-    background: rgba(16, 16, 19, 0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
-    flex-shrink: 0;
+    padding-top: 4px;
 }
 
-.pdm-topbar-meta {
+.pj-card-title {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+    font-size: 18.5px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: #0a0a0a;
+    text-wrap: balance;
+    margin: 0;
+    transition: color 220ms ease;
+}
+
+.pj-card:hover .pj-card-title {
+    color: #2563eb;
+}
+
+html[data-theme="dark"] .pj-card-title {
+    color: #ffffff;
+}
+
+html[data-theme="dark"] .pj-card:hover .pj-card-title {
+    color: #ff593d;
+}
+
+.pj-arrow-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: none;
+    background: #141414;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color 280ms var(--ease-out), box-shadow 280ms var(--ease-out);
+}
+
+.pj-card:hover .pj-arrow-btn {
+    background: #0284c7;
+}
+
+html[data-theme="dark"] .pj-card:hover .pj-arrow-btn {
+    background: #ff2020;
+    box-shadow: 0 0 16px rgba(255, 32, 32, 0.45);
+}
+
+.pj-arrow-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.pj-arrow-upright {
+    display: none;
+}
+
+.pj-card:hover .pj-arrow-right {
+    display: none;
+}
+
+.pj-card:hover .pj-arrow-upright {
+    display: block;
+}
+
+/* Details-Only Project Lightbox Dialog */
+@keyframes pjDialogIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.pj-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 540;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 12.5px;
-    color: var(--muted);
+    justify-content: center;
+    padding: 16px;
 }
 
-.pdm-topbar-cat {
-    color: var(--blue);
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+.pj-dialog-backdrop[hidden] {
+    display: none;
 }
 
-.pdm-topbar-counter {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+.pj-dialog-panel {
+    background: #ffffff;
+    color: #171717;
+    border-radius: 24px;
+    max-width: 960px;
+    width: 100%;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    padding: 28px 32px;
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.38);
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    animation: pjDialogIn 200ms var(--ease-out);
+}
+
+html[data-theme="dark"] .pj-dialog-panel {
+    background: #0a0a0a;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.pj-dialog-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.pj-dialog-sub {
     font-size: 12px;
-    color: var(--placeholder);
-    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #2563eb;
+    margin-bottom: 4px;
 }
 
-.pdm-close {
-    width: 38px;
-    height: 38px;
+html[data-theme="dark"] .pj-dialog-sub {
+    color: #ff593d;
+}
+
+.pj-dialog-title {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+    font-size: clamp(20px, 2.5vw, 24px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: #0a0a0a;
+    margin: 0;
+}
+
+html[data-theme="dark"] .pj-dialog-title {
+    color: #ffffff;
+}
+
+.pj-dialog-close {
+    width: 36px;
+    height: 36px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(22, 22, 25, 0.9);
-    color: var(--text);
+    border: none;
+    background: #f5f5f5;
+    color: #404040;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    flex-shrink: 0;
+    transition: background-color 180ms ease;
 }
 
-.pdm-close:hover,
-.pdm-close:focus-visible {
-    background: #1f1f25;
-    border-color: var(--blue);
-    transform: rotate(90deg);
-    outline: none;
+.pj-dialog-close:hover {
+    background: #e5e5e5;
 }
 
-.pdm-scroll {
-    flex: 1;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: 32px 32px 28px;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(161, 161, 170, 0.34) rgba(11, 11, 14, 0.4);
+html[data-theme="dark"] .pj-dialog-close {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
 }
 
-.pdm-scroll::-webkit-scrollbar,
-.pdm-code-panel::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+html[data-theme="dark"] .pj-dialog-close:hover {
+    background: rgba(255, 255, 255, 0.2);
 }
 
-.pdm-scroll::-webkit-scrollbar-track,
-.pdm-code-panel::-webkit-scrollbar-track {
-    background: rgba(11, 11, 14, 0.45);
+.pj-dialog-close svg {
+    width: 16px;
+    height: 16px;
 }
 
-.pdm-scroll::-webkit-scrollbar-thumb,
-.pdm-code-panel::-webkit-scrollbar-thumb {
-    background: rgba(161, 161, 170, 0.32);
-    border-radius: 999px;
-}
-
-.pdm-scroll::-webkit-scrollbar-thumb:hover,
-.pdm-code-panel::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.429);
-}
-
-.pdm-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-    margin-bottom: 26px;
-}
-
-.pdm-header-copy {
-    max-width: 60ch;
-}
-
-.pdm-title {
-    font-family: var(--font-display);
-    font-size: clamp(1.75rem, 3.2vw, 2.35rem);
-    font-weight: 700;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-    color: var(--text);
-    margin-bottom: 10px;
-}
-
-.pdm-subtitle {
-    font-size: 16px;
-    line-height: 1.65;
-    color: var(--text-secondary);
-}
-
-.pdm-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-}
-
-.pdm-link-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 10px 16px;
-    border-radius: var(--radius-sm);
-    font-size: 13.5px;
-    font-weight: 600;
-    border: 1px solid var(--border-strong);
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text);
-    transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
-}
-
-.pdm-link-btn:hover {
-    border-color: var(--blue);
-    background: rgba(255, 255, 255, 0.084);
-    transform: translateY(-1px);
-}
-
-.pdm-link-btn.is-primary {
-    background: var(--blue);
-    border-color: var(--blue);
-    color: #08080c;
-}
-
-.pdm-link-btn.is-primary:hover {
-    background: var(--blue-hover);
-    border-color: var(--blue-hover);
-}
-
-.pdm-link-note {
-    display: inline-flex;
-    align-items: center;
-    padding: 8px 13px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    color: var(--muted);
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border);
-}
-
-.pdm-showcase {
-    margin-bottom: 32px;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border);
-    background: #0a0a0e;
-    overflow: hidden;
-}
-
-.pdm-shot-img {
+.pj-dialog-media {
+    position: relative;
     width: 100%;
-    max-height: 460px;
-    object-fit: cover;
-    object-position: center top;
-    display: block;
-}
-
-.pdm-shot-caption {
-    padding: 12px 18px;
+    max-height: 62vh;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #eef2f6;
+    border: 1px solid rgba(15, 23, 42, 0.1);
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-size: 12.5px;
-    color: var(--muted);
-    border-top: 1px solid var(--border);
-    background: rgba(22, 22, 25, 0.72);
+    justify-content: center;
+    margin-bottom: 22px;
+    cursor: zoom-in;
 }
 
-/* Interactive workflow module preview inside modal (Project 1) */
-.pdm-workflow-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 14px 18px;
-    background: rgba(22, 22, 25, 0.85);
-    border-bottom: 1px solid var(--border);
+.pj-dialog-media .pj-media-img {
+    width: 100%;
+    height: auto;
+    max-height: 62vh;
+    object-fit: contain;
+    background: #eef2f6;
 }
 
-.pdm-tab {
-    padding: 7px 13px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--muted);
-    font-family: var(--font-body);
-    font-size: 12.5px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+html[data-theme="dark"] .pj-dialog-media,
+html[data-theme="dark"] .pj-dialog-media .pj-media-img {
+    background: #121216;
+    border-color: rgba(255, 255, 255, 0.12);
 }
 
-.pdm-tab:hover {
-    color: var(--text);
-    border-color: var(--border-strong);
+.pj-dialog-desc {
+    color: #3f3f46;
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 0 0 24px;
 }
 
-.pdm-tab.is-active {
-    background: rgba(255, 255, 255, 0.096);
-    border-color: var(--border-accent);
-    color: #f5f5f7;
-}
-
-.pdm-tab:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: 2px;
-}
-
-.pdm-workflow-stage {
-    padding: 24px 26px;
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 24px;
-    align-items: center;
-    background:
-        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.072), transparent 55%),
-        #0a0a0e;
-    background-size: 28px 28px, 28px 28px, auto, auto;
-}
-
-.pdm-workflow-title {
-    font-family: var(--font-display);
-    font-size: 18px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 8px;
-}
-
-.pdm-workflow-text {
-    font-size: 14.5px;
-    line-height: 1.65;
-    color: var(--text-secondary);
-}
-
-.pdm-code-panel {
-    margin: 0;
-    padding: 16px 18px;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    background: rgba(17, 17, 20, 0.96);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 12px;
-    line-height: 1.65;
+html[data-theme="dark"] .pj-dialog-desc {
     color: #d4d4d8;
-    overflow-x: auto;
-    white-space: pre;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(161, 161, 170, 0.34) rgba(11, 11, 14, 0.4);
 }
 
-/* Modal Content Blocks */
-.pdm-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    margin-bottom: 28px;
-}
-
-.pdm-block {
-    padding: 22px 24px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border);
-    background: rgba(22, 22, 25, 0.7);
-}
-
-.pdm-section {
-    margin-bottom: 28px;
-}
-
-.pdm-section-label {
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--blue);
-    margin-bottom: 10px;
-}
-
-.pdm-block p {
-    font-size: 14.5px;
-    line-height: 1.72;
-    color: var(--text-secondary);
-}
-
-.pdm-features-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Fullscreen clean image zoom overlay */
+.pj-zoom-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 600;
+    background: rgba(5, 6, 8, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 14px;
+    padding: 20px;
+    cursor: zoom-out;
 }
 
-.pdm-feature-item {
-    padding: 18px 20px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border);
-    background: rgba(22, 22, 25, 0.62);
+.pj-zoom-overlay[hidden] {
+    display: none;
 }
 
-.pdm-feature-title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 6px;
+.pj-zoom-img {
+    max-width: 94vw;
+    max-height: 86vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+    background: #ffffff;
 }
 
-.pdm-feature-dot {
-    width: 7px;
-    height: 7px;
+.pj-zoom-close {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    width: 42px;
+    height: 42px;
     border-radius: 999px;
-    background: var(--blue);
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.429);
-    flex-shrink: 0;
-}
-
-.pdm-feature-item p {
-    font-size: 13.5px;
-    line-height: 1.62;
-    color: var(--muted);
-}
-
-.pdm-tech-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 12px;
-}
-
-.pdm-tech-card {
-    padding: 15px 16px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: rgba(22, 22, 25, 0.72);
-}
-
-.pdm-tech-name {
-    font-family: var(--font-display);
-    font-size: 14.5px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 4px;
-}
-
-.pdm-tech-role {
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--muted);
-}
-
-.pdm-process-list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    list-style: none;
-}
-
-.pdm-process-step {
-    padding: 16px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: rgba(22, 22, 25, 0.62);
-}
-
-.pdm-step-num {
-    display: block;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--blue);
-    margin-bottom: 6px;
-}
-
-.pdm-step-title {
-    font-family: var(--font-display);
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 5px;
-}
-
-.pdm-step-desc {
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--muted);
-}
-
-.pdm-modal-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 16px 24px;
-    border-top: 1px solid var(--border);
-    background: rgba(16, 16, 19, 0.94);
-    flex-shrink: 0;
-}
-
-.pdm-nav-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.pdm-nav-btn {
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(20, 20, 24, 0.9);
+    color: #ffffff;
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    padding: 9px 14px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--text-secondary);
-    font-family: var(--font-body);
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 180ms ease;
+}
+
+.pj-zoom-close:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.pj-zoom-close svg {
+    width: 18px;
+    height: 18px;
+}
+
+.pj-zoom-caption {
+    color: #d4d4d8;
     font-size: 13px;
     font-weight: 500;
+    text-align: center;
+}
+
+.pj-dialog-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #f5f5f5;
+}
+
+html[data-theme="dark"] .pj-dialog-foot {
+    border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.pj-dialog-tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #3b6e8c;
+}
+
+html[data-theme="dark"] .pj-dialog-tags {
+    color: #ff806d;
+}
+
+.pj-dialog-done {
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: none;
+    background: #171717;
+    color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
-    transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+    transition: background-color 180ms ease, filter 180ms ease;
 }
 
-.pdm-nav-btn:hover,
-.pdm-nav-btn:focus-visible {
-    border-color: var(--blue);
-    color: var(--text);
-    background: rgba(255, 255, 255, 0.06);
-    outline: none;
+.pj-dialog-done:hover {
+    background: #262626;
 }
 
-@media (max-width: 960px) {
-    .case-study-grid,
-    .projects-archive-row,
-    .pdm-workflow-stage,
-    .pdm-grid-2,
-    .pdm-features-grid {
+html[data-theme="dark"] .pj-dialog-done {
+    background: linear-gradient(90deg, #ff2020 0%, #ff593d 100%);
+}
+
+html[data-theme="dark"] .pj-dialog-done:hover {
+    filter: brightness(1.1);
+}
+
+@media (max-width: 767px) {
+    .pj-grid {
         grid-template-columns: 1fr;
     }
-
-    .pdm-process-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
 }
 
-@media (max-width: 650px) {
-    .case-study-body {
-        padding: 22px 20px;
+@media (max-width: 640px) {
+    #projects.pj-section {
+        padding: 76px 0 96px;
     }
 
-    .cs-browser-stage {
-        padding: 14px 14px 0;
+    .pj-card {
+        padding: 16px;
     }
 
-    .cs-cpp-canvas {
-        padding: 12px 12px 10px;
-    }
-
-    .cs-cpp-struct {
-        font-size: 10.5px;
-        padding: 9px 10px;
-    }
-
-    .project-mini-card {
-        flex-direction: column;
-        gap: 10px;
-    }
-
-    .project-mini-action {
-        align-self: flex-start;
-    }
-
-    .pdm-backdrop {
-        padding: 12px;
-    }
-
-    .pdm-scroll {
-        padding: 22px 18px 20px;
-    }
-
-    .pdm-topbar,
-    .pdm-modal-footer {
-        padding: 14px 16px;
-    }
-
-    .pdm-process-list {
-        grid-template-columns: 1fr;
-    }
-
-    .pdm-workflow-stage {
-        padding: 18px 16px;
+    .pj-dialog-panel {
+        padding: 24px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .case-study-card,
-    .cs-browser-frame,
-    .cs-screenshot-img,
-    .cs-cpp-canvas,
-    .pdm-backdrop,
-    .pdm-dialog {
-        transition: none !important;
+    .pj-dialog-panel {
         animation: none !important;
     }
 }
@@ -4913,21 +4061,7 @@ footer a:hover {
 
 
 
-    .projects-heading {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-        margin-bottom: 36px;
-    }
 
-    .projects-heading .section-description {
-        max-width: 60ch;
-    }
-
-    .project-visual {
-        padding: 20px 20px 0;
-        height: 218px;
-    }
 
     .gallery-header,
     .experience-header {
@@ -5055,19 +4189,7 @@ footer a:hover {
 
 
 
-    .projects-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
 
-    .project-info {
-        padding: 24px;
-    }
-
-    .project-visual {
-        height: 224px;
-        padding: 20px 20px 0;
-    }
 
     section {
         padding: 76px 0;
@@ -5776,7 +4898,7 @@ footer a:hover {
                                             <ul class="dev-badge-projects-list">
                                                 <li>
                                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-                                                    <span>ABnotes</span>
+                                                    <span>StudyLab</span>
                                                 </li>
                                                 <li>
                                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
@@ -5869,204 +4991,32 @@ footer a:hover {
 
 <!-- PROJECTS -->
 
-<section id="projects" aria-labelledby="projects-title">
+<section id="projects" class="pj-section" data-testid="projects-section" aria-labelledby="projects-title">
 
-    <div class="container">
-
-        <div class="projects-heading">
-
-            <div class="projects-heading-copy">
-                <p class="section-label">03 / SELECTED WORK</p>
-                <h2 id="projects-title" class="section-title">Projects I've built.</h2>
+    <div class="pj-inner">
+        <div class="pj-header">
+            <div>
+                <div class="pj-dash" aria-hidden="true"></div>
+                <h2 id="projects-title" class="pj-title" lang="en">
+                    <span id="projects-title-prefix">My Latest </span>
+                    <span class="font-serif-italic" id="projects-title-italic">Projects</span>
+                </h2>
             </div>
 
-            <p class="section-description">
-                Interactive case studies of my web and C++ projects. Select either project to explore its purpose, architecture, technologies, and lessons learned.
-            </p>
-
+            <button type="button" class="pj-view-all" id="pj-view-all-btn">
+                <span id="pj-view-all-label">View All Projects</span>
+                <span class="pj-view-all-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                </span>
+            </button>
         </div>
 
-        <div class="case-study-grid">
+        <div class="pj-filters" id="pj-filters" role="tablist" aria-label="Filter projects"></div>
 
-            <article class="case-study-card" data-project-card="employee-payroll">
-
-                <div class="case-study-media">
-                    <button
-                        type="button"
-                        class="case-study-media-btn"
-                        data-open-project="employee-payroll"
-                        aria-label="Explore Employee Payroll Management System case study"
-                    >
-                        <div class="cs-browser-stage" aria-hidden="true">
-                            <div class="cs-browser-frame">
-                                <div class="cs-frame-chrome">
-                                    <span class="cs-frame-dots"><span></span><span></span><span></span></span>
-                                    <span class="cs-frame-title">payroll.cpp</span>
-                                    <span class="cs-frame-badge">Conceptual Preview</span>
-                                </div>
-                                <div class="cs-cpp-canvas">
-                                    <div class="cs-cpp-struct"><span class="cs-code-kw">struct</span> <span class="cs-code-type">Employee</span> { <span class="cs-code-cmt">/* info, hours, overtime */</span> };</div>
-                                    <div class="cs-cpp-modules">
-                                        <div class="cs-cpp-module">
-                                            <span class="cs-cpp-module-num">01</span>
-                                            <span class="cs-cpp-module-name">Employee Info</span>
-                                        </div>
-                                        <div class="cs-cpp-module">
-                                            <span class="cs-cpp-module-num">02</span>
-                                            <span class="cs-cpp-module-name">Working Hours</span>
-                                        </div>
-                                        <div class="cs-cpp-module">
-                                            <span class="cs-cpp-module-num">03</span>
-                                            <span class="cs-cpp-module-name">Overtime Calc</span>
-                                        </div>
-                                        <div class="cs-cpp-module">
-                                            <span class="cs-cpp-module-num">04</span>
-                                            <span class="cs-cpp-module-name">Payroll Summary</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </button>
-                </div>
-
-                <div class="case-study-body">
-
-                    <div class="case-study-meta">
-                        <span class="case-study-category">C++ Application</span>
-                        <span class="case-study-index" aria-hidden="true">01</span>
-                    </div>
-
-                    <h3 class="case-study-title">Employee Payroll Management System</h3>
-
-                    <p class="case-study-desc">
-                        A C++ application for managing employee information, recording working hours, calculating overtime and generating payroll summaries.
-                    </p>
-
-                    <div class="case-study-tags" aria-label="Technologies used">
-                        <span class="case-study-tag">C++</span>
-                        <span class="case-study-tag">Arrays</span>
-                        <span class="case-study-tag">Structures</span>
-                        <span class="case-study-tag">Functions</span>
-                    </div>
-
-                    <div class="case-study-footer">
-                        <button
-                            type="button"
-                            class="case-study-cta"
-                            data-open-project="employee-payroll"
-                        >
-                            <span>Explore Project</span>
-                            <span class="case-study-cta-arrow" aria-hidden="true">→</span>
-                        </button>
-                        <span class="project-link-note">Source not published yet</span>
-                    </div>
-
-                </div>
-
-            </article>
-
-            <article class="case-study-card" data-project-card="personal-portfolio">
-
-                <div class="case-study-media">
-                    <button
-                        type="button"
-                        class="case-study-media-btn"
-                        data-open-project="personal-portfolio"
-                        aria-label="Explore Personal Portfolio Website case study"
-                    >
-                        <div class="cs-browser-stage" aria-hidden="true">
-                            <div class="cs-browser-frame">
-                                <div class="cs-frame-chrome">
-                                    <span class="cs-frame-dots"><span></span><span></span><span></span></span>
-                                    <span class="cs-frame-title">amanuelbetta.vercel.app</span>
-                                    <span class="cs-frame-badge is-live">Live</span>
-                                </div>
-                                <div class="cs-screenshot-wrap" id="cs-portfolio-shot-wrap">
-                                    <img
-                                        src="src/assets/images/project-portfolio-hero.png"
-                                        alt="Screenshot of Amanuel Betta's live Personal Portfolio Website hero section"
-                                        class="cs-screenshot-img"
-                                        loading="lazy"
-                                    >
-                                    <div class="cs-screenshot-fallback">
-                                        <span style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--text);">AMANUEL<span style="color:var(--blue);">.</span></span>
-                                        <span style="font-size:12.5px;color:var(--muted);">Personal Portfolio Website</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </button>
-                </div>
-
-                <div class="case-study-body">
-
-                    <div class="case-study-meta">
-                        <span class="case-study-category">Web Development</span>
-                        <span class="case-study-index" aria-hidden="true">02</span>
-                    </div>
-
-                    <h3 class="case-study-title">Personal Portfolio Website</h3>
-
-                    <p class="case-study-desc">
-                        A personal developer portfolio showcasing my background, skills, projects and development journey.
-                    </p>
-
-                    <div class="case-study-tags" aria-label="Technologies used">
-                        <span class="case-study-tag">HTML</span>
-                        <span class="case-study-tag">CSS</span>
-                        <span class="case-study-tag">JavaScript</span>
-                    </div>
-
-                    <div class="case-study-footer">
-                        <button
-                            type="button"
-                            class="case-study-cta"
-                            data-open-project="personal-portfolio"
-                        >
-                            <span>Explore Project</span>
-                            <span class="case-study-cta-arrow" aria-hidden="true">→</span>
-                        </button>
-                        <a
-                            href="https://github.com/amanuelbt/my-portfolio"
-                            class="case-study-ext"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            data-stop-card-click
-                        >
-                            <span>GitHub</span>
-                            <span aria-hidden="true">↗</span>
-                        </a>
-                    </div>
-
-                </div>
-
-            </article>
-
-        </div>
-
-        <div class="projects-archive-row" aria-label="Additional practice and upcoming work">
-
-            <div class="project-mini-card">
-                <div>
-                    <p class="project-mini-label">Early Practice · HTML</p>
-                    <h3 class="project-mini-title">My First Website</h3>
-                    <p class="project-mini-desc">An early multi-section web page built to practice semantic HTML structure, headings, links, and organizing readable content.</p>
-                </div>
-                <span class="project-mini-action">No public link yet</span>
-            </div>
-
-            <div class="project-mini-card">
-                <div>
-                    <p class="project-mini-label">Upcoming · React, JS &amp; Supabase</p>
-                    <h3 class="project-mini-title">What's Next?</h3>
-                    <p class="project-mini-desc">Planning full-stack practice projects combining reusable React interfaces, client-side JavaScript logic, and Supabase data persistence.</p>
-                </div>
-                <span class="project-mini-action"><a href="#contact">Discuss an Idea ↗</a></span>
-            </div>
-
-        </div>
-
+        <div class="pj-grid" id="pj-grid"></div>
     </div>
 
 </section>
@@ -7782,494 +6732,439 @@ footer a:hover {
 })();
 </script>
 
-<!-- PROJECT CASE STUDY MODAL -->
+<!-- PROJECT DETAILS LIGHTBOX DIALOG -->
 
-<div id="project-detail-modal" class="pdm-backdrop" role="dialog" aria-modal="true" aria-labelledby="pdm-title" hidden>
-    <div class="pdm-dialog" role="document">
-        <div class="pdm-topbar">
-            <div class="pdm-topbar-meta">
-                <span class="pdm-topbar-cat" id="pdm-category"></span>
-                <span aria-hidden="true">·</span>
-                <span class="pdm-topbar-counter" id="pdm-counter">01 / 02</span>
+<div id="project-detail-modal" class="pj-dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="pj-dialog-title" hidden>
+    <div class="pj-dialog-panel" role="document">
+        <div class="pj-dialog-head">
+            <div>
+                <div class="pj-dialog-sub" id="pj-dialog-sub"></div>
+                <h3 class="pj-dialog-title" id="pj-dialog-title"></h3>
             </div>
-            <button type="button" class="pdm-close" id="pdm-close" aria-label="Close project case study">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
+            <button type="button" class="pj-dialog-close" id="pj-dialog-close" aria-label="Close project dialog">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
                 </svg>
             </button>
         </div>
-        <div class="pdm-scroll" id="pdm-scroll">
-            <div class="pdm-header">
-                <div class="pdm-header-copy">
-                    <h2 class="pdm-title" id="pdm-title"></h2>
-                    <p class="pdm-subtitle" id="pdm-subtitle"></p>
-                </div>
-                <div class="pdm-links" id="pdm-links"></div>
-            </div>
 
-            <div class="pdm-showcase" id="pdm-showcase"></div>
+        <div class="pj-dialog-media" id="pj-dialog-media"></div>
 
-            <div class="pdm-grid-2">
-                <div class="pdm-block">
-                    <p class="pdm-section-label">Project Overview</p>
-                    <p id="pdm-overview"></p>
-                </div>
-                <div class="pdm-block">
-                    <p class="pdm-section-label">Problem &amp; Purpose</p>
-                    <p id="pdm-purpose"></p>
-                </div>
-            </div>
+        <p class="pj-dialog-desc" id="pj-dialog-desc"></p>
 
-            <div class="pdm-section">
-                <p class="pdm-section-label">Main Features</p>
-                <div class="pdm-features-grid" id="pdm-features"></div>
-            </div>
-
-            <div class="pdm-section">
-                <p class="pdm-section-label">Technologies Used</p>
-                <div class="pdm-tech-grid" id="pdm-tech"></div>
-            </div>
-
-            <div class="pdm-section">
-                <p class="pdm-section-label">Development Process</p>
-                <ol class="pdm-process-list" id="pdm-process"></ol>
-            </div>
-
-            <div class="pdm-grid-2">
-                <div class="pdm-block">
-                    <p class="pdm-section-label">Challenges</p>
-                    <p id="pdm-challenges"></p>
-                </div>
-                <div class="pdm-block">
-                    <p class="pdm-section-label">Lessons Learned</p>
-                    <p id="pdm-lessons"></p>
-                </div>
-            </div>
-        </div>
-        <div class="pdm-modal-footer">
-            <div class="pdm-nav-group">
-                <button type="button" class="pdm-nav-btn" id="pdm-prev">← Previous Project</button>
-                <button type="button" class="pdm-nav-btn" id="pdm-next">Next Project →</button>
-            </div>
-            <button type="button" class="pdm-nav-btn" id="pdm-footer-close">Close</button>
+        <div class="pj-dialog-foot">
+            <div class="pj-dialog-tags" id="pj-dialog-tags"></div>
+            <button type="button" class="pj-dialog-done" id="pj-dialog-done">Done</button>
         </div>
     </div>
 </div>
 
+<!-- FULLSCREEN PROJECT SCREENSHOT VIEWER -->
+
+<div id="pj-zoom-overlay" class="pj-zoom-overlay" role="dialog" aria-modal="true" aria-label="Full screen project screenshot" hidden>
+    <button type="button" class="pj-zoom-close" id="pj-zoom-close" aria-label="Close full screen view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+        </svg>
+    </button>
+    <img id="pj-zoom-img" class="pj-zoom-img" src="" alt="">
+    <p id="pj-zoom-caption" class="pj-zoom-caption"></p>
+</div>
+
 <script>
 (function () {
+    const PROJECT_FILTERS = ['All', 'Web Design', 'Productivity', 'E-commerce', 'Healthcare'];
+
+    // Optional real thumbnails (files are not yet in workspace).
+    // Once placed inside src/assets/images/ (and public/src/assets/images/), uncomment each entry:
+    const PROJECT_IMAGES = {
+        'arba-minch-website': 'src/assets/images/project_arbaminch_web_1798652329673.jpg?v=2',
+        studylab: 'src/assets/images/project_studylab_app.jpg',
+        'addis-craft': 'src/assets/images/project_addiscraft_shop_1798652330004.jpg',
+        'arba-minch-medfinder': 'src/assets/images/project_medical_finder_1798652330888.jpg'
+    };
+
+    const PROJECTS_COPY = {
+        en: {
+            prefix: 'My Latest ',
+            italic: 'Projects',
+            viewAll: 'View All Projects',
+            done: 'Done',
+            closeDialog: 'Close project dialog',
+            filterAll: 'All',
+            viewLarger: 'View larger ↗',
+            fullScreen: 'Full screen ⤢',
+            zoomHint: 'Click anywhere or press Esc to close'
+        },
+        am: {
+            prefix: 'የቅርብ ጊዜ ',
+            italic: 'ፕሮጀክቶች',
+            viewAll: 'ሁሉንም ፕሮጀክቶች ይመልከቱ',
+            done: 'ጨርስ',
+            closeDialog: 'የፕሮጀክት መግለጫ ዝጋ',
+            filterAll: 'ሁሉም',
+            viewLarger: 'በሰፊው ይመልከቱ ↗',
+            fullScreen: 'ሙሉ ስክሪን ⤢',
+            zoomHint: 'ለመዝጋት ይጫኑ ወይም Esc ይጫኑ'
+        }
+    };
+
     const PROJECTS_DATA = [
         {
-            id: 'employee-payroll',
-            category: 'C++ Application',
-            title: 'Employee Payroll Management System',
-            subtitle: 'A C++ application for managing employee information, recording working hours, calculating overtime and generating payroll summaries.',
-            repoUrl: null,
-            liveUrl: null,
-            repoNote: 'GitHub repository not published yet',
-            overview: 'Built as a structured C++ console application to practice organizing real-world payroll data without external frameworks. Every part of the program revolves around keeping employee records, recorded working hours, overtime calculations, and payroll summaries clear and maintainable.',
-            purpose: 'Managing employee details and payroll calculations manually with scattered variables makes records hard to maintain and error-prone. The purpose of this project was to model employees as structured records, keep entries organized in arrays, and separate each payroll task into focused functions.',
-            features: [
-                {
-                    title: 'Employee Information Management',
-                    description: 'Organizes employee information inside structured C++ records stored in arrays so related fields stay grouped together.'
-                },
-                {
-                    title: 'Working Hours Recording',
-                    description: 'Captures and stores working hours alongside each employee record for straightforward payroll lookup and review.'
-                },
-                {
-                    title: 'Overtime Calculation',
-                    description: 'Handles overtime computation through dedicated C++ functions and clear conditional control flow.'
-                },
-                {
-                    title: 'Payroll Summaries',
-                    description: 'Generates structured payroll summaries bringing together employee records, recorded hours, and calculated totals.'
-                }
-            ],
-            technologies: [
-                { name: 'C++', role: 'Core programming language for console logic, control flow, and input/output.' },
-                { name: 'Arrays', role: 'Stores and iterates through multiple employee records in sequence.' },
-                { name: 'Structures', role: 'Groups employee information and payroll fields into a single custom data type.' },
-                { name: 'Functions', role: 'Separates recording, overtime calculation, and summary output into modular steps.' }
-            ],
-            process: [
-                { title: 'Model the Record', desc: 'Defined the fields needed for each employee using a C++ structure.' },
-                { title: 'Organize Collection', desc: 'Used arrays to hold employee records and process them consistently.' },
-                { title: 'Write Core Functions', desc: 'Split working-hour tracking, overtime logic, and summary generation into functions.' },
-                { title: 'Review Output', desc: 'Focused on readable console summaries showing each record clearly.' }
-            ],
-            challenges: 'Keeping multiple pieces of employee data synchronized without scattering separate variables across the program, and ensuring overtime logic remained clear and separated from input and display code.',
-            lessons: 'Learned how grouping fields with structures and breaking tasks into single-purpose functions makes C++ programs much easier to read, extend, and debug than monolithic code.',
-            workflowModules: [
-                {
-                    label: '01 Employee Records',
-                    title: 'Structured Employee Storage',
-                    text: 'Each employee entry groups core details into a C++ struct and sits inside an array so operations loop cleanly across records. (Conceptual illustration — source screenshot not uploaded yet.)',
-                    code: 'struct Employee {\n  // Employee identity & details\n  // Recorded working hours\n  // Pay & overtime fields\n};\n\nEmployee records[MAX_EMPLOYEES];'
-                },
-                {
-                    label: '02 Working Hours',
-                    title: 'Recording Working Hours',
-                    text: 'Working hours are captured per employee record and validated through structured console flow before payroll calculations run. (Conceptual illustration.)',
-                    code: 'void recordWorkingHours(Employee& emp) {\n  // Prompt and store hours worked\n  // Keep value tied to the Employee struct\n}'
-                },
-                {
-                    label: '03 Overtime',
-                    title: 'Modular Overtime Calculation',
-                    text: 'Dedicated functions isolate overtime logic from input handling and output formatting so rules stay readable and easy to trace. (Conceptual illustration.)',
-                    code: 'void calculateOvertime(Employee& emp) {\n  // Compare hours against regular threshold\n  // Compute overtime component separately\n}'
-                },
-                {
-                    label: '04 Payroll Summary',
-                    title: 'Generating Payroll Summaries',
-                    text: 'A summary function iterates across the stored array to print organized payroll output for each employee record. (Conceptual illustration.)',
-                    code: 'void printPayrollSummary(\n  const Employee list[],\n  int count\n) {\n  for (int i = 0; i < count; ++i) {\n    // Output info, hours,\n    // overtime & summary\n  }\n}'
-                }
-            ],
-            screenshots: []
+            id: 'arba-minch-website',
+            title: {
+                en: 'Arba Minch Website – City Guide & Tourism',
+                am: 'አርባ ምንጭ ድረ-ገጽ – የከተማ መመሪያ እና ቱሪዝም'
+            },
+            subtitle: {
+                en: 'City Guide & Tourism Web Platform',
+                am: 'የከተማ መመሪያ እና ቱሪዝም ድረ-ገጽ'
+            },
+            tags: ['Web Design', 'Tourism', 'HTML & CSS'],
+            description: {
+                en: 'A responsive city guide and tourism website celebrating Arba Minch, highlighting Nechisar National Park, Lake Chamo, Forty Springs, Dorze culture, and visitor planning essentials.',
+                am: 'የነጭ ሳር ብሔራዊ ፓርክን፣ ጫሞ ሐይቅን፣ አርባ ምንጭን፣ የዶርዜ ባህልን እና ለጎብኚዎች የሚያስፈልጉ መረጃዎችን የሚያስተዋውቅ ምላሽ ሰጪ የከተማ መመሪያ ድረ-ገጽ።'
+            }
         },
         {
-            id: 'personal-portfolio',
-            category: 'Web Development',
-            title: 'Personal Portfolio Website',
-            subtitle: 'A personal developer portfolio showcasing my background, skills, projects and development journey.',
-            repoUrl: 'https://github.com/amanuelbt/my-portfolio',
-            liveUrl: 'https://amanuelbetta.vercel.app',
-            repoNote: null,
-            overview: 'A responsive personal developer portfolio built with core web technologies to present who I am, the tools I work with, my selected projects, and how I am progressing as a software development student.',
-            purpose: 'I needed a central, live place on the web to introduce my work, document my learning journey clearly, and give visitors a simple way to explore my projects and get in touch without relying on heavy frontend frameworks.',
-            features: [
-                {
-                    title: 'Complete Developer Profile',
-                    description: 'Includes dedicated Home, About Me (with interactive flip ID badge), Skills, Projects, Gallery, Experience, and Contact sections.'
-                },
-                {
-                    title: 'Responsive Navigation & Scroll Tracking',
-                    description: 'Features a sticky header, scroll progress bar, active-section indicator, and an accessible mobile drawer menu.'
-                },
-                {
-                    title: 'Interactive Media & Case Studies',
-                    description: 'Offers a fullscreen lightbox viewer for the Gallery plus this interactive project case-study modal.'
-                },
-                {
-                    title: 'Validated Contact Workflow',
-                    description: 'Includes client-side field validation, clear inline errors, and a lightweight Express /api/contact endpoint with a static hosting fallback.'
-                }
-            ],
-            technologies: [
-                { name: 'HTML', role: 'Semantic document structure, accessible landmarks, forms, and dialog markup.' },
-                { name: 'CSS', role: 'Dark design system tokens, responsive grid layouts, transitions, and reduced-motion support.' },
-                { name: 'JavaScript', role: 'Scroll progress, mobile navigation, flip badge physics, lightbox, form validation, and case-study modal.' }
-            ],
-            process: [
-                { title: 'Structure Content', desc: 'Mapped out semantic sections covering background, skills, projects, timeline, and contact.' },
-                { title: 'Build Visual System', desc: 'Created a dark palette, consistent spacing scale, and Plus Jakarta Sans / DM Sans typography.' },
-                { title: 'Add Interactivity', desc: 'Implemented vanilla JS interactions including scroll tracking, modal views, and contact validation.' },
-                { title: 'Deploy & Iterate', desc: 'Published live via Vercel and GitHub Pages and refined sections directly from feedback.' }
-            ],
-            challenges: 'Maintaining crisp visual hierarchy, spacing, and readability across both desktop and narrow mobile screens while adding interactive effects that stay smooth and accessible (keyboard controls and prefers-reduced-motion).',
-            lessons: 'Strengthened my fundamentals in structuring semantic HTML, authoring maintainable responsive CSS with custom properties, and building accessible client-side interactions with plain JavaScript.',
-            workflowModules: [],
-            screenshots: [
-                {
-                    src: 'src/assets/images/project-portfolio-hero.png',
-                    alt: 'Live screenshot of Amanuel Betta Personal Portfolio Website hero section',
-                    caption: 'Amanuel Betta developer portfolio — hero section & floating navigation'
-                }
-            ]
+            id: 'studylab',
+            title: {
+                en: 'StudyLab – Note-Taking & Study Organizer',
+                am: 'StudyLab – የማስታወሻ እና የጥናት አደራጅ'
+            },
+            subtitle: {
+                en: 'Productivity & Study Web App',
+                am: 'የምርታማነት እና የጥናት ዌብ መተግበሪያ'
+            },
+            tags: ['Productivity', 'JavaScript', 'Web App'],
+            description: {
+                en: 'A clean, distraction-free workspace designed for creating, organizing, searching, and reviewing study notes, course topics, and personal reminders in one structured place.',
+                am: 'የጥናት ማስታወሻዎችን፣ የትምህርት ርዕሶችን እና የግል ማስታወሻዎችን በአንድ ንጹህ እና በተደራጀ ቦታ ለመፍጠር፣ ለመፈለግ እና ለማስተዳደር የተሰራ ዌብ መተግበሪያ።'
+            }
+        },
+        {
+            id: 'addis-craft',
+            title: {
+                en: 'Addis-Craft – Modern Ethiopian E-commerce',
+                am: 'Addis-Craft – ዘመናዊ የኢትዮጵያ ኢ-ኮሜርስ'
+            },
+            subtitle: {
+                en: 'Modern Ethiopian Online Storefront',
+                am: 'ዘመናዊ የኢትዮጵያ ኦንላይን መደብር'
+            },
+            tags: ['E-commerce', 'Web Design', 'Responsive'],
+            description: {
+                en: 'A contemporary online storefront showcasing Ethiopian handmade textiles, traditional ceramic coffee jebenas, and artisan basketry with clean category browsing and responsive product displays.',
+                am: 'በእጅ የተሰሩ የኢትዮጵያ ጨርቃጨርቆችን፣ ባህላዊ ጀበናዎችን እና የእደ-ጥበብ ውጤቶችን በዘመናዊ እና በሁሉም ስክሪኖች ላይ ተስማሚ በሆነ መልኩ የሚያቀርብ ኦንላይን መደብር።'
+            }
+        },
+        {
+            id: 'arba-minch-medfinder',
+            title: {
+                en: 'Arba Minch MedFinder – Medicine Locator',
+                am: 'አርባ ምንጭ MedFinder – የመድኃኒት መፈለጊያ'
+            },
+            subtitle: {
+                en: 'Local Healthcare Directory & Search',
+                am: 'የአካባቢ ጤና ተቋማት መፈለጊያ'
+            },
+            tags: ['Healthcare', 'Web App', 'Search'],
+            description: {
+                en: 'A focused healthcare directory helping users quickly find nearby clinics, hospitals, and pharmacies with organized service categories, clear location previews, and readable contact details.',
+                am: 'ተጠቃሚዎች በአቅራቢያቸው የሚገኙ ክሊኒኮችን፣ ሆስፒታሎችን እና ፋርማሲዎችን በተደራጀ የአገልግሎት ምድብ እና ግልጽ መረጃ በፍጥነት እንዲያገኙ የሚረዳ መተግበሪያ።'
+            }
         }
     ];
 
-    const modal = document.getElementById('project-detail-modal');
-    if (!modal) return;
+    function getProjectIconSvg(id) {
+        if (id === 'arba-minch-website') {
+            return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>';
+        }
+        if (id === 'studylab') {
+            return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"></path><path d="M2 6h4"></path><path d="M2 10h4"></path><path d="M2 14h4"></path><path d="M2 18h4"></path><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"></path></svg>';
+        }
+        if (id === 'addis-craft') {
+            return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg>';
+        }
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2v2"></path><path d="M5 2v2"></path><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"></path><path d="M8 15a6 6 0 0 0 12 0v-3"></path><circle cx="20" cy="10" r="2"></circle></svg>';
+    }
 
-    const dialog = modal.querySelector('.pdm-dialog');
-    const scrollEl = document.getElementById('pdm-scroll');
-    const categoryEl = document.getElementById('pdm-category');
-    const counterEl = document.getElementById('pdm-counter');
-    const titleEl = document.getElementById('pdm-title');
-    const subtitleEl = document.getElementById('pdm-subtitle');
-    const linksEl = document.getElementById('pdm-links');
-    const showcaseEl = document.getElementById('pdm-showcase');
-    const overviewEl = document.getElementById('pdm-overview');
-    const purposeEl = document.getElementById('pdm-purpose');
-    const featuresEl = document.getElementById('pdm-features');
-    const techEl = document.getElementById('pdm-tech');
-    const processEl = document.getElementById('pdm-process');
-    const challengesEl = document.getElementById('pdm-challenges');
-    const lessonsEl = document.getElementById('pdm-lessons');
-    const closeBtn = document.getElementById('pdm-close');
-    const footerCloseBtn = document.getElementById('pdm-footer-close');
-    const prevBtn = document.getElementById('pdm-prev');
-    const nextBtn = document.getElementById('pdm-next');
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const filtersEl = document.getElementById('pj-filters');
+    const gridEl = document.getElementById('pj-grid');
+    const viewAllBtn = document.getElementById('pj-view-all-btn');
+    const dialogEl = document.getElementById('project-detail-modal');
+    const dialogSub = document.getElementById('pj-dialog-sub');
+    const dialogTitle = document.getElementById('pj-dialog-title');
+    const dialogMedia = document.getElementById('pj-dialog-media');
+    const dialogDesc = document.getElementById('pj-dialog-desc');
+    const dialogTags = document.getElementById('pj-dialog-tags');
+    const dialogClose = document.getElementById('pj-dialog-close');
+    const dialogDone = document.getElementById('pj-dialog-done');
+    const zoomOverlay = document.getElementById('pj-zoom-overlay');
+    const zoomImg = document.getElementById('pj-zoom-img');
+    const zoomCaption = document.getElementById('pj-zoom-caption');
+    const zoomClose = document.getElementById('pj-zoom-close');
 
-    // Resilient fallback for the portfolio card screenshot
-    const cardImg = document.querySelector('.cs-screenshot-img');
-    if (cardImg) {
-        cardImg.addEventListener('error', function () {
-            const wrap = cardImg.closest('.cs-screenshot-wrap');
-            if (wrap) wrap.classList.add('is-fallback');
+    if (!filtersEl || !gridEl || !dialogEl) return;
+
+    let currentLang = window.__portfolioLang === 'am' ? 'am' : 'en';
+    let activeFilter = 'All';
+    let selectedProject = null;
+    let lastTrigger = null;
+    const failedImages = {};
+
+    function renderTagsInto(parent, tags) {
+        parent.textContent = '';
+        tags.forEach(function (tag, idx) {
+            if (idx > 0) {
+                const dot = document.createElement('span');
+                dot.className = 'pj-tag-dot';
+                dot.setAttribute('aria-hidden', 'true');
+                dot.textContent = '·';
+                parent.appendChild(dot);
+            }
+            const span = document.createElement('span');
+            span.textContent = tag;
+            parent.appendChild(span);
         });
     }
 
-    let currentIndex = 0;
-    let lastTrigger = null;
-    let closeTimer = null;
-
-    function createEl(tag, className, text) {
-        const el = document.createElement(tag);
-        if (className) el.className = className;
-        if (typeof text === 'string') el.textContent = text;
-        return el;
+    function createMediaNode(project) {
+        const src = PROJECT_IMAGES[project.id];
+        if (src && !failedImages[project.id]) {
+            const img = document.createElement('img');
+            img.className = 'pj-media-img';
+            img.src = src;
+            img.alt = project.title[currentLang];
+            if (project.id === 'arba-minch-medfinder') {
+                img.style.objectPosition = 'center top';
+            }
+            img.setAttribute('referrerpolicy', 'no-referrer');
+            img.addEventListener('error', function () {
+                failedImages[project.id] = true;
+                renderGrid();
+                if (selectedProject && selectedProject.id === project.id) {
+                    renderDialog(selectedProject);
+                }
+            });
+            return img;
+        }
+        const wrap = document.createElement('div');
+        wrap.className = 'pj-fallback';
+        const iconBox = document.createElement('div');
+        iconBox.className = 'pj-fallback-icon';
+        iconBox.innerHTML = getProjectIconSvg(project.id);
+        const label = document.createElement('span');
+        label.className = 'pj-fallback-label';
+        label.textContent = project.title[currentLang];
+        wrap.appendChild(iconBox);
+        wrap.appendChild(label);
+        return wrap;
     }
 
-    function renderWorkflowPreview(project) {
-        showcaseEl.textContent = '';
-        const tabsBar = createEl('div', 'pdm-workflow-tabs');
-        tabsBar.setAttribute('role', 'tablist');
-        tabsBar.setAttribute('aria-label', project.title + ' workflow modules');
-
-        const stage = createEl('div', 'pdm-workflow-stage');
-        const copyCol = createEl('div');
-        const modTitle = createEl('h3', 'pdm-workflow-title');
-        const modText = createEl('p', 'pdm-workflow-text');
-        copyCol.appendChild(modTitle);
-        copyCol.appendChild(modText);
-
-        const codePanel = createEl('pre', 'pdm-code-panel');
-        stage.appendChild(copyCol);
-        stage.appendChild(codePanel);
-
-        const caption = createEl('div', 'pdm-shot-caption');
-        caption.appendChild(createEl('span', '', 'Conceptual Workflow Preview — illustrative structure based on confirmed C++ components (not an actual app screenshot).'));
-        caption.appendChild(createEl('span', '', 'payroll.cpp'));
-
-        const tabButtons = [];
-
-        function selectTab(idx) {
-            const mod = project.workflowModules[idx];
-            if (!mod) return;
-            tabButtons.forEach(function (btn, i) {
-                const active = i === idx;
-                btn.classList.toggle('is-active', active);
-                btn.setAttribute('aria-selected', active ? 'true' : 'false');
-            });
-            modTitle.textContent = mod.title;
-            modText.textContent = mod.text;
-            codePanel.textContent = mod.code;
-        }
-
-        project.workflowModules.forEach(function (mod, idx) {
-            const btn = createEl('button', 'pdm-tab', mod.label);
+    function renderFilters() {
+        const t = PROJECTS_COPY[currentLang];
+        filtersEl.textContent = '';
+        PROJECT_FILTERS.forEach(function (filter) {
+            const isActive = activeFilter === filter;
+            const btn = document.createElement('button');
             btn.type = 'button';
             btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-selected', String(isActive));
+            btn.className = 'pj-filter-btn' + (isActive ? ' is-active' : '');
+            btn.textContent = filter === 'All' ? t.filterAll : filter;
             btn.addEventListener('click', function () {
-                selectTab(idx);
+                activeFilter = filter;
+                renderFilters();
+                renderGrid();
             });
-            tabButtons.push(btn);
-            tabsBar.appendChild(btn);
+            filtersEl.appendChild(btn);
         });
-
-        showcaseEl.appendChild(tabsBar);
-        showcaseEl.appendChild(stage);
-        showcaseEl.appendChild(caption);
-        selectTab(0);
     }
 
-    function renderScreenshotPreview(project) {
-        showcaseEl.textContent = '';
-        const shot = project.screenshots[0];
-        const img = createEl('img', 'pdm-shot-img');
-        img.src = shot.src;
-        img.alt = shot.alt;
-        img.addEventListener('error', function () {
-            img.style.display = 'none';
-        });
-
-        const caption = createEl('div', 'pdm-shot-caption');
-        caption.appendChild(createEl('span', '', shot.caption));
-        caption.appendChild(createEl('span', '', 'Verified Live Capture'));
-
-        showcaseEl.appendChild(img);
-        showcaseEl.appendChild(caption);
+    function openZoom(project) {
+        if (!zoomOverlay || !zoomImg) return;
+        const src = PROJECT_IMAGES[project.id];
+        if (!src || failedImages[project.id]) return;
+        zoomImg.src = src;
+        zoomImg.alt = project.title[currentLang];
+        if (zoomCaption) {
+            zoomCaption.textContent = project.title[currentLang] + ' — ' + PROJECTS_COPY[currentLang].zoomHint;
+        }
+        zoomOverlay.hidden = false;
+        if (zoomClose) zoomClose.focus();
     }
 
-    function renderProject(index) {
-        const safeIdx = (index + PROJECTS_DATA.length) % PROJECTS_DATA.length;
-        currentIndex = safeIdx;
-        const project = PROJECTS_DATA[safeIdx];
-
-        categoryEl.textContent = project.category;
-        counterEl.textContent = '0' + (safeIdx + 1) + ' / 0' + PROJECTS_DATA.length;
-        titleEl.textContent = project.title;
-        subtitleEl.textContent = project.subtitle;
-        overviewEl.textContent = project.overview;
-        purposeEl.textContent = project.purpose;
-        challengesEl.textContent = project.challenges;
-        lessonsEl.textContent = project.lessons;
-
-        // Action links (only real URLs)
-        linksEl.textContent = '';
-        if (project.liveUrl) {
-            const liveLink = createEl('a', 'pdm-link-btn is-primary', 'Live Demo ↗');
-            liveLink.href = project.liveUrl;
-            liveLink.target = '_blank';
-            liveLink.rel = 'noopener noreferrer';
-            linksEl.appendChild(liveLink);
-        }
-        if (project.repoUrl) {
-            const repoLink = createEl('a', 'pdm-link-btn', 'GitHub Repo ↗');
-            repoLink.href = project.repoUrl;
-            repoLink.target = '_blank';
-            repoLink.rel = 'noopener noreferrer';
-            linksEl.appendChild(repoLink);
-        }
-        if (!project.liveUrl && !project.repoUrl && project.repoNote) {
-            linksEl.appendChild(createEl('span', 'pdm-link-note', project.repoNote));
-        }
-
-        // Visual showcase
-        if (project.screenshots && project.screenshots.length > 0) {
-            renderScreenshotPreview(project);
-        } else if (project.workflowModules && project.workflowModules.length > 0) {
-            renderWorkflowPreview(project);
-        }
-
-        // Main features
-        featuresEl.textContent = '';
-        project.features.forEach(function (feat) {
-            const card = createEl('div', 'pdm-feature-item');
-            const heading = createEl('h3', 'pdm-feature-title');
-            heading.appendChild(createEl('span', 'pdm-feature-dot'));
-            heading.appendChild(document.createTextNode(feat.title));
-            card.appendChild(heading);
-            card.appendChild(createEl('p', '', feat.description));
-            featuresEl.appendChild(card);
-        });
-
-        // Technologies
-        techEl.textContent = '';
-        project.technologies.forEach(function (tech) {
-            const card = createEl('div', 'pdm-tech-card');
-            card.appendChild(createEl('div', 'pdm-tech-name', tech.name));
-            card.appendChild(createEl('p', 'pdm-tech-role', tech.role));
-            techEl.appendChild(card);
-        });
-
-        // Development process
-        processEl.textContent = '';
-        project.process.forEach(function (step, idx) {
-            const li = createEl('li', 'pdm-process-step');
-            li.appendChild(createEl('span', 'pdm-step-num', '0' + (idx + 1)));
-            li.appendChild(createEl('h3', 'pdm-step-title', step.title));
-            li.appendChild(createEl('p', 'pdm-step-desc', step.desc));
-            processEl.appendChild(li);
-        });
-
-        if (scrollEl) scrollEl.scrollTop = 0;
+    function closeZoom() {
+        if (!zoomOverlay || zoomOverlay.hidden) return;
+        zoomOverlay.hidden = true;
+        if (dialogClose) dialogClose.focus();
     }
 
-    function openProjectModal(projectId, triggerEl) {
-        const idx = PROJECTS_DATA.findIndex(function (p) { return p.id === projectId; });
-        if (idx === -1) return;
-
-        if (closeTimer) {
-            window.clearTimeout(closeTimer);
-            closeTimer = null;
+    function renderDialog(project) {
+        const t = PROJECTS_COPY[currentLang];
+        dialogEl.setAttribute('aria-label', project.title[currentLang]);
+        dialogSub.textContent = project.subtitle[currentLang];
+        dialogTitle.textContent = project.title[currentLang];
+        dialogClose.setAttribute('aria-label', t.closeDialog);
+        dialogMedia.textContent = '';
+        const node = createMediaNode(project);
+        if (node.tagName === 'IMG') {
+            node.style.objectPosition = 'center center';
         }
+        dialogMedia.appendChild(node);
+        if (PROJECT_IMAGES[project.id] && !failedImages[project.id]) {
+            const hint = document.createElement('span');
+            hint.className = 'pj-media-hint';
+            hint.textContent = t.fullScreen;
+            dialogMedia.appendChild(hint);
+        }
+        dialogDesc.textContent = project.description[currentLang];
+        renderTagsInto(dialogTags, project.tags);
+        dialogDone.textContent = t.done;
+    }
 
+    function openDialog(project, triggerEl) {
+        selectedProject = project;
         lastTrigger = triggerEl || document.activeElement;
-        renderProject(idx);
-        modal.hidden = false;
+        renderDialog(project);
+        dialogEl.hidden = false;
         document.body.style.overflow = 'hidden';
-
-        if (motionQuery.matches) {
-            modal.classList.add('is-open');
-        } else {
-            // Trigger smooth CSS transition from initial state
-            void modal.offsetWidth;
-            modal.classList.add('is-open');
-        }
-
-        closeBtn.focus();
+        dialogClose.focus();
     }
 
-    function closeProjectModal() {
-        if (modal.hidden) return;
-        modal.classList.remove('is-open');
+    function closeDialog() {
+        if (dialogEl.hidden) return;
+        selectedProject = null;
+        dialogEl.hidden = true;
+        document.body.style.overflow = '';
+        if (lastTrigger && typeof lastTrigger.focus === 'function') {
+            lastTrigger.focus();
+        }
+    }
 
-        const finishClose = function () {
-            modal.hidden = true;
-            document.body.style.overflow = '';
-            closeTimer = null;
-            if (lastTrigger && typeof lastTrigger.focus === 'function') {
-                lastTrigger.focus();
+    function renderGrid() {
+        const visible = activeFilter === 'All'
+            ? PROJECTS_DATA
+            : PROJECTS_DATA.filter(function (p) {
+                return p.tags.some(function (tag) {
+                    return tag.toLowerCase().indexOf(activeFilter.toLowerCase()) !== -1;
+                });
+            });
+
+        gridEl.textContent = '';
+        visible.forEach(function (project) {
+            const card = document.createElement('article');
+            card.className = 'pj-card';
+            card.setAttribute('data-testid', 'project-card-' + project.id);
+
+            const top = document.createElement('div');
+            const media = document.createElement('div');
+            media.className = 'pj-media';
+            media.appendChild(createMediaNode(project));
+            if (PROJECT_IMAGES[project.id] && !failedImages[project.id]) {
+                const hint = document.createElement('span');
+                hint.className = 'pj-media-hint';
+                hint.textContent = PROJECTS_COPY[currentLang].viewLarger;
+                media.appendChild(hint);
             }
-        };
+            top.appendChild(media);
 
-        if (motionQuery.matches) {
-            finishClose();
-        } else {
-            closeTimer = window.setTimeout(finishClose, 280);
-        }
+            const tagsEl = document.createElement('div');
+            tagsEl.className = 'pj-tags';
+            renderTagsInto(tagsEl, project.tags);
+            top.appendChild(tagsEl);
+
+            const foot = document.createElement('div');
+            foot.className = 'pj-card-foot';
+            const title = document.createElement('h3');
+            title.className = 'pj-card-title';
+            title.textContent = project.title[currentLang];
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'pj-arrow-btn';
+            btn.setAttribute('aria-label', 'Open ' + project.title[currentLang]);
+            btn.innerHTML =
+                '<svg class="pj-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>' +
+                '<svg class="pj-arrow-upright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>';
+
+            btn.addEventListener('click', function (e) {
+                e.stopPropagation();
+                openDialog(project, btn);
+            });
+            card.addEventListener('click', function () {
+                openDialog(project, btn);
+            });
+
+            foot.appendChild(title);
+            foot.appendChild(btn);
+            card.appendChild(top);
+            card.appendChild(foot);
+            gridEl.appendChild(card);
+        });
     }
 
-    // Bind explicit Explore Project / preview triggers
-    document.querySelectorAll('[data-open-project]').forEach(function (btn) {
-        btn.addEventListener('click', function (e) {
-            e.stopPropagation();
-            const id = btn.getAttribute('data-open-project');
-            openProjectModal(id, btn);
+    function applyProjectsLang(lang) {
+        currentLang = lang === 'am' ? 'am' : 'en';
+        const t = PROJECTS_COPY[currentLang];
+        const titleEl = document.getElementById('projects-title');
+        const prefixEl = document.getElementById('projects-title-prefix');
+        const italicEl = document.getElementById('projects-title-italic');
+        const viewAllLabel = document.getElementById('pj-view-all-label');
+        if (titleEl) titleEl.setAttribute('lang', currentLang);
+        if (prefixEl) prefixEl.textContent = t.prefix;
+        if (italicEl) italicEl.textContent = t.italic;
+        if (viewAllLabel) viewAllLabel.textContent = t.viewAll;
+        renderFilters();
+        renderGrid();
+        if (selectedProject) renderDialog(selectedProject);
+    }
+
+    if (viewAllBtn) {
+        viewAllBtn.addEventListener('click', function () {
+            if (activeFilter !== 'All') {
+                activeFilter = 'All';
+                renderFilters();
+                renderGrid();
+            } else {
+                openDialog(PROJECTS_DATA[0], viewAllBtn);
+            }
         });
+    }
+
+    dialogMedia.addEventListener('click', function () {
+        if (selectedProject) openZoom(selectedProject);
     });
-
-    // Make the entire card surface clickable (excluding external links)
-    document.querySelectorAll('[data-project-card]').forEach(function (card) {
-        card.addEventListener('click', function (e) {
-            if (e.target.closest('a, [data-stop-card-click], button')) return;
-            const id = card.getAttribute('data-project-card');
-            const cta = card.querySelector('.case-study-cta');
-            openProjectModal(id, cta || card);
-        });
+    if (zoomClose) zoomClose.addEventListener('click', function (e) {
+        e.stopPropagation();
+        closeZoom();
     });
-
-    closeBtn.addEventListener('click', closeProjectModal);
-    footerCloseBtn.addEventListener('click', closeProjectModal);
-    prevBtn.addEventListener('click', function () { renderProject(currentIndex - 1); });
-    nextBtn.addEventListener('click', function () { renderProject(currentIndex + 1); });
-
-    modal.addEventListener('click', function (e) {
-        if (e.target === modal) closeProjectModal();
+    if (zoomOverlay) zoomOverlay.addEventListener('click', function () {
+        closeZoom();
     });
-
+    dialogClose.addEventListener('click', closeDialog);
+    dialogDone.addEventListener('click', closeDialog);
+    dialogEl.addEventListener('click', function (e) {
+        if (e.target === dialogEl) closeDialog();
+    });
     document.addEventListener('keydown', function (e) {
-        if (modal.hidden) return;
-        if (e.key === 'Escape') {
-            closeProjectModal();
+        if (zoomOverlay && !zoomOverlay.hidden && e.key === 'Escape') {
+            closeZoom();
             return;
         }
-        // Simple focus trap inside open modal
-        if (e.key === 'Tab' && dialog) {
-            const focusables = Array.from(
-                dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
-            ).filter(function (el) {
-                return el.offsetParent !== null;
-            });
-            if (focusables.length === 0) return;
-            const first = focusables[0];
-            const last = focusables[focusables.length - 1];
-            if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first.focus();
-            }
+        if (!selectedProject) return;
+        if (e.key === 'Escape') {
+            closeDialog();
         }
     });
+
+    window.addEventListener('portfolio:langchange', function (e) {
+        applyProjectsLang(e && e.detail ? e.detail : 'en');
+    });
+    applyProjectsLang(currentLang);
 })();
 </script>
 
@@ -8502,13 +7397,12 @@ footer a:hover {
         });
     });
 
-    // Projects flagship case studies & secondary strip staggered
-    document.querySelectorAll('.case-study-grid .case-study-card').forEach(function (el, i) {
-        targets.push(mark(el, 'reveal-scale', i * 110));
-    });
-    document.querySelectorAll('.projects-archive-row .project-mini-card').forEach(function (el, i) {
-        targets.push(mark(el, 'reveal-up', 80 + i * 90));
-    });
+    // Projects header, filter bar & grid container
+    targets.push(mark(document.querySelector('.pj-dash'), 'reveal-label', 0));
+    targets.push(mark(document.querySelector('.pj-title'), 'reveal-up', 50));
+    targets.push(mark(document.querySelector('.pj-view-all'), 'reveal-up', 90));
+    targets.push(mark(document.querySelector('.pj-filters'), 'reveal-up', 120));
+    targets.push(mark(document.querySelector('.pj-grid'), 'reveal-up', 160));
 
     // Gallery cards staggered
     document.querySelectorAll('.gallery-bento .gallery-card').forEach(function (el, i) {
