@@ -3465,62 +3465,297 @@ html[data-theme="dark"] .gl-counter-current {
     }
 }
 
-/* EXPERIENCE */
+/* EXPERIENCE — SCROLL-DRIVEN VERTICAL TIMELINE */
 
-.experience-section {
-    background: var(--background-alt);
-    border-top: 1px solid var(--border);
-    padding: 96px 0;
+#experience.exp-section {
+    position: relative;
+    width: 100%;
+    background: #07080c;
+    color: #ffffff;
+    padding: 112px 0 144px;
+    overflow: hidden;
 }
 
-.experience-list {
-    display: flex;
-    flex-direction: column;
-    border-top: 1px solid var(--border);
+html[data-theme="dark"] #experience.exp-section {
+    background: #000000;
 }
 
-.experience-item {
+.exp-glow {
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: 33.3333%;
+    width: 520px;
+    height: 520px;
+    border-radius: 999px;
+    opacity: 0.2;
+}
+
+.exp-glow--light {
+    filter: blur(130px);
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.55), transparent 70%);
+}
+
+html[data-theme="dark"] .exp-glow--light {
+    display: none;
+}
+
+.exp-glow--dark {
+    display: none;
+    filter: blur(135px);
+    background: radial-gradient(circle, rgba(255, 32, 32, 0.55), rgba(255, 89, 61, 0.2) 48%, transparent 72%);
+}
+
+html[data-theme="dark"] .exp-glow--dark {
+    display: block;
+}
+
+.exp-inner {
+    position: relative;
+    z-index: 10;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.exp-dash {
+    width: 32px;
+    height: 2px;
+    background: #404040;
+    margin-bottom: 20px;
+}
+
+html[data-theme="dark"] .exp-dash {
+    background: #ff2020;
+    box-shadow: 0 0 10px rgba(255, 32, 32, 0.6);
+}
+
+.exp-title {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+    font-size: clamp(36px, 4.4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: #ffffff;
+    margin: 0;
+}
+
+.exp-title[lang="am"] {
+    font-family: 'Noto Serif Ethiopic', 'Noto Sans Ethiopic', serif;
+    letter-spacing: 0;
+}
+
+.exp-subtitle {
+    margin: 12px 0 0;
+    color: #a3a3a3;
+    font-size: clamp(14px, 1.3vw, 16px);
+    line-height: 1.6;
+    max-width: 36rem;
+}
+
+html[data-theme="dark"] .exp-subtitle {
+    color: #b0b0b0;
+}
+
+.exp-subtitle[lang="am"] {
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+}
+
+.exp-timeline {
+    margin: 64px auto 0;
+    position: relative;
+    max-width: 56rem;
+}
+
+.exp-item {
+    position: relative;
     display: grid;
-    grid-template-columns: 230px 1fr;
-    gap: 28px;
-    padding: 28px 0;
-    border-bottom: 1px solid var(--border);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 32px;
+    padding-bottom: 64px;
 }
 
-.experience-period {
+.exp-item:last-child {
+    padding-bottom: 0;
+}
+
+.exp-period-col {
+    grid-column: span 3 / span 3;
+    text-align: right;
+    padding-top: 4px;
+}
+
+.exp-period {
+    font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--blue);
-    margin-bottom: 6px;
+    letter-spacing: 0.15em;
+    color: #737373;
+    font-variant-numeric: tabular-nums;
 }
 
-.experience-place {
-    font-size: 13.5px;
-    color: var(--muted);
+html[data-theme="dark"] .exp-period {
+    color: #b0b0b0;
 }
 
-.experience-role {
-    font-family: var(--font-display);
-    font-size: 19px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 8px;
-    letter-spacing: -0.015em;
+.exp-spine-col {
+    grid-column: span 1 / span 1;
+    display: flex;
+    justify-content: center;
+    position: relative;
 }
 
-.experience-summary {
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--text-secondary);
-    max-width: 68ch;
-    margin-bottom: 12px;
+.exp-track {
+    position: absolute;
+    top: 12px;
+    bottom: -64px;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
 }
 
-.experience-tags {
-    font-size: 12.5px;
-    color: var(--muted);
+.exp-track-fill {
+    width: 100%;
+    height: 0%;
+    background: linear-gradient(180deg, #60a5fa 0%, #2563eb 100%);
+    box-shadow: 0 0 12px #3b82f6;
+    transition: height 300ms ease-out;
+}
+
+html[data-theme="dark"] .exp-track-fill {
+    background: linear-gradient(180deg, #ff2020 0%, #ff593d 55%, #ff806d 100%);
+    box-shadow: 0 0 12px #ff2020;
+}
+
+.exp-node {
+    position: relative;
+    z-index: 10;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    margin-top: 6px;
+    border: 2px solid #404040;
+    background: #07080c;
+    transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+
+html[data-theme="dark"] .exp-node {
+    background: #000000;
+}
+
+.exp-node.is-active {
+    background: #ffffff;
+    border-color: #60a5fa;
+    box-shadow: 0 0 14px rgba(96, 165, 250, 0.95);
+}
+
+html[data-theme="dark"] .exp-node.is-active {
+    background: #ffffff;
+    border-color: #ff2020;
+    box-shadow: 0 0 14px rgba(255, 32, 32, 0.95);
+}
+
+.exp-content-col {
+    grid-column: span 8 / span 8;
+}
+
+.exp-role {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+    font-size: clamp(24px, 2.5vw, 28px);
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin: 0;
+}
+
+.exp-role[lang="am"] {
+    font-family: 'Noto Serif Ethiopic', 'Noto Sans Ethiopic', serif;
+    letter-spacing: 0;
+}
+
+.exp-company {
+    font-size: 14px;
+    font-weight: 500;
+    color: #a3a3a3;
+    margin: 2px 0 14px;
+}
+
+html[data-theme="dark"] .exp-company {
+    color: #ff806d;
+}
+
+.exp-desc {
+    color: #a3a3a3;
+    font-size: clamp(14px, 1.25vw, 15px);
+    line-height: 1.65;
+    max-width: 42rem;
+    margin: 0 0 20px;
+}
+
+html[data-theme="dark"] .exp-desc {
+    color: #b0b0b0;
+}
+
+.exp-desc[lang="am"] {
+    font-family: 'Noto Sans Ethiopic', sans-serif;
+}
+
+.exp-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.exp-tag {
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #d4d4d4;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+html[data-theme="dark"] .exp-tag {
+    background: #0a0a0a;
+    color: #b0b0b0;
+}
+
+@media (max-width: 767px) {
+    #experience.exp-section {
+        padding: 96px 0 112px;
+    }
+
+    .exp-inner {
+        padding: 0 24px;
+    }
+
+    .exp-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding-bottom: 52px;
+    }
+
+    .exp-period-col {
+        grid-column: span 1 / span 1;
+        text-align: left;
+        padding-top: 0;
+    }
+
+    .exp-spine-col {
+        display: none;
+    }
+
+    .exp-content-col {
+        grid-column: span 1 / span 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .exp-track-fill,
+    .exp-node {
+        transition: none;
+    }
 }
 
 /* CONTACT */
@@ -3830,21 +4065,7 @@ footer a:hover {
 
 
 
-    .experience-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 16px;
-        margin-bottom: 36px;
-    }
 
-    .experience-header .section-description {
-        max-width: 60ch;
-    }
-
-    .experience-item {
-        grid-template-columns: 1fr;
-        gap: 10px;
-    }
 }
 
 @media(max-width:960px) {
@@ -4825,65 +5046,23 @@ footer a:hover {
 
 <!-- EXPERIENCE -->
 
-<section id="experience" class="experience-section" aria-labelledby="experience-title">
+<section id="experience" class="exp-section" data-testid="experience-section" aria-labelledby="experience-title">
 
-    <div class="container">
+    <div class="exp-glow exp-glow--light" aria-hidden="true"></div>
+    <div class="exp-glow exp-glow--dark" aria-hidden="true"></div>
 
-        <div class="experience-header">
-            <div class="experience-header-copy">
-                <p class="section-label">05 / EXPERIENCE</p>
-                <h2 id="experience-title" class="section-title">Learning & building timeline.</h2>
-            </div>
-            <p class="section-description">
-                Hands-on academic coursework, personal software builds, and steady progress across web and programming fundamentals.
-            </p>
-        </div>
+    <div class="exp-inner">
 
-        <div class="experience-list">
+        <div class="exp-dash" aria-hidden="true"></div>
+        <h2 id="experience-title" class="exp-title" lang="en">
+            <span id="exp-title-prefix">Development </span>
+            <span class="font-serif-italic" id="exp-title-italic">Journey</span>
+        </h2>
+        <p class="exp-subtitle" id="exp-subtitle" lang="en">
+            Experiences that shaped the way I design, develop, and deliver the web.
+        </p>
 
-            <article class="experience-item">
-                <div>
-                    <p class="experience-period">Present</p>
-                    <p class="experience-place">Arba Minch, Ethiopia</p>
-                </div>
-                <div>
-                    <h3 class="experience-role">Student & Aspiring Full-Stack Developer</h3>
-                    <p class="experience-summary">
-                        Developing practical software and responsive web projects while expanding into JavaScript interactivity, React components, and Supabase backend fundamentals.
-                    </p>
-                    <p class="experience-tags">HTML · CSS · JavaScript · React · C++ · Supabase</p>
-                </div>
-            </article>
-
-            <article class="experience-item">
-                <div>
-                    <p class="experience-period">Academic & Self-Study</p>
-                    <p class="experience-place">C++ Programming</p>
-                </div>
-                <div>
-                    <h3 class="experience-role">Structured Console Applications</h3>
-                    <p class="experience-summary">
-                        Built the Employee Payroll Management System to practice modeling employee records, working hours, and weekly salary calculations using arrays, structures, and clear control flow.
-                    </p>
-                    <p class="experience-tags">C++ · Data Structures · Problem Solving</p>
-                </div>
-            </article>
-
-            <article class="experience-item">
-                <div>
-                    <p class="experience-period">Independent Projects</p>
-                    <p class="experience-place">Web Development</p>
-                </div>
-                <div>
-                    <h3 class="experience-role">Personal Portfolio & Responsive Showcases</h3>
-                    <p class="experience-summary">
-                        Designed, iterated on, and tested this portfolio website along with the Hometown Responsive Showcase—focusing on readable typography, accessible navigation, and contact form validation.
-                    </p>
-                    <p class="experience-tags">Semantic HTML · Responsive CSS · Interactive JS</p>
-                </div>
-            </article>
-
-        </div>
+        <div class="exp-timeline" id="exp-timeline"></div>
 
     </div>
 
@@ -6658,6 +6837,185 @@ footer a:hover {
 })();
 </script>
 
+<!-- EXPERIENCE TIMELINE SCRIPT -->
+
+<script>
+(function () {
+    const EXPERIENCE_COPY = {
+        en: {
+            prefix: 'Development ',
+            italic: 'Journey',
+            subtitle: 'Experiences that shaped the way I design, develop, and deliver the web.'
+        },
+        am: {
+            prefix: 'የልማት ',
+            italic: 'ጉዞ',
+            subtitle: 'ዲዛይን የማደርግበትን፣ የምገነባበትን እና ዌብ የማቀርብበትን መንገድ የቀረጹ ልምዶች።'
+        }
+    };
+
+    const EXPERIENCE_DATA = [
+        {
+            id: 'exp-1',
+            period: '2025 — Present',
+            role: { en: 'Frontend Developer', am: 'ፍሮንትኤንድ ዲቨሎፐር' },
+            company: 'Personal Projects',
+            description: {
+                en: 'Built responsive landing pages and small web apps from my own designs, with smooth animations and attention to load performance.',
+                am: 'ከራሴ ዲዛይኖች ምላሽ ሰጪ ድረ-ገጾችን እና አነስተኛ ዌብ መተግበሪያዎችን በለስላሳ አኒሜሽን እና ለፍጥነት ትኩረት በመስጠት ገንብቻለሁ።'
+            },
+            tags: ['HTML5', 'CSS3', 'JavaScript']
+        },
+        {
+            id: 'exp-2',
+            period: '2026 — Present',
+            role: { en: 'Fullstack Developer', am: 'ፉልስታክ ዲቨሎፐር' },
+            company: 'Personal Projects',
+            description: {
+                en: 'Built a personal full-stack project with component interfaces, REST APIs, and a database schema, from data design to the front end.',
+                am: 'ከዳታ ዲዛይን እስከ ፊት ገጽ ድረስ የኮምፖነንት በይነገጾችን፣ REST API እና የዳታቤዝ መዋቅር ያካተተ የግል ፉልስታክ ፕሮጀክት ገንብቻለሁ።'
+            },
+            tags: ['React', 'Supabase', 'Backend']
+        },
+        {
+            id: 'exp-3',
+            period: '2026 — Present',
+            role: { en: 'Web Development', am: 'ዌብ ልማት' },
+            company: 'Personal Projects',
+            description: {
+                en: 'Practiced turning Figma designs into modular, responsive pages with clean animations and semantic markup.',
+                am: 'የFigma ዲዛይኖችን በንጹህ አኒሜሽን እና ትርጉም ባለው HTML መዋቅር ወደ ሞጁላር እና ምላሽ ሰጪ ገጾች መቀየርን ተለማምጃለሁ።'
+            },
+            tags: ['HTML', 'CSS', 'JavaScript']
+        }
+    ];
+
+    const timelineEl = document.getElementById('exp-timeline');
+    const titleEl = document.getElementById('experience-title');
+    const prefixEl = document.getElementById('exp-title-prefix');
+    const italicEl = document.getElementById('exp-title-italic');
+    const subEl = document.getElementById('exp-subtitle');
+    if (!timelineEl) return;
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let currentLang = window.__portfolioLang === 'am' ? 'am' : 'en';
+    const nodeEls = [];
+    const fillEls = [];
+
+    function escapeHtml(text) {
+        return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function renderItems() {
+        const lastIdx = EXPERIENCE_DATA.length - 1;
+        timelineEl.innerHTML = EXPERIENCE_DATA.map(function (item, idx) {
+            const trackHtml = idx < lastIdx
+                ? '<div class="exp-track" aria-hidden="true"><div class="exp-track-fill" data-exp-fill="' + idx + '"></div></div>'
+                : '';
+            const tagsHtml = item.tags.map(function (tag) {
+                return '<span class="exp-tag">' + escapeHtml(tag) + '</span>';
+            }).join('');
+
+            return (
+                '<article class="exp-item" data-testid="experience-item-' + escapeHtml(item.id) + '">' +
+                    '<div class="exp-period-col">' +
+                        '<span class="exp-period">' + escapeHtml(item.period) + '</span>' +
+                    '</div>' +
+                    '<div class="exp-spine-col" aria-hidden="true">' +
+                        trackHtml +
+                        '<div class="exp-node" data-exp-node="' + idx + '"></div>' +
+                    '</div>' +
+                    '<div class="exp-content-col">' +
+                        '<h3 class="exp-role" lang="' + currentLang + '">' + escapeHtml(item.role[currentLang]) + '</h3>' +
+                        '<div class="exp-company">' + escapeHtml(item.company) + '</div>' +
+                        '<p class="exp-desc" lang="' + currentLang + '">' + escapeHtml(item.description[currentLang]) + '</p>' +
+                        '<div class="exp-tags">' + tagsHtml + '</div>' +
+                    '</div>' +
+                '</article>'
+            );
+        }).join('');
+
+        nodeEls.length = 0;
+        fillEls.length = 0;
+        timelineEl.querySelectorAll('[data-exp-node]').forEach(function (el) { nodeEls.push(el); });
+        timelineEl.querySelectorAll('[data-exp-fill]').forEach(function (el) { fillEls.push(el); });
+        updateTimelineProgress();
+    }
+
+    function updateTimelineProgress() {
+        let lineProgress = 1;
+        if (!motionQuery.matches) {
+            const rect = timelineEl.getBoundingClientRect();
+            const vh = window.innerHeight || 800;
+            const start = vh * 0.75;
+            const end = vh * 0.2;
+            const raw = (start - rect.top) / (rect.height + (start - end));
+            lineProgress = Math.max(0.18, Math.min(1, raw));
+        }
+
+        const denom = Math.max(1, EXPERIENCE_DATA.length - 1);
+        nodeEls.forEach(function (nodeEl, idx) {
+            const threshold = idx / denom;
+            nodeEl.classList.toggle('is-active', lineProgress >= threshold - 0.05);
+        });
+
+        fillEls.forEach(function (fillEl, idx) {
+            const pct = Math.max(0, Math.min(100, ((lineProgress - idx * 0.4) / 0.5) * 100));
+            fillEl.style.height = pct.toFixed(2) + '%';
+        });
+    }
+
+    let initialized = false;
+
+    function updateItemsLanguage() {
+        EXPERIENCE_DATA.forEach(function (item) {
+            const card = timelineEl.querySelector('[data-testid="experience-item-' + item.id + '"]');
+            if (!card) return;
+            const roleEl = card.querySelector('.exp-role');
+            const descEl = card.querySelector('.exp-desc');
+            if (roleEl) {
+                roleEl.setAttribute('lang', currentLang);
+                roleEl.textContent = item.role[currentLang];
+            }
+            if (descEl) {
+                descEl.setAttribute('lang', currentLang);
+                descEl.textContent = item.description[currentLang];
+            }
+        });
+    }
+
+    function applyExperienceLang(lang) {
+        currentLang = lang === 'am' ? 'am' : 'en';
+        const c = EXPERIENCE_COPY[currentLang];
+        if (titleEl) titleEl.setAttribute('lang', currentLang);
+        if (prefixEl) prefixEl.textContent = c.prefix;
+        if (italicEl) italicEl.textContent = c.italic;
+        if (subEl) {
+            subEl.setAttribute('lang', currentLang);
+            subEl.textContent = c.subtitle;
+        }
+        if (!initialized) {
+            renderItems();
+            initialized = true;
+        } else {
+            updateItemsLanguage();
+        }
+    }
+
+    window.addEventListener('scroll', updateTimelineProgress, { passive: true });
+    window.addEventListener('resize', updateTimelineProgress, { passive: true });
+    window.addEventListener('portfolio:langchange', function (e) {
+        applyExperienceLang(e && e.detail ? e.detail : 'en');
+    });
+
+    applyExperienceLang(currentLang);
+})();
+</script>
+
 <!-- PROJECT DETAILS LIGHTBOX DIALOG -->
 
 <div id="project-detail-modal" class="pj-dialog-backdrop" role="dialog" aria-modal="true" aria-labelledby="pj-dialog-title" hidden>
@@ -7337,9 +7695,12 @@ footer a:hover {
     targets.push(mark(document.querySelector('.gl-canvas-wrap'), 'reveal-up', 140));
     targets.push(mark(document.querySelector('.gl-caption'), 'reveal-up', 180));
 
-    // Experience timeline rows staggered
-    document.querySelectorAll('.experience-list .experience-item').forEach(function (el, i) {
-        targets.push(mark(el, 'reveal-up', i * 90));
+    // Experience header & timeline rows staggered
+    targets.push(mark(document.querySelector('.exp-dash'), 'reveal-label', 0));
+    targets.push(mark(document.querySelector('.exp-title'), 'reveal-up', 50));
+    targets.push(mark(document.querySelector('.exp-subtitle'), 'reveal-desc', 100));
+    document.querySelectorAll('.exp-timeline .exp-item').forEach(function (el, i) {
+        targets.push(mark(el, 'reveal-up', 120 + i * 90));
     });
 
     // Contact box
