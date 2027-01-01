@@ -3239,462 +3239,229 @@ html[data-theme="dark"] .pj-dialog-done:hover {
     }
 }
 
-/* GALLERY */
+/* GALLERY — WAVE-WARPED HORIZONTAL CANVAS RIBBON */
 
-.gallery-section {
+#gallery.gl-section {
     position: relative;
-    background:
-        radial-gradient(ellipse 44% 52% at 10% 14%, rgba(255, 255, 255, 0.048) 0%, transparent 68%),
-        var(--background-alt);
-    border-top: 1px solid var(--border);
-    padding: 96px 0;
+    width: 100%;
+    background: #ffffff;
+    color: #171717;
+    padding: 96px 0 128px;
+    overflow: hidden;
+    user-select: none;
 }
 
-.gallery-header,
-.experience-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 32px;
-    margin-bottom: 48px;
+html[data-theme="dark"] #gallery.gl-section {
+    background: #0a0a0a;
+    color: #ffffff;
 }
 
-.gallery-header-copy,
-.experience-header-copy {
-    max-width: 560px;
+.gl-dark-glow {
+    pointer-events: none;
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 680px;
+    height: 320px;
+    border-radius: 999px;
+    opacity: 0.18;
+    filter: blur(130px);
+    background: radial-gradient(ellipse, rgba(255, 32, 32, 0.45), rgba(255, 89, 61, 0.14) 55%, transparent 75%);
+    z-index: 0;
 }
 
-.gallery-header .section-title,
-.experience-header .section-title {
-    margin-bottom: 0;
+html[data-theme="dark"] .gl-dark-glow {
+    display: block;
 }
 
-.gallery-header .section-description,
-.experience-header .section-description {
-    max-width: 44ch;
+.gl-header {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto 24px;
+    padding: 0 24px;
+}
+
+.gl-dash {
+    width: 32px;
+    height: 2px;
+    background: #d4d4d4;
+    margin-bottom: 20px;
+}
+
+html[data-theme="dark"] .gl-dash {
+    background: #ff2020;
+    box-shadow: 0 0 10px rgba(255, 32, 32, 0.6);
+}
+
+.gl-title {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+    font-size: clamp(34px, 4.4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+    color: #0a0a0a;
     margin: 0;
 }
 
-.gallery-bento {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+html[data-theme="dark"] .gl-title {
+    color: #ffffff;
 }
 
-.gallery-card {
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    background: var(--surface);
-    overflow: hidden;
-    transition: border-color var(--transition-fast), transform var(--transition-fast);
+.gl-title[lang="am"] {
+    font-family: 'Noto Serif Ethiopic', 'Noto Sans Ethiopic', serif;
+    letter-spacing: 0;
 }
 
-.gallery-card--wide {
-    grid-column: span 2;
+.gl-subtitle {
+    margin-top: 12px;
+    color: #737373;
+    font-size: clamp(14px, 1.3vw, 16px);
+    line-height: 1.6;
+    max-width: 32rem;
 }
 
-.gallery-card:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-2px);
+html[data-theme="dark"] .gl-subtitle {
+    color: #b0b0b0;
 }
 
-.media-trigger {
-    position: relative;
-    display: block;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: linear-gradient(155deg, #120d0e 0%, #0a0708 100%);
-    cursor: zoom-in;
-    overflow: hidden;
-    text-align: left;
-    color: inherit;
-    font: inherit;
-    border-bottom: 1px solid var(--border);
+.gl-subtitle[lang="am"] {
+    font-family: 'Noto Sans Ethiopic', sans-serif;
 }
 
-.media-trigger:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: -2px;
-}
-
-.media-frame {
+.gl-canvas-wrap {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    background: linear-gradient(145deg, #141419 0%, #08080c 100%);
+    height: 420px;
+    cursor: grab;
+    touch-action: pan-y;
 }
 
-@media(min-width: 961px) {
-    .gallery-bento .media-frame,
-    .gallery-bento .journey-diagram {
-        aspect-ratio: auto;
-        height: 286px;
-    }
+.gl-canvas-wrap.is-dragging {
+    cursor: grabbing;
 }
 
-.gallery-card--wide .media-frame {
-    aspect-ratio: 16 / 9;
-}
-
-@media(min-width: 961px) {
-    .gallery-card--wide .media-frame {
-        aspect-ratio: auto;
-        height: 286px;
-    }
-}
-
-.media-frame img {
+.gl-canvas {
     width: 100%;
     height: 100%;
-    object-fit: cover;
     display: block;
-    transition: transform 420ms var(--ease-out), filter 260ms ease;
 }
 
-.media-trigger:hover .media-frame img,
-.media-trigger:focus-visible .media-frame img {
-    transform: scale(1.045);
-}
-
-.media-frame::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 52%, rgba(11, 11, 14, 0.72) 100%);
-    pointer-events: none;
-    opacity: 0.85;
-    transition: opacity 220ms ease;
-}
-
-.media-trigger:hover .media-frame::after {
-    opacity: 0.45;
-}
-
-.media-fallback {
-    display: none;
-    position: absolute;
-    inset: 0;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 24px;
+.gl-caption {
+    position: relative;
+    z-index: 10;
+    max-width: 28rem;
+    margin: -8px auto 0;
+    padding: 0 24px;
     text-align: center;
-    background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.096), transparent 60%), #101014;
-    color: var(--text-secondary);
 }
 
-.media-fallback strong {
-    font-family: var(--font-display);
-    font-size: 15px;
-    color: var(--text);
+.gl-active-title {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Ethiopic', sans-serif;
+    font-size: clamp(16px, 1.6vw, 18px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #0a0a0a;
+    margin: 0;
+    transition: opacity 180ms ease;
 }
 
-.media-frame.is-img-fallback img {
-    display: none;
+html[data-theme="dark"] .gl-active-title {
+    color: #ffffff;
 }
 
-.media-frame.is-img-fallback .media-fallback {
-    display: flex;
-}
-
-.media-expand-hint {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    z-index: 2;
-    width: 34px;
-    height: 34px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(11, 11, 14, 0.76);
-    backdrop-filter: blur(8px);
-    color: var(--text);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transform: translateY(-4px);
-    transition: opacity 200ms ease, transform 200ms ease;
-    pointer-events: none;
-}
-
-.media-trigger:hover .media-expand-hint,
-.media-trigger:focus-visible .media-expand-hint {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Development Journey conceptual visual card */
-.journey-diagram {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-    background:
-        radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.108), transparent 58%),
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        #0d080a;
-    background-size: auto, 28px 28px, 28px 28px, auto;
-}
-
-.journey-diagram-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: var(--muted);
-}
-
-.journey-steps {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-}
-
-.journey-step {
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: rgba(22, 22, 25, 0.88);
-    transition: border-color var(--transition-fast), transform var(--transition-fast);
-}
-
-.gallery-card:hover .journey-step {
-    border-color: rgba(255, 255, 255, 0.265);
-}
-
-.journey-step-num {
-    display: block;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 11px;
-    color: var(--blue);
-    margin-bottom: 4px;
-    font-variant-numeric: tabular-nums;
-}
-
-.journey-step-title {
-    display: block;
-    font-family: var(--font-display);
+.gl-active-sub {
     font-size: 13px;
-    font-weight: 600;
-    color: var(--text);
+    color: #737373;
+    margin: 4px 0 0;
 }
 
-.gallery-meta {
-    padding: 20px 22px 22px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
+html[data-theme="dark"] .gl-active-sub {
+    color: #b0b0b0;
 }
 
-.gallery-kicker {
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 8px;
-}
-
-.gallery-kicker strong {
-    color: var(--blue);
-    font-weight: 600;
-}
-
-.gallery-title {
-    font-family: var(--font-display);
-    font-size: 17px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 6px;
-}
-
-.gallery-desc {
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--text-secondary);
-    margin-bottom: 0;
-}
-
-/* Fullscreen Lightbox Modal */
-.media-lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 500;
-    display: flex;
+.gl-controls {
+    margin-top: 14px;
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    padding: 24px;
-    background: rgba(8, 8, 11, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    gap: 16px;
 }
 
-.media-lightbox[hidden] {
-    display: none;
-}
-
-.lightbox-panel {
-    position: relative;
-    width: 100%;
-    max-width: 1060px;
-    max-height: 92vh;
-    display: flex;
-    flex-direction: column;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-strong);
-    background: #08080c;
-    overflow: hidden;
-    box-shadow: 0 32px 96px rgba(0, 0, 0, 0.65);
-    animation: lightboxReveal 200ms var(--ease-out);
-}
-
-@keyframes lightboxReveal {
-    from {
-        opacity: 0;
-        transform: scale(0.97) translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
-}
-
-.lightbox-media-wrap {
-    position: relative;
-    flex: 1;
-    min-height: 240px;
-    max-height: 68vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #09090b;
-}
-
-.lightbox-img {
-    max-width: 100%;
-    max-height: 68vh;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    display: block;
-}
-
-.lightbox-close {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    z-index: 3;
-    width: 40px;
-    height: 40px;
+.gl-nav-btn {
+    width: 28px;
+    height: 28px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    background: rgba(11, 11, 14, 0.85);
-    color: var(--text);
+    border: 1px solid #e5e5e5;
+    background: transparent;
+    color: #525252;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease;
 }
 
-.lightbox-close:hover,
-.lightbox-close:focus-visible {
-    background: #1f1f25;
-    border-color: var(--blue);
-    outline: none;
+.gl-nav-btn:hover:not(:disabled) {
+    background: #f5f5f5;
+    color: #0a0a0a;
 }
 
-.lightbox-nav {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 3;
-    width: 42px;
-    height: 42px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(11, 11, 14, 0.8);
-    color: var(--text);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+.gl-nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
 }
 
-.lightbox-nav--prev {
-    left: 14px;
+html[data-theme="dark"] .gl-nav-btn {
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #b0b0b0;
 }
 
-.lightbox-nav--next {
-    right: 14px;
+html[data-theme="dark"] .gl-nav-btn:hover:not(:disabled) {
+    background: rgba(255, 32, 32, 0.15);
+    border-color: rgba(255, 32, 32, 0.5);
+    color: #ffffff;
 }
 
-.lightbox-nav:hover,
-.lightbox-nav:focus-visible {
-    background: #1f1f25;
-    border-color: var(--blue);
-    outline: none;
+.gl-nav-btn svg {
+    width: 14px;
+    height: 14px;
 }
 
-.lightbox-footer {
-    padding: 18px 24px 20px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 20px;
-    border-top: 1px solid var(--border);
-}
-
-.lightbox-meta {
+.gl-counter {
+    font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 4px;
-}
-
-.lightbox-meta strong {
-    color: var(--blue);
-    font-weight: 600;
-}
-
-.lightbox-title {
-    font-family: var(--font-display);
-    font-size: 19px;
-    font-weight: 600;
-    color: var(--text);
-    margin-bottom: 4px;
-}
-
-.lightbox-desc {
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--text-secondary);
-    max-width: 68ch;
-}
-
-.lightbox-counter {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 12px;
-    color: var(--muted);
-    white-space: nowrap;
+    letter-spacing: 0.08em;
+    color: #737373;
     font-variant-numeric: tabular-nums;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .media-frame img,
-    .lightbox-panel {
-        animation: none !important;
-        transition: none !important;
+html[data-theme="dark"] .gl-counter {
+    color: #b0b0b0;
+}
+
+.gl-counter-current {
+    color: #3b82f6;
+    font-weight: 600;
+}
+
+html[data-theme="dark"] .gl-counter-current {
+    color: #ff2020;
+}
+
+.gl-counter-sep {
+    margin: 0 6px;
+}
+
+@media (max-width: 640px) {
+    #gallery.gl-section {
+        padding: 76px 0 96px;
+    }
+
+    .gl-canvas-wrap {
+        height: 360px;
     }
 }
 
@@ -4063,7 +3830,6 @@ footer a:hover {
 
 
 
-    .gallery-header,
     .experience-header {
         flex-direction: column;
         align-items: flex-start;
@@ -4071,17 +3837,8 @@ footer a:hover {
         margin-bottom: 36px;
     }
 
-    .gallery-header .section-description,
     .experience-header .section-description {
         max-width: 60ch;
-    }
-
-    .gallery-bento {
-        grid-template-columns: 1fr;
-    }
-
-    .gallery-card--wide {
-        grid-column: span 1;
     }
 
     .experience-item {
@@ -4314,10 +4071,7 @@ footer a:hover {
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3), 0 0 22px rgba(255, 255, 255, 0.042);
 }
 
-.gallery-card:hover {
-    border-color: rgba(255, 255, 255, 0.281);
-    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.34), 0 0 24px rgba(255, 255, 255, 0.048);
-}
+
 
 /* Back-to-top floating button with monochrome progress ring */
 .back-to-top {
@@ -5023,192 +4777,48 @@ footer a:hover {
 
 <!-- GALLERY -->
 
-<section id="gallery" class="gallery-section" aria-labelledby="gallery-title">
+<section id="gallery" class="gl-section" data-testid="gallery-section" aria-labelledby="gallery-title">
 
-    <div class="container">
+    <div class="gl-dark-glow" aria-hidden="true"></div>
 
-        <div class="gallery-header">
-            <div class="gallery-header-copy">
-                <p class="section-label">04 / GALLERY</p>
-                <h2 id="gallery-title" class="section-title">Technology, craft & workspace.</h2>
+    <div class="gl-header">
+        <div class="gl-dash" aria-hidden="true"></div>
+        <h2 id="gallery-title" class="gl-title" lang="en">
+            <span id="gallery-title-prefix">Visual </span>
+            <span class="font-serif-italic" id="gallery-title-italic">Gallery</span>
+        </h2>
+        <p class="gl-subtitle" id="gallery-subtitle" lang="en">
+            Selected snapshots from workspaces, software builds, and creative projects. Scroll or drag to explore.
+        </p>
+    </div>
+
+    <div class="gl-canvas-wrap" id="gl-canvas-wrap">
+        <canvas id="gl-wave-canvas" class="gl-canvas" data-testid="gallery-wave-canvas" aria-label="Interactive wave gallery carousel"></canvas>
+    </div>
+
+    <div class="gl-caption">
+        <h3 class="gl-active-title" id="gl-active-title" data-testid="gallery-active-title"></h3>
+        <p class="gl-active-sub" id="gl-active-sub"></p>
+
+        <div class="gl-controls">
+            <button type="button" class="gl-nav-btn" id="gl-prev-btn" aria-label="Previous gallery item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15 18-6-6 6-6"></path>
+                </svg>
+            </button>
+
+            <div class="gl-counter" id="gl-counter" data-testid="gallery-counter">
+                <span class="gl-counter-current" id="gl-counter-current">02</span>
+                <span class="gl-counter-sep">/</span>
+                <span id="gl-counter-total">09</span>
             </div>
-            <p class="section-description">
-                Curated editorial visuals reflecting my interests in web development, software engineering, and thoughtful design. These are conceptual visuals rather than client or project screenshots.
-            </p>
+
+            <button type="button" class="gl-nav-btn" id="gl-next-btn" aria-label="Next gallery item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6"></path>
+                </svg>
+            </button>
         </div>
-
-        <div class="gallery-bento">
-
-            <article class="gallery-card gallery-card--wide">
-                <button
-                    type="button"
-                    class="media-trigger"
-                    data-lightbox-src="/src/assets/images/gallery_web_workspace_1798041749877.jpg"
-                    data-lightbox-title="Web Development Workspace"
-                    data-lightbox-meta="Web Development · Conceptual Visual"
-                    data-lightbox-desc="Dual-monitor desk pairing dark-mode interface wireframes with structured code in a calm, distraction-free setup."
-                    aria-label="Preview image: Web Development Workspace"
-                >
-                    <div class="media-frame">
-                        <img
-                            src="/src/assets/images/gallery_web_workspace_1798041749877.jpg"
-                            alt="Modern dark developer desk with two monitors showing interface wireframes and code"
-                            loading="lazy"
-                            decoding="async"
-                            referrerpolicy="no-referrer"
-                        >
-                        <div class="media-fallback" aria-hidden="true">
-                            <strong>Web Development Workspace</strong>
-                            <span>Conceptual visual unavailable</span>
-                        </div>
-                        <span class="media-expand-hint" aria-hidden="true">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-                        </span>
-                    </div>
-                </button>
-                <div class="gallery-meta">
-                    <p class="gallery-kicker"><strong>Web Development</strong> · Conceptual Visual</p>
-                    <h3 class="gallery-title">Modern Engineering Workspace</h3>
-                    <p class="gallery-desc">Clean dual-monitor environment balancing visual interface wireframes with focused front-end and full-stack coding.</p>
-                </div>
-            </article>
-
-            <article class="gallery-card">
-                <button
-                    type="button"
-                    class="media-trigger"
-                    data-lightbox-src="/src/assets/images/gallery_cpp_programming_1798041749263.jpg"
-                    data-lightbox-title="Structured Programming Environment"
-                    data-lightbox-meta="Programming · Conceptual Visual"
-                    data-lightbox-desc="Close-up perspective of a dark editor environment representing C++ logic, syntax structure, and problem solving."
-                    aria-label="Preview image: Structured Programming Environment"
-                >
-                    <div class="media-frame">
-                        <img
-                            src="/src/assets/images/gallery_cpp_programming_1798041749263.jpg"
-                            alt="Close-up of dark code editor showing structured programming syntax on a matte monitor"
-                            loading="lazy"
-                            decoding="async"
-                            referrerpolicy="no-referrer"
-                        >
-                        <div class="media-fallback" aria-hidden="true">
-                            <strong>Structured Programming</strong>
-                            <span>Conceptual visual unavailable</span>
-                        </div>
-                        <span class="media-expand-hint" aria-hidden="true">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-                        </span>
-                    </div>
-                </button>
-                <div class="gallery-meta">
-                    <p class="gallery-kicker"><strong>Programming</strong> · Conceptual Visual</p>
-                    <h3 class="gallery-title">Code & Logic Focus</h3>
-                    <p class="gallery-desc">Atmospheric look at structured C++ and algorithmic problem-solving fundamentals.</p>
-                </div>
-            </article>
-
-            <article class="gallery-card">
-                <button
-                    type="button"
-                    class="media-trigger"
-                    data-lightbox-src="/src/assets/images/gallery_tech_network_1798041749129.jpg"
-                    data-lightbox-title="Connected Systems Constellation"
-                    data-lightbox-meta="Technology & Innovation · Conceptual Visual"
-                    data-lightbox-desc="Abstract smoked-glass nodes and silver filaments symbolizing modern software architecture, APIs, and connected systems."
-                    aria-label="Preview image: Connected Systems Constellation"
-                >
-                    <div class="media-frame">
-                        <img
-                            src="/src/assets/images/gallery_tech_network_1798041749129.jpg"
-                            alt="Abstract dark glass nodes connected by thin silver filaments on an obsidian background"
-                            loading="lazy"
-                            decoding="async"
-                            referrerpolicy="no-referrer"
-                        >
-                        <div class="media-fallback" aria-hidden="true">
-                            <strong>Technology & Innovation</strong>
-                            <span>Conceptual visual unavailable</span>
-                        </div>
-                        <span class="media-expand-hint" aria-hidden="true">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-                        </span>
-                    </div>
-                </button>
-                <div class="gallery-meta">
-                    <p class="gallery-kicker"><strong>Technology & Innovation</strong> · Conceptual Visual</p>
-                    <h3 class="gallery-title">Connected Systems</h3>
-                    <p class="gallery-desc">Architectural visualization representing how interfaces, databases, and software ideas interconnect.</p>
-                </div>
-            </article>
-
-            <article class="gallery-card">
-                <button
-                    type="button"
-                    class="media-trigger"
-                    data-lightbox-src="/src/assets/images/gallery_creative_desk_1798041749530.jpg"
-                    data-lightbox-title="Creative Desk & Wireframe Planning"
-                    data-lightbox-meta="Creative Workspace · Conceptual Visual"
-                    data-lightbox-desc="Matte black laptop beside hand-drawn interface sketches and a stylus in a quiet, focused studio environment."
-                    aria-label="Preview image: Creative Desk and Wireframe Planning"
-                >
-                    <div class="media-frame">
-                        <img
-                            src="/src/assets/images/gallery_creative_desk_1798041749530.jpg"
-                            alt="Minimalist dark desk with a matte black laptop, wireframe sketchbook, stylus, and desk lamp"
-                            loading="lazy"
-                            decoding="async"
-                            referrerpolicy="no-referrer"
-                        >
-                        <div class="media-fallback" aria-hidden="true">
-                            <strong>Creative Workspace</strong>
-                            <span>Conceptual visual unavailable</span>
-                        </div>
-                        <span class="media-expand-hint" aria-hidden="true">
-                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-                        </span>
-                    </div>
-                </button>
-                <div class="gallery-meta">
-                    <p class="gallery-kicker"><strong>Creative Workspace</strong> · Conceptual Visual</p>
-                    <h3 class="gallery-title">Sketching & Design Setup</h3>
-                    <p class="gallery-desc">Combining analog layout planning with focused laptop development in a calm dark studio.</p>
-                </div>
-            </article>
-
-            <article class="gallery-card">
-                <div class="journey-diagram" aria-hidden="true">
-                    <div class="journey-diagram-head">
-                        <span>Development Workflow</span>
-                        <span>Study Loop</span>
-                    </div>
-                    <div class="journey-steps">
-                        <div class="journey-step">
-                            <span class="journey-step-num">01</span>
-                            <span class="journey-step-title">Outline & Wireframe</span>
-                        </div>
-                        <div class="journey-step">
-                            <span class="journey-step-num">02</span>
-                            <span class="journey-step-title">Semantic Structure</span>
-                        </div>
-                        <div class="journey-step">
-                            <span class="journey-step-num">03</span>
-                            <span class="journey-step-title">Logic & Styling</span>
-                        </div>
-                        <div class="journey-step">
-                            <span class="journey-step-num">04</span>
-                            <span class="journey-step-title">Test & Refine</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="gallery-meta">
-                    <p class="gallery-kicker"><strong>Development Journey</strong> · Process Study</p>
-                    <h3 class="gallery-title">Learning by Building</h3>
-                    <p class="gallery-desc">My iterative rhythm from rough wireframes and C++ logic exercises to tested responsive interfaces.</p>
-                </div>
-            </article>
-
-        </div>
-
     </div>
 
 </section>
@@ -6601,134 +6211,450 @@ footer a:hover {
 
 <!-- LIGHTBOX PREVIEW -->
 
-<div id="media-lightbox" class="media-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
-    <div class="lightbox-panel">
-        <div class="lightbox-media-wrap">
-            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close image preview">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-            <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Previous image">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-            </button>
-            <img id="lightbox-img" class="lightbox-img" src="" alt="" referrerpolicy="no-referrer">
-            <button type="button" class="lightbox-nav lightbox-nav--next" id="lightbox-next" aria-label="Next image">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-            </button>
-        </div>
-        <div class="lightbox-footer">
-            <div>
-                <p class="lightbox-meta" id="lightbox-meta"></p>
-                <h3 class="lightbox-title" id="lightbox-title"></h3>
-                <p class="lightbox-desc" id="lightbox-desc"></p>
-            </div>
-            <span class="lightbox-counter" id="lightbox-counter">1 / 4</span>
-        </div>
-    </div>
-</div>
+<!-- WAVE GALLERY SCRIPT -->
 
 <script>
 (function () {
-    const triggers = Array.from(document.querySelectorAll('.media-trigger[data-lightbox-src]'));
-    const lightbox = document.getElementById('media-lightbox');
-    const lbImg = document.getElementById('lightbox-img');
-    const lbTitle = document.getElementById('lightbox-title');
-    const lbMeta = document.getElementById('lightbox-meta');
-    const lbDesc = document.getElementById('lightbox-desc');
-    const lbCounter = document.getElementById('lightbox-counter');
-    const lbClose = document.getElementById('lightbox-close');
-    const lbPrev = document.getElementById('lightbox-prev');
-    const lbNext = document.getElementById('lightbox-next');
+    const GALLERY_COPY = {
+        en: {
+            prefix: 'Visual ',
+            italic: 'Gallery',
+            subtitle: 'Selected snapshots from workspaces, software builds, and creative projects. Scroll or drag to explore.',
+            prevLabel: 'Previous gallery item',
+            nextLabel: 'Next gallery item'
+        },
+        am: {
+            prefix: 'ምስላዊ ',
+            italic: 'ጋለሪ',
+            subtitle: 'ከሥራ ቦታዎች፣ ሶፍትዌር ግንባታዎች እና የፈጠራ ፕሮጀክቶች የተመረጡ ምስሎች። ለማሰስ ወደ ታች ይሸብልሉ ወይም ይጎትቱ።',
+            prevLabel: 'የቀደመው የጋለሪ ምስል',
+            nextLabel: 'ቀጣዩ የጋለሪ ምስል'
+        }
+    };
 
-    // Resilient image fallback handler (Zero-Broken-Image Policy)
-    document.querySelectorAll('.media-frame img').forEach(function (img) {
-        img.addEventListener('error', function () {
-            const frame = img.closest('.media-frame');
-            if (frame) frame.classList.add('is-img-fallback');
+    // Uses all 9 real verified images currently inside src/assets/images/ (relative paths work on Vercel & GitHub Pages).
+    // If you add bts_*.jpg studio photos later, replace any entry below with its filename.
+    const GALLERY_DATA = [
+        {
+            id: 'gal-1',
+            indexLabel: '01',
+            aspect: 'portrait',
+            image: 'src/assets/images/bts_code_desk_clean.jpg',
+            title: { en: 'Late-Night Code', am: 'የምሽት ኮድ ሥራ' },
+            subtitle: { en: 'Clean React & TypeScript Build', am: 'React እና TypeScript ግንባታ' }
+        },
+        {
+            id: 'gal-2',
+            indexLabel: '02',
+            aspect: 'portrait',
+            image: 'src/assets/images/bts_wireframe_coffee.jpg',
+            title: { en: 'Wireframe Sketching', am: 'የዋየርፍሬም ንድፍ' },
+            subtitle: { en: 'Planning Flows Before Code', am: 'ከኮድ በፊት የገጽ እቅድ' }
+        },
+        {
+            id: 'gal-3',
+            indexLabel: '03',
+            aspect: 'portrait',
+            image: 'src/assets/images/bts_minimal_desk.jpg',
+            title: { en: 'Minimal Desk Setup', am: 'ቀላል የሥራ ጠረጴዛ' },
+            subtitle: { en: 'Sunlit Creative Workspace', am: 'በብርሃን የተሞላ የሥራ ቦታ' }
+        },
+        {
+            id: 'gal-4',
+            indexLabel: '04',
+            aspect: 'landscape',
+            image: 'src/assets/images/project_arbaminch_web_1798652329673.jpg?v=2',
+            title: { en: 'Arba Minch Website', am: 'አርባ ምንጭ ድረ-ገጽ' },
+            subtitle: { en: 'City Guide & Tourism Concept', am: 'የከተማ መመሪያ እና ቱሪዝም' }
+        },
+        {
+            id: 'gal-5',
+            indexLabel: '05',
+            aspect: 'portrait',
+            image: 'src/assets/images/bts_coding_shoulder.jpg',
+            title: { en: 'Deep Focus Build', am: 'ጥልቅ የኮድ ትኩረት' },
+            subtitle: { en: 'Full-Stack Coding Session', am: 'የሙሉ-ስታክ ልማት ጊዜ' }
+        },
+        {
+            id: 'gal-6',
+            indexLabel: '06',
+            aspect: 'landscape',
+            image: 'src/assets/images/project_medical_finder_1798652330888.jpg',
+            title: { en: 'Arba Minch MedFinder', am: 'አርባ ምንጭ MedFinder' },
+            subtitle: { en: 'Medicine Locator Interface', am: 'የመድኃኒት መፈለጊያ ገጽ' }
+        },
+        {
+            id: 'gal-7',
+            indexLabel: '07',
+            aspect: 'landscape',
+            image: 'src/assets/images/project_addiscraft_shop_1798652330004.jpg',
+            title: { en: 'Addis-Craft Storefront', am: 'Addis-Craft መደብር' },
+            subtitle: { en: 'Modern Ethiopian E-commerce', am: 'ዘመናዊ የኢትዮጵያ ኢ-ኮሜርስ' }
+        },
+        {
+            id: 'gal-8',
+            indexLabel: '08',
+            aspect: 'portrait',
+            image: 'src/assets/images/bts_headphones_studio.jpg',
+            title: { en: 'Sound & Flow', am: 'ድምፅ እና ትኩረት' },
+            subtitle: { en: 'Late-Night Focus Essentials', am: 'የምሽት ትኩረት መሣሪያዎች' }
+        },
+        {
+            id: 'gal-9',
+            indexLabel: '09',
+            aspect: 'landscape',
+            image: 'src/assets/images/project_studylab_app.jpg',
+            title: { en: 'StudyLab Workspace', am: 'StudyLab የጥናት ቦታ' },
+            subtitle: { en: 'Note-Taking & Study Organizer', am: 'የማስታወሻ እና የጥናት አደራጅ' }
+        }
+    ];
+
+    function calculateWaveOffsetY(normalizedX, amplitude, frequency) {
+        return Math.sin(normalizedX * Math.PI * (frequency || 0.25) * 2.2) * (amplitude || 110) * 0.42;
+    }
+
+    const sectionEl = document.getElementById('gallery');
+    const canvasWrap = document.getElementById('gl-canvas-wrap');
+    const canvas = document.getElementById('gl-wave-canvas');
+    const activeTitleEl = document.getElementById('gl-active-title');
+    const activeSubEl = document.getElementById('gl-active-sub');
+    const counterCurrentEl = document.getElementById('gl-counter-current');
+    const counterTotalEl = document.getElementById('gl-counter-total');
+    const prevBtn = document.getElementById('gl-prev-btn');
+    const nextBtn = document.getElementById('gl-next-btn');
+
+    if (!sectionEl || !canvasWrap || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const imagesMap = new Map();
+    const totalCount = GALLERY_DATA.length;
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let currentLang = window.__portfolioLang === 'am' ? 'am' : 'en';
+    let activeIndex = 1;
+    let progress = 1;
+    let targetProgress = 1;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartProgress = 1;
+    let manualOverride = false;
+    let overrideTimer = null;
+    let animRaf = null;
+
+    if (counterTotalEl) {
+        counterTotalEl.textContent = String(totalCount).padStart(2, '0');
+    }
+
+    function updateCaption() {
+        const item = GALLERY_DATA[activeIndex] || GALLERY_DATA[0];
+        if (activeTitleEl) {
+            activeTitleEl.setAttribute('lang', currentLang);
+            activeTitleEl.textContent = item.title[currentLang];
+        }
+        if (activeSubEl) {
+            activeSubEl.setAttribute('lang', currentLang);
+            activeSubEl.textContent = item.subtitle[currentLang];
+        }
+        if (counterCurrentEl) counterCurrentEl.textContent = item.indexLabel;
+        if (prevBtn) prevBtn.disabled = activeIndex === 0;
+        if (nextBtn) nextBtn.disabled = activeIndex === totalCount - 1;
+    }
+
+    function drawGalleryCanvas() {
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const cssWidth = canvas.clientWidth || window.innerWidth;
+        const cssHeight = canvas.clientHeight || 420;
+
+        const targetW = Math.round(cssWidth * dpr);
+        const targetH = Math.round(cssHeight * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+            canvas.width = targetW;
+            canvas.height = targetH;
+        }
+
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, cssWidth, cssHeight);
+
+        const baseCardHeight = Math.min(252, cssHeight * 0.6);
+        const gap = 26;
+
+        const cardGeometries = GALLERY_DATA.map(function (item) {
+            const w = item.aspect === 'landscape' ? baseCardHeight * 1.48 : baseCardHeight * 0.78;
+            return { item: item, w: w, h: baseCardHeight };
         });
-    });
 
-    if (!lightbox || !lbImg || triggers.length === 0) return;
+        const centers = [];
+        let cursor = 0;
+        for (let i = 0; i < cardGeometries.length; i += 1) {
+            const half = cardGeometries[i].w / 2;
+            if (i === 0) {
+                centers.push(0);
+                cursor = half;
+            } else {
+                cursor += gap + half;
+                centers.push(cursor);
+                cursor += half;
+            }
+        }
 
-    let currentIndex = 0;
-    let lastTrigger = null;
+        const p = Math.max(0, Math.min(totalCount - 1, progress));
+        const idx0 = Math.floor(p);
+        const idx1 = Math.min(totalCount - 1, idx0 + 1);
+        const frac = p - idx0;
+        const focusTrackX = centers[idx0] * (1 - frac) + centers[idx1] * frac;
 
-    function renderSlide(index) {
-        const safeIndex = (index + triggers.length) % triggers.length;
-        currentIndex = safeIndex;
-        const btn = triggers[safeIndex];
-        const src = btn.getAttribute('data-lightbox-src') || '';
-        const title = btn.getAttribute('data-lightbox-title') || '';
-        const meta = btn.getAttribute('data-lightbox-meta') || '';
-        const desc = btn.getAttribute('data-lightbox-desc') || '';
-        const imgEl = btn.querySelector('img');
+        const viewportCenterX = cssWidth * 0.5;
+        const baseY = (cssHeight - baseCardHeight) * 0.5;
+        const radius = 18;
+        const reduceMotion = motionQuery.matches;
 
-        lbImg.src = src;
-        lbImg.alt = imgEl ? imgEl.alt : title;
-        lbTitle.textContent = title;
-        lbDesc.textContent = desc;
-        lbCounter.textContent = (safeIndex + 1) + ' / ' + triggers.length;
+        for (let i = 0; i < cardGeometries.length; i += 1) {
+            const geom = cardGeometries[i];
+            const item = geom.item;
+            const w = geom.w;
+            const h = geom.h;
+            const cardCenterX = viewportCenterX + (centers[i] - focusTrackX);
+            const cardLeftX = cardCenterX - w / 2;
+            const cardRightX = cardCenterX + w / 2;
 
-        // Safe meta formatting without HTML injection
-        lbMeta.textContent = '';
-        const parts = meta.split(' · ');
-        if (parts.length > 1) {
-            const strong = document.createElement('strong');
-            strong.textContent = parts[0];
-            lbMeta.appendChild(strong);
-            lbMeta.appendChild(document.createTextNode(' · ' + parts.slice(1).join(' · ')));
+            if (cardRightX < -60 || cardLeftX > cssWidth + 60) continue;
+
+            const img = imagesMap.get(item.id);
+            const slices = Math.max(36, Math.round(w / 6));
+            const sliceW = w / slices;
+
+            const getCornerInset = function (lx) {
+                if (lx < radius) {
+                    const dx = radius - lx;
+                    return radius - Math.sqrt(Math.max(0, radius * radius - dx * dx));
+                }
+                if (w - lx < radius) {
+                    const dx = radius - (w - lx);
+                    return radius - Math.sqrt(Math.max(0, radius * radius - dx * dx));
+                }
+                return 0;
+            };
+
+            const getWaveAt = function (lx) {
+                if (reduceMotion) return 0;
+                const screenX = cardLeftX + lx;
+                const normalizedX = (screenX - viewportCenterX) / (cssWidth * 0.5);
+                return calculateWaveOffsetY(normalizedX, 110, 0.25);
+            };
+
+            ctx.save();
+            ctx.beginPath();
+            for (let s = 0; s <= slices; s += 1) {
+                const lx = s * sliceW;
+                const py = baseY + getWaveAt(lx) + getCornerInset(lx);
+                if (s === 0) ctx.moveTo(cardLeftX + lx, py);
+                else ctx.lineTo(cardLeftX + lx, py);
+            }
+            for (let s = slices; s >= 0; s -= 1) {
+                const lx = s * sliceW;
+                const py = baseY + getWaveAt(lx) + h - getCornerInset(lx);
+                ctx.lineTo(cardLeftX + lx, py);
+            }
+            ctx.closePath();
+            ctx.clip();
+
+            // Proper object-fit: cover source crop so images never stretch across landscape/portrait cards
+            let cropX = 0;
+            let cropY = 0;
+            let cropW = 0;
+            let cropH = 0;
+            const ready = img && img.complete && img.naturalWidth > 0;
+            if (ready) {
+                const imgAspect = img.naturalWidth / img.naturalHeight;
+                const cardAspect = w / h;
+                if (imgAspect > cardAspect) {
+                    cropH = img.naturalHeight;
+                    cropW = cropH * cardAspect;
+                    cropX = (img.naturalWidth - cropW) / 2;
+                } else {
+                    cropW = img.naturalWidth;
+                    cropH = cropW / cardAspect;
+                    cropY = 0;
+                }
+            }
+
+            for (let s = 0; s < slices; s += 1) {
+                const localX = s * sliceW;
+                const drawY = baseY + getWaveAt(localX + sliceW * 0.5);
+                if (ready) {
+                    const sx = cropX + (localX / w) * cropW;
+                    const sw = Math.max(1, (sliceW / w) * cropW);
+                    ctx.drawImage(img, sx, cropY, sw, cropH, cardLeftX + localX, drawY, sliceW + 0.85, h);
+                } else {
+                    ctx.fillStyle = isDark ? '#141414' : '#e2e8f0';
+                    ctx.fillRect(cardLeftX + localX, drawY, sliceW + 0.8, h);
+                }
+            }
+
+            ctx.restore();
+
+            // Subtle crisp card hairline stroke matching Light/Dark themes
+            ctx.save();
+            ctx.beginPath();
+            for (let s = 0; s <= slices; s += 1) {
+                const lx = s * sliceW;
+                const py = baseY + getWaveAt(lx) + getCornerInset(lx);
+                if (s === 0) ctx.moveTo(cardLeftX + lx, py);
+                else ctx.lineTo(cardLeftX + lx, py);
+            }
+            for (let s = slices; s >= 0; s -= 1) {
+                const lx = s * sliceW;
+                const py = baseY + getWaveAt(lx) + h - getCornerInset(lx);
+                ctx.lineTo(cardLeftX + lx, py);
+            }
+            ctx.closePath();
+            ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(15,23,42,0.1)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        ctx.restore();
+    }
+
+    function animateTowardsTarget() {
+        const diff = targetProgress - progress;
+        if (Math.abs(diff) > 0.002 && !motionQuery.matches) {
+            progress += diff * 0.14;
+            const rounded = Math.max(0, Math.min(totalCount - 1, Math.round(progress)));
+            if (rounded !== activeIndex) {
+                activeIndex = rounded;
+                updateCaption();
+            }
+            drawGalleryCanvas();
+            animRaf = window.requestAnimationFrame(animateTowardsTarget);
         } else {
-            lbMeta.textContent = meta;
+            progress = targetProgress;
+            const rounded = Math.max(0, Math.min(totalCount - 1, Math.round(progress)));
+            if (rounded !== activeIndex) {
+                activeIndex = rounded;
+                updateCaption();
+            }
+            drawGalleryCanvas();
+            animRaf = null;
         }
     }
 
-    function openLightbox(index, triggerEl) {
-        lastTrigger = triggerEl || triggers[index];
-        renderSlide(index);
-        lightbox.hidden = false;
-        document.body.style.overflow = 'hidden';
-        lbClose.focus();
+    function stepToIndex(nextIndex) {
+        const clamped = Math.max(0, Math.min(totalCount - 1, nextIndex));
+        manualOverride = true;
+        targetProgress = clamped;
+        progress = clamped;
+        activeIndex = clamped;
+        updateCaption();
+        drawGalleryCanvas();
+        if (overrideTimer) window.clearTimeout(overrideTimer);
+        overrideTimer = window.setTimeout(function () {
+            manualOverride = false;
+        }, 2500);
     }
 
-    function closeLightbox() {
-        if (lightbox.hidden) return;
-        lightbox.hidden = true;
-        document.body.style.overflow = '';
-        if (lastTrigger && typeof lastTrigger.focus === 'function') {
-            lastTrigger.focus();
+    if (prevBtn) prevBtn.addEventListener('click', function () { stepToIndex(activeIndex - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { stepToIndex(activeIndex + 1); });
+
+    canvasWrap.addEventListener('pointerdown', function (e) {
+        isDragging = true;
+        manualOverride = true;
+        dragStartX = e.clientX;
+        dragStartProgress = progress;
+        canvasWrap.classList.add('is-dragging');
+        if (overrideTimer) window.clearTimeout(overrideTimer);
+        try { canvasWrap.setPointerCapture(e.pointerId); } catch (_err) {}
+    });
+
+    canvasWrap.addEventListener('pointermove', function (e) {
+        if (!isDragging) return;
+        const deltaX = e.clientX - dragStartX;
+        const next = Math.max(0, Math.min(totalCount - 1, dragStartProgress - deltaX / 240));
+        progress = next;
+        targetProgress = next;
+        const rounded = Math.round(next);
+        if (rounded !== activeIndex) {
+            activeIndex = rounded;
+            updateCaption();
         }
+        drawGalleryCanvas();
+    });
+
+    function endDrag() {
+        if (!isDragging) return;
+        isDragging = false;
+        canvasWrap.classList.remove('is-dragging');
+        if (overrideTimer) window.clearTimeout(overrideTimer);
+        overrideTimer = window.setTimeout(function () {
+            manualOverride = false;
+        }, 2500);
+    }
+    canvasWrap.addEventListener('pointerup', endDrag);
+    canvasWrap.addEventListener('pointercancel', endDrag);
+    canvasWrap.addEventListener('pointerleave', endDrag);
+
+    window.addEventListener('scroll', function () {
+        if (manualOverride || isDragging) return;
+        const rect = sectionEl.getBoundingClientRect();
+        const vh = window.innerHeight || 800;
+        const totalTravel = vh + rect.height;
+        const traveled = vh - rect.top;
+        const ratio = Math.max(0, Math.min(1, traveled / totalTravel));
+        targetProgress = 1 + ratio * (totalCount - 2.2);
+        if (animRaf === null) {
+            animRaf = window.requestAnimationFrame(animateTowardsTarget);
+        }
+    }, { passive: true });
+
+    window.addEventListener('resize', drawGalleryCanvas, { passive: true });
+
+    // Redraw immediately when Dark / Light theme toggles
+    if ('MutationObserver' in window) {
+        const themeObserver = new MutationObserver(drawGalleryCanvas);
+        themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }
 
-    triggers.forEach(function (btn, index) {
-        btn.addEventListener('click', function () {
-            openLightbox(index, btn);
-        });
-    });
-
-    lbClose.addEventListener('click', closeLightbox);
-    lbPrev.addEventListener('click', function () { renderSlide(currentIndex - 1); });
-    lbNext.addEventListener('click', function () { renderSlide(currentIndex + 1); });
-
-    lightbox.addEventListener('click', function (e) {
-        if (e.target === lightbox) closeLightbox();
-    });
-
-    document.addEventListener('keydown', function (e) {
-        if (lightbox.hidden) return;
-        if (e.key === 'Escape') {
-            closeLightbox();
-        } else if (e.key === 'ArrowLeft') {
-            renderSlide(currentIndex - 1);
-        } else if (e.key === 'ArrowRight') {
-            renderSlide(currentIndex + 1);
+    function applyGalleryLang(lang) {
+        currentLang = lang === 'am' ? 'am' : 'en';
+        const c = GALLERY_COPY[currentLang];
+        const titleEl = document.getElementById('gallery-title');
+        const prefixEl = document.getElementById('gallery-title-prefix');
+        const italicEl = document.getElementById('gallery-title-italic');
+        const subEl = document.getElementById('gallery-subtitle');
+        if (titleEl) titleEl.setAttribute('lang', currentLang);
+        if (prefixEl) prefixEl.textContent = c.prefix;
+        if (italicEl) italicEl.textContent = c.italic;
+        if (subEl) {
+            subEl.setAttribute('lang', currentLang);
+            subEl.textContent = c.subtitle;
         }
+        if (prevBtn) prevBtn.setAttribute('aria-label', c.prevLabel);
+        if (nextBtn) nextBtn.setAttribute('aria-label', c.nextLabel);
+        updateCaption();
+    }
+
+    window.addEventListener('portfolio:langchange', function (e) {
+        applyGalleryLang(e && e.detail ? e.detail : 'en');
     });
+
+    // Preload all 9 real gallery images and redraw as each arrives
+    GALLERY_DATA.forEach(function (item) {
+        const img = new Image();
+        img.src = item.image;
+        img.onload = function () {
+            imagesMap.set(item.id, img);
+            drawGalleryCanvas();
+        };
+        imagesMap.set(item.id, img);
+    });
+
+    applyGalleryLang(currentLang);
+    drawGalleryCanvas();
 })();
 </script>
 
@@ -7404,10 +7330,12 @@ footer a:hover {
     targets.push(mark(document.querySelector('.pj-filters'), 'reveal-up', 120));
     targets.push(mark(document.querySelector('.pj-grid'), 'reveal-up', 160));
 
-    // Gallery cards staggered
-    document.querySelectorAll('.gallery-bento .gallery-card').forEach(function (el, i) {
-        targets.push(mark(el, 'reveal-scale', i * 75));
-    });
+    // Gallery header, wave ribbon & caption
+    targets.push(mark(document.querySelector('.gl-dash'), 'reveal-label', 0));
+    targets.push(mark(document.querySelector('.gl-title'), 'reveal-up', 50));
+    targets.push(mark(document.querySelector('.gl-subtitle'), 'reveal-desc', 100));
+    targets.push(mark(document.querySelector('.gl-canvas-wrap'), 'reveal-up', 140));
+    targets.push(mark(document.querySelector('.gl-caption'), 'reveal-up', 180));
 
     // Experience timeline rows staggered
     document.querySelectorAll('.experience-list .experience-item').forEach(function (el, i) {
